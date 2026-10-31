@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Toggle, ToggleGroup, ToggleGroupItem } from "@mild-ui/react";
-import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Underline } from "lucide-react";
+import { Toggle } from "@mild-ui/react";
+import { Bold, Italic } from "lucide-react";
 
 const meta = {
   title: "Components/Toggle",
@@ -46,60 +46,4 @@ function ControlledDemo() {
 
 export const Controlled = {
   render: () => <ControlledDemo />,
-} satisfies Story;
-
-function SingleGroupDemo() {
-  const [align, setAlign] = useState<string | null>("left");
-  return (
-    <div className="flex flex-col gap-3">
-      <ToggleGroup
-        aria-label="Alignment"
-        value={align}
-        onValueChange={setAlign}
-        attached
-        variant="outline"
-      >
-        <ToggleGroupItem value="left" aria-label="Align left">
-          <AlignLeft size={16} />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="center" aria-label="Align center">
-          <AlignCenter size={16} />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="right" aria-label="Align right">
-          <AlignRight size={16} />
-        </ToggleGroupItem>
-      </ToggleGroup>
-      <output className="text-sm">{align ?? "none"}</output>
-    </div>
-  );
-}
-
-export const GroupSingle = {
-  name: "ToggleGroup (single)",
-  render: () => <SingleGroupDemo />,
-} satisfies Story;
-
-function MultipleGroupDemo() {
-  const [format, setFormat] = useState<string[]>(["bold"]);
-  return (
-    <div className="flex flex-col gap-3">
-      <ToggleGroup aria-label="Format" type="multiple" value={format} onValueChange={setFormat}>
-        <ToggleGroupItem value="bold" aria-label="Bold">
-          <Bold size={16} />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="Italic">
-          <Italic size={16} />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="underline" aria-label="Underline" disabled>
-          <Underline size={16} />
-        </ToggleGroupItem>
-      </ToggleGroup>
-      <output className="text-sm">{format.join(", ") || "none"}</output>
-    </div>
-  );
-}
-
-export const GroupMultiple = {
-  name: "ToggleGroup (multiple)",
-  render: () => <MultipleGroupDemo />,
 } satisfies Story;

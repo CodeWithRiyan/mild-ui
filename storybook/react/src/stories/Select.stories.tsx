@@ -48,6 +48,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default = {
+  render: (args) => <Select aria-label="Country" {...args} />,
   args: {
     placeholder: "Select a country",
     options,
@@ -61,6 +62,7 @@ export const Controlled = {
     return (
       <div className="w-64">
         <Select
+          aria-label="Country"
           value={value}
           onChange={(val) => setValue(val)}
           options={options}
@@ -73,6 +75,7 @@ export const Controlled = {
 } satisfies Story;
 
 export const WithDisabledOptions = {
+  render: (args) => <Select aria-label="Country" {...args} />,
   args: {
     placeholder: "Select a country",
     options: [
@@ -86,9 +89,27 @@ export const WithDisabledOptions = {
 export const SizesExample = {
   render: () => (
     <div className="space-y-4 w-64">
-      <Select placeholder="Small" size="sm" options={options} defaultValue="us" />
-      <Select placeholder="Medium" size="md" options={options} defaultValue="ca" />
-      <Select placeholder="Large" size="lg" options={options} defaultValue="mx" />
+      <Select
+        aria-label="Small"
+        placeholder="Small"
+        size="sm"
+        options={options}
+        defaultValue="us"
+      />
+      <Select
+        aria-label="Medium"
+        placeholder="Medium"
+        size="md"
+        options={options}
+        defaultValue="ca"
+      />
+      <Select
+        aria-label="Large"
+        placeholder="Large"
+        size="lg"
+        options={options}
+        defaultValue="mx"
+      />
     </div>
   ),
 } satisfies Story;

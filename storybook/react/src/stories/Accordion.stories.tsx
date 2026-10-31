@@ -1,14 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-  Text,
-} from "@mild-ui/react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Text } from "@mild-ui/react";
 
 const meta = {
   title: "Disclosure/Accordion",
@@ -79,19 +70,5 @@ export const Multiple = {
     >
       {items}
     </Accordion>
-  ),
-} satisfies Story;
-
-export const Single = {
-  name: "Collapsible",
-  render: () => (
-    <Collapsible className="w-96">
-      <CollapsibleTrigger>Show details</CollapsibleTrigger>
-      <CollapsibleContent>
-        <Text as="p">
-          A single disclosure: a button with aria-expanded that shows or hides its content.
-        </Text>
-      </CollapsibleContent>
-    </Collapsible>
   ),
 } satisfies Story;

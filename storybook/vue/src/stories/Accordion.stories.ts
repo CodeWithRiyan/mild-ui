@@ -1,14 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-  Text,
-} from "@mild-ui/vue";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Text } from "@mild-ui/vue";
 
 const meta: Meta<typeof Accordion> = {
   title: "Disclosure/Accordion",
@@ -64,17 +55,4 @@ export const Default: Story = {
 export const Multiple: Story = {
   args: { type: "multiple", defaultValue: ["shipping", "returns"], variant: "bordered" },
   render: Default.render,
-};
-
-export const Single: Story = {
-  name: "Collapsible",
-  render: () => ({
-    components: { Collapsible, CollapsibleTrigger, CollapsibleContent, Text },
-    template: `
-      <Collapsible class="w-96">
-        <CollapsibleTrigger>Show details</CollapsibleTrigger>
-        <CollapsibleContent><Text as="p">A single disclosure: a button with aria-expanded that shows or hides its content.</Text></CollapsibleContent>
-      </Collapsible>
-    `,
-  }),
 };

@@ -55,12 +55,12 @@ export const CustomControls: Story = {
     template: `
       <div class="flex flex-col gap-3">
         <div class="flex items-center gap-2">
-          <Checkbox id="terms" />
-          <Label for="terms">Click me to toggle the checkbox</Label>
+          <Checkbox id="terms" aria-labelledby="terms-label" />
+          <Label id="terms-label" for="terms">Click me to toggle the checkbox</Label>
         </div>
         <div class="flex items-center gap-2">
-          <Switch id="wifi" />
-          <Label for="wifi">Click me to toggle the switch</Label>
+          <Switch id="wifi" aria-labelledby="wifi-label" />
+          <Label id="wifi-label" for="wifi">Click me to toggle the switch</Label>
         </div>
       </div>
     `,

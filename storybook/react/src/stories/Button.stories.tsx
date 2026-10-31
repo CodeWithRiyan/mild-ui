@@ -254,23 +254,6 @@ export const LoadingStates = {
   },
 } satisfies Story;
 
-export const AsChild = {
-  render: () => (
-    <div className="flex flex-wrap gap-4">
-      <Button asChild>
-        <a href="#" role="button">
-          Link as Button
-        </a>
-      </Button>
-      <Button variant="outline" asChild>
-        <a href="#external" target="_blank" rel="noopener noreferrer" role="button">
-          External Link
-        </a>
-      </Button>
-    </div>
-  ),
-} satisfies Story;
-
 export const ClickHandlers = {
   render: () => {
     const [clickCount, setClickCount] = useState(0);

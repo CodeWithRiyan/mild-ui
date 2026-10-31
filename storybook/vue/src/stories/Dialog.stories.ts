@@ -1,10 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
 import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogTitle,
   Button,
   Dialog,
   DialogBody,
@@ -85,38 +80,6 @@ export const Default: Story = {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    `,
-  }),
-};
-
-export const Alert: Story = {
-  name: "AlertDialog",
-  render: () => ({
-    components: {
-      AlertDialog,
-      AlertDialogContent,
-      AlertDialogTitle,
-      AlertDialogDescription,
-      AlertDialogFooter,
-      Button,
-    },
-    setup() {
-      const open = ref(false);
-      const cancel = ref<{ $el: HTMLElement } | null>(null);
-      return { open, cancel };
-    },
-    template: `
-      <Button variant="destructive" @click="open = true">Delete project</Button>
-      <AlertDialog v-model:open="open" :least-destructive="() => cancel?.$el">
-        <AlertDialogContent>
-          <AlertDialogTitle>Delete project?</AlertDialogTitle>
-          <AlertDialogDescription>This cannot be undone. All data will be removed.</AlertDialogDescription>
-          <AlertDialogFooter>
-            <Button ref="cancel" variant="outline" @click="open = false">Cancel</Button>
-            <Button variant="destructive" @click="open = false">Delete</Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     `,
   }),
 };

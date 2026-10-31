@@ -71,4 +71,18 @@ describe("Table", () => {
     expect(row).not.toHaveAttribute("data-selected");
     expect(screen.getByText("total").closest("tfoot")).toHaveClass("mild-table__footer");
   });
+
+  it("makes the scroll container keyboard-focusable when the header is sticky (vertical scroll)", () => {
+    const rows = (
+      <TableBody>
+        <TableRow>
+          <TableCell>cell</TableCell>
+        </TableRow>
+      </TableBody>
+    );
+    const { container, rerender } = render(<Table stickyHeader>{rows}</Table>);
+    expect(container.firstElementChild).toHaveAttribute("tabindex", "0");
+    rerender(<Table>{rows}</Table>);
+    expect(container.firstElementChild).not.toHaveAttribute("tabindex");
+  });
 });

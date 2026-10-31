@@ -1,6 +1,6 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Button, Checkbox, FormLabel, FormMessage } from "@mild-ui/react";
+import { Button, Checkbox, FormMessage, Label } from "@mild-ui/react";
 import { Field, Form } from "../examples/react-hook-form";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -229,9 +229,9 @@ export const CheckboxGroup = {
       <Form {...form}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-80">
           <div className="space-y-2">
-            <FormLabel id="newsletter" error={!!errors.newsletter}>
+            <Label id="newsletter" error={!!errors.newsletter}>
               Select newsletter topics you're interested in:
-            </FormLabel>
+            </Label>
             <div className="space-y-2">
               {options.map((option) => (
                 <Field key={option.value} name="newsletter" hideError>

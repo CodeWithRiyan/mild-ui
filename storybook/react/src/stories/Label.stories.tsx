@@ -9,8 +9,7 @@ const meta = {
     layout: "centered",
     docs: {
       description: {
-        component:
-          "A styled label component based on Radix Label with support for required and error states.",
+        component: "A styled `<label>` with support for required and error states.",
       },
     },
   },

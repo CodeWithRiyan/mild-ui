@@ -1,13 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { Toggle, ToggleGroup, ToggleGroupItem } from "@mild-ui/vue";
-import {
-  AlignCenterIcon,
-  AlignLeftIcon,
-  AlignRightIcon,
-  BoldIcon,
-  ItalicIcon,
-  UnderlineIcon,
-} from "lucide-vue-next";
+import { Toggle } from "@mild-ui/vue";
+import { BoldIcon, ItalicIcon } from "lucide-vue-next";
 import { ref } from "vue";
 
 const meta: Meta<typeof Toggle> = {
@@ -55,48 +48,6 @@ export const Controlled: Story = {
       <div class="flex items-center gap-3">
         <Toggle aria-label="Italic" v-model:pressed="italic" variant="outline"><ItalicIcon :size="16" /></Toggle>
         <output class="text-sm">{{ italic ? "on" : "off" }}</output>
-      </div>
-    `,
-  }),
-};
-
-export const GroupSingle: Story = {
-  name: "ToggleGroup (single)",
-  render: () => ({
-    components: { ToggleGroup, ToggleGroupItem, AlignLeftIcon, AlignCenterIcon, AlignRightIcon },
-    setup() {
-      const align = ref<string | null>("left");
-      return { align };
-    },
-    template: `
-      <div class="flex flex-col gap-3">
-        <ToggleGroup aria-label="Alignment" v-model="align" attached variant="outline">
-          <ToggleGroupItem value="left" aria-label="Align left"><AlignLeftIcon :size="16" /></ToggleGroupItem>
-          <ToggleGroupItem value="center" aria-label="Align center"><AlignCenterIcon :size="16" /></ToggleGroupItem>
-          <ToggleGroupItem value="right" aria-label="Align right"><AlignRightIcon :size="16" /></ToggleGroupItem>
-        </ToggleGroup>
-        <output class="text-sm">{{ align ?? "none" }}</output>
-      </div>
-    `,
-  }),
-};
-
-export const GroupMultiple: Story = {
-  name: "ToggleGroup (multiple)",
-  render: () => ({
-    components: { ToggleGroup, ToggleGroupItem, BoldIcon, ItalicIcon, UnderlineIcon },
-    setup() {
-      const format = ref<string[]>(["bold"]);
-      return { format };
-    },
-    template: `
-      <div class="flex flex-col gap-3">
-        <ToggleGroup aria-label="Format" type="multiple" v-model="format">
-          <ToggleGroupItem value="bold" aria-label="Bold"><BoldIcon :size="16" /></ToggleGroupItem>
-          <ToggleGroupItem value="italic" aria-label="Italic"><ItalicIcon :size="16" /></ToggleGroupItem>
-          <ToggleGroupItem value="underline" aria-label="Underline" disabled><UnderlineIcon :size="16" /></ToggleGroupItem>
-        </ToggleGroup>
-        <output class="text-sm">{{ format.join(", ") || "none" }}</output>
       </div>
     `,
   }),

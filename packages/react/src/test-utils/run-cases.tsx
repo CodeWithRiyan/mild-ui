@@ -5,7 +5,11 @@
 import * as React from "react";
 import { render, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { seriousAxeViolations } from "./axe";
+import { RESOLVED_ATTRIBUTE } from "../providers/color-mode";
 import type { CaseExpectation, CaseQuery, ComponentCases, RenderCase } from "@mild-ui/test-cases";
+
+const AXE_THEMES = ["light", "dark"] as const;
 
 type ElementFactory = (testCase: RenderCase) => React.ReactElement;
 
@@ -48,6 +52,14 @@ function assertExpectation(element: HTMLElement, expected: CaseExpectation): voi
   }
 }
 
+interface RunCasesOptions {
+  /**
+   * Renders a case for the axe check only. The shared fixtures are bare (no label, no list
+   * items), so components that need an accessible name or required children supply them here.
+   */
+  axeFactory?: ElementFactory;
+}
+
 /**
  * Registers one `it` per shared case.
  *
@@ -58,7 +70,9 @@ function assertExpectation(element: HTMLElement, expected: CaseExpectation): voi
 export function runComponentCases(
   componentCases: ComponentCases,
   createElement: ElementFactory,
+  options: RunCasesOptions = {},
 ): void {
+  const createAxeElement = options.axeFactory ?? createElement;
   describe(`${componentCases.component} (shared cases from @mild-ui/test-cases)`, () => {
     it.each(componentCases.cases)("$name", (testCase) => {
       const { container } = render(createElement(testCase));
@@ -71,5 +85,27 @@ export function runComponentCases(
         assertExpectation(locate(container, query), expectation);
       }
     });
+  });
+
+  describe(`${componentCases.component} accessibility (axe-core)`, () => {
+    it.each(AXE_THEMES)(
+      "every shared case has no serious or critical violation in the %s theme",
+      async (theme) => {
+        const root = document.documentElement;
+        root.setAttribute(RESOLVED_ATTRIBUTE, theme);
+        try {
+          const violations: string[] = [];
+          for (const testCase of componentCases.cases) {
+            const { container, unmount } = render(createAxeElement(testCase));
+            const found = await seriousAxeViolations(container);
+            violations.push(...found.map((message) => `${testCase.name}: ${message}`));
+            unmount();
+          }
+          expect(violations).toEqual([]);
+        } finally {
+          root.removeAttribute(RESOLVED_ATTRIBUTE);
+        }
+      },
+    );
   });
 }

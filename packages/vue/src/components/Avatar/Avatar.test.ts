@@ -58,6 +58,13 @@ describe("Avatar", () => {
     expect(container.querySelector("img")).toHaveAttribute("src", "fixed.png");
   });
 
+  it("is decorative (no unnamed role=img) when it has neither a picture nor a name", () => {
+    const { container } = render(h(Avatar));
+    const avatar = container.firstElementChild as HTMLElement;
+    expect(avatar).not.toHaveAttribute("role");
+    expect(avatar).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("shows a person icon without a name, or a custom fallback", async () => {
     const { container, rerender } = render(h(Avatar));
     expect(container.querySelector(".mild-avatar__fallback svg")).toBeInTheDocument();

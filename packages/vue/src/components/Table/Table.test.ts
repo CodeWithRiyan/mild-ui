@@ -128,6 +128,16 @@ describe("Table", () => {
   });
 });
 
+describe("Table scroll container", () => {
+  it("is keyboard-focusable when the header is sticky (vertical scroll)", () => {
+    const { container, unmount } = render(h(Table, { stickyHeader: true }, invoices));
+    expect(container.firstElementChild).toHaveAttribute("tabindex", "0");
+    unmount();
+    const plain = render(h(Table, invoices));
+    expect(plain.container.firstElementChild).not.toHaveAttribute("tabindex");
+  });
+});
+
 itHasNoSeriousAxeViolations("Table", () =>
   h(Table, { variant: "striped", hoverable: true, stickyHeader: true }, invoices),
 );

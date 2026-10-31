@@ -57,6 +57,40 @@ jobs:
       - name: Vue coverage (90% per file)
         run: pnpm --filter @mild-ui/vue test:coverage
 
+  storybook-a11y:
+    name: Storybook a11y (${{ matrix.framework }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [react, vue]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The Storybooks import the built CSS and the primitives package.
+      - run: pnpm --filter "./packages/*" build
+      - name: Install Playwright Chromium
+        run: pnpm --filter @mild-ui/storybook-${{ matrix.framework }} exec playwright install --with-deps chromium
+      - name: Build Storybook
+        run: pnpm --filter @mild-ui/storybook-${{ matrix.framework }} build:local
+      # test-runner.ts opens every story under the light and dark theme and fails on any
+      # serious or critical axe-core violation.
+      - name: Run the Storybook test runner (axe, light and dark)
+        working-directory: storybook/${{ matrix.framework }}
+        run: |
+          python3 -m http.server 6006 --directory storybook-static > /dev/null 2>&1 &
+          for attempt in $(seq 1 30); do
+            curl --silent --fail http://127.0.0.1:6006/index.json > /dev/null && break
+            sleep 1
+          done
+          pnpm exec test-storybook --url http://127.0.0.1:6006
+
   react-matrix:
     name: React ${{ matrix.react }}
     runs-on: ubuntu-latest

@@ -34,6 +34,10 @@ export const Table = React.forwardRef<HTMLTableElement, TableProps>(
     <div
       className={cn("mild-table-container", ui?.container)}
       data-sticky-header={stickyHeader ? "" : undefined}
+      // A sticky header implies a height-bound, vertically scrolling body; keyboard users need
+      // a way to scroll it (WCAG 2.1.1, axe scrollable-region-focusable).
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+      tabIndex={stickyHeader ? 0 : undefined}
     >
       <table
         ref={ref}

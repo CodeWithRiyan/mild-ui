@@ -73,11 +73,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           </span>
         )}
 
-        {isLoading ? (
-          <span className="mild-button__spinner" aria-hidden="true" />
-        ) : (
-          <span className="mild-button__content">{children}</span>
-        )}
+        {isLoading && <span className="mild-button__spinner" aria-hidden="true" />}
+        <span className="mild-button__content">{children}</span>
 
         {rightIcon && (
           <span className="mild-button__right-icon" aria-hidden="true">

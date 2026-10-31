@@ -1,11 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogTitle,
   Button,
   Dialog,
   DialogBody,
@@ -78,37 +73,4 @@ function DialogDemo(args: DialogProps) {
 
 export const Default = {
   render: (args) => <DialogDemo {...args} />,
-} satisfies Story;
-
-function AlertDialogDemo() {
-  const [open, setOpen] = useState(false);
-  const cancelRef = useRef<HTMLButtonElement>(null);
-  return (
-    <>
-      <Button variant="destructive" onClick={() => setOpen(true)}>
-        Delete project
-      </Button>
-      <AlertDialog open={open} onOpenChange={setOpen} leastDestructiveRef={cancelRef}>
-        <AlertDialogContent>
-          <AlertDialogTitle>Delete project?</AlertDialogTitle>
-          <AlertDialogDescription>
-            This cannot be undone. All data will be removed.
-          </AlertDialogDescription>
-          <AlertDialogFooter>
-            <Button ref={cancelRef} variant="outline" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
-            <Button variant="destructive" onClick={() => setOpen(false)}>
-              Delete
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </>
-  );
-}
-
-export const Alert = {
-  name: "AlertDialog",
-  render: () => <AlertDialogDemo />,
 } satisfies Story;

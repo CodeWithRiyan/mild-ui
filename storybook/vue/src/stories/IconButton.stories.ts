@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { ButtonGroup, CloseButton, IconButton } from "@mild-ui/vue";
+import { ButtonGroup, IconButton } from "@mild-ui/vue";
 import { BoldIcon, ItalicIcon, SearchIcon, UnderlineIcon } from "lucide-vue-next";
 
 const meta: Meta<typeof IconButton> = {
@@ -52,20 +52,6 @@ export const Variants: Story = {
         <IconButton label="Search" variant="ghost" round><SearchIcon :size="16" /></IconButton>
         <IconButton label="Search" size="sm"><SearchIcon :size="14" /></IconButton>
         <IconButton label="Search" size="lg" loading><SearchIcon :size="20" /></IconButton>
-      </div>
-    `,
-  }),
-};
-
-export const Close: Story = {
-  name: "CloseButton",
-  render: () => ({
-    components: { CloseButton },
-    template: `
-      <div class="flex items-center gap-3">
-        <CloseButton />
-        <CloseButton size="sm" label="Dismiss notification" />
-        <CloseButton variant="outline" round />
       </div>
     `,
   }),

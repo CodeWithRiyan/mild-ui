@@ -64,7 +64,7 @@ const config: StorybookConfig = {
 
       // Enhanced warning suppression
       config.build.rollupOptions.onwarn = (warning, warn) => {
-        // Suppress "use client" warnings from Radix UI
+        // Suppress "use client" directive warnings from bundled dependencies
         if (warning.code === "MODULE_LEVEL_DIRECTIVE") {
           return;
         }

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { Avatar, AvatarGroup } from "@mild-ui/vue";
+import { Avatar } from "@mild-ui/vue";
 
 const meta: Meta<typeof Avatar> = {
   title: "Data Display/Avatar",
@@ -48,22 +48,6 @@ export const Variants: Story = {
         <Avatar src="broken.png" name="Edsger Dijkstra" size="xl" shape="square" bordered />
         <Avatar size="2xl" />
       </div>
-    `,
-  }),
-};
-
-export const Group: Story = {
-  name: "AvatarGroup",
-  render: () => ({
-    components: { Avatar, AvatarGroup },
-    template: `
-      <AvatarGroup :max="3" size="md" aria-label="Assignees">
-        <Avatar name="Ada Lovelace" />
-        <Avatar name="Grace Hopper" />
-        <Avatar name="Alan Turing" />
-        <Avatar name="Edsger Dijkstra" />
-        <Avatar name="Barbara Liskov" />
-      </AvatarGroup>
     `,
   }),
 };

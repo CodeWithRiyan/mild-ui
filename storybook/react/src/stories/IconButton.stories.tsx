@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { ButtonGroup, CloseButton, IconButton } from "@mild-ui/react";
+import { ButtonGroup, IconButton } from "@mild-ui/react";
 import { Bold, Italic, Search, Underline } from "lucide-react";
 
 const meta = {
@@ -45,17 +45,6 @@ export const Variants = {
       <IconButton label="Search" variant="ghost" round icon={<Search size={16} />} />
       <IconButton label="Search" size="sm" icon={<Search size={14} />} />
       <IconButton label="Search" size="lg" loading icon={<Search size={20} />} />
-    </div>
-  ),
-} satisfies Story;
-
-export const Close = {
-  name: "CloseButton",
-  render: () => (
-    <div className="flex items-center gap-3">
-      <CloseButton />
-      <CloseButton size="sm" label="Dismiss notification" />
-      <CloseButton variant="outline" round />
     </div>
   ),
 } satisfies Story;

@@ -46,6 +46,8 @@ watch(
 );
 
 const showImage = computed(() => Boolean(props.src) && state.value !== "error");
+// A role=img needs a name; without a picture or a name the avatar is purely decorative.
+const isDecorative = computed(() => !showImage.value && !props.name);
 const initials = computed(() => getInitials(props.name));
 
 const classes = computed(() =>
@@ -70,8 +72,9 @@ function onError(event: Event): void {
 
 <template>
   <span
-    :role="showImage ? undefined : 'img'"
+    :role="showImage || isDecorative ? undefined : 'img'"
     :aria-label="showImage ? undefined : name"
+    :aria-hidden="isDecorative ? 'true' : undefined"
     :class="classes"
     :data-state="showImage ? state : 'fallback'"
   >

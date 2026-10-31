@@ -71,6 +71,7 @@ export const DisabledChecked = {
 } satisfies Story;
 
 export const WithoutLabel = {
+  render: (args) => <Switch aria-label="Notifications" {...args} />,
   args: {
     checked: false,
   },

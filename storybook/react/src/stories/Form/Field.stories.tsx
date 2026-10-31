@@ -2,16 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import {
-  Button,
-  Checkbox,
-  Input,
-  Select,
-  Radio,
-  Switch,
-  FormLabel,
-  FormMessage,
-} from "@mild-ui/react";
+import { Button, Checkbox, Input, Select, Radio, Switch, Label, FormMessage } from "@mild-ui/react";
 import { Form, Field } from "../../examples/react-hook-form";
 import React from "react";
 
@@ -282,7 +273,7 @@ export const NoLabel: Story = {
       <Form {...form}>
         <form className="space-y-4 min-w-[300px]">
           <Field name="search" description="Type to search for items">
-            <Input placeholder="Search..." />
+            <Input aria-label="Search" placeholder="Search..." />
           </Field>
         </form>
       </Form>
@@ -424,9 +415,7 @@ export const MultipleFields: Story = {
           </Field>
 
           <div className="space-y-2">
-            <FormLabel htmlFor="newsletter">
-              Select newsletter topics you're interested in:
-            </FormLabel>
+            <Label id="newsletter">Select newsletter topics you're interested in:</Label>
             <div className="grid grid-cols-2 gap-4">
               {newsletterOptions.map((option) => (
                 <Field key={option.value} name="newsletter" hideError>

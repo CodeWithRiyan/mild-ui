@@ -33,6 +33,7 @@ const classes = computed(() =>
   <div
     :class="cn('mild-table-container', ui?.container)"
     :data-sticky-header="stickyHeader ? '' : undefined"
+    :tabindex="stickyHeader ? 0 : undefined"
   >
     <table :class="classes" v-bind="$attrs">
       <slot />

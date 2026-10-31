@@ -41,6 +41,13 @@ describe("Avatar", () => {
     expect(container.querySelector(".mild-avatar__fallback")).toHaveTextContent("?");
   });
 
+  it("is decorative (no unnamed role=img) when it has neither a picture nor a name", () => {
+    const { container } = render(<Avatar />);
+    const avatar = container.firstElementChild as HTMLElement;
+    expect(avatar).not.toHaveAttribute("role");
+    expect(avatar).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("maps size, shape, border and a status dot", () => {
     const { container } = render(
       <Avatar name="Ada" size="xl" shape="square" bordered status="online" />,

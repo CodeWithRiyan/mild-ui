@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Avatar, AvatarGroup } from "@mild-ui/react";
+import { Avatar } from "@mild-ui/react";
 
 const meta = {
   title: "Data Display/Avatar",
@@ -40,18 +40,5 @@ export const Variants = {
       <Avatar src="broken.png" name="Edsger Dijkstra" size="xl" shape="square" bordered />
       <Avatar size="2xl" />
     </div>
-  ),
-} satisfies Story;
-
-export const Group = {
-  name: "AvatarGroup",
-  render: () => (
-    <AvatarGroup max={3} size="md" aria-label="Assignees">
-      <Avatar name="Ada Lovelace" />
-      <Avatar name="Grace Hopper" />
-      <Avatar name="Alan Turing" />
-      <Avatar name="Edsger Dijkstra" />
-      <Avatar name="Barbara Liskov" />
-    </AvatarGroup>
   ),
 } satisfies Story;

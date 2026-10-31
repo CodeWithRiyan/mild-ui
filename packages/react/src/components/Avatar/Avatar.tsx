@@ -51,12 +51,15 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
 
     const showImage = Boolean(src) && state !== "error";
     const initials = getInitials(name);
+    // A role=img needs a name; without a picture or a name the avatar is purely decorative.
+    const isDecorative = !showImage && !name;
 
     return (
       <span
         ref={ref}
-        role={showImage ? undefined : "img"}
+        role={showImage || isDecorative ? undefined : "img"}
         aria-label={showImage ? undefined : name}
+        aria-hidden={isDecorative ? true : undefined}
         className={cn(
           "mild-avatar",
           `mild-avatar--${size}`,

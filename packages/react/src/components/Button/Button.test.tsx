@@ -65,10 +65,10 @@ describe("Button", () => {
     expect(document.activeElement).toBe(button);
   });
 
-  it("shows the spinner instead of the label while loading", () => {
+  it("keeps the label in the DOM under the spinner while loading, so the button keeps its name", () => {
     const { container } = render(<Button loading>Saving</Button>);
     expect(container.querySelector(".mild-button__spinner")).toBeInTheDocument();
-    expect(container.querySelector(".mild-button__content")).toBeNull();
+    expect(screen.getByRole("button", { name: "Saving" })).toBeInTheDocument();
   });
 
   it("while disabled: uses the disabled attribute and blocks clicks", () => {
