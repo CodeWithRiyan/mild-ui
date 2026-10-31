@@ -1,0 +1,66 @@
+/// Rating styling
+/// @group components
+///
+/// DOM contract (driven by @mild-ui/primitives/radio-group):
+///   .mild-rating[role=radiogroup]        data-readonly, data-disabled
+///     .mild-rating__item[role=radio]     one per star; data-filled when at or below the value
+///       svg                              the star glyph, sized in em
+/// A read-only rating is a role="img" container with the same items, minus the interaction.
+
+@use "sass:map";
+@use "../mixins/component-base" as base;
+
+$rating-sizes: (
+  "sm": var(--mild-font-size-lg),
+  "md": var(--mild-font-size-2xl),
+  "lg": var(--mild-font-size-4xl),
+);
+
+.mild-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mild-space-0-5);
+  font-size: map.get($rating-sizes, "md");
+
+  &[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @each $size, $font-size in $rating-sizes {
+    &--#{$size} {
+      font-size: $font-size;
+    }
+  }
+}
+
+.mild-rating__item {
+  @include base.component-base;
+  @include base.focus-ring;
+  display: inline-flex;
+  padding: 0;
+  border-radius: var(--mild-radius-sm);
+  color: var(--mild-tone-neutral-300);
+  line-height: 1;
+  transition: var(--mild-transition-colors);
+
+  &[data-filled] {
+    color: var(--mild-tone-warning-500);
+  }
+
+  &:hover:not([aria-disabled="true"]) {
+    color: var(--mild-tone-warning-500);
+  }
+
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: currentcolor;
+  }
+
+  .mild-rating[data-readonly] &,
+  .mild-rating[data-disabled] & {
+    cursor: default;
+    pointer-events: none;
+  }
+}

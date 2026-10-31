@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import * as MildUI from "./index";
 
-// 54 components
+// 59 components
 const COMPONENT_EXPORTS = [
   "Accordion",
   "Alert",
@@ -50,6 +50,11 @@ const COMPONENT_EXPORTS = [
   "Spinner",
   "Stack",
   "Stat",
+  "Slider",
+  "RangeSlider",
+  "Rating",
+  "NumberInput",
+  "PinInput",
   "Switch",
   "Table",
   "DataTable",
@@ -202,6 +207,13 @@ const UTILITY_EXPORTS = [
   "selectTriggerVariants",
   "selectContentVariants",
   "selectItemVariants",
+  "sliderVariants",
+  "sliderPercent",
+  "ratingVariants",
+  "defaultRatingItemLabel",
+  "defaultRatingValueLabel",
+  "numberInputVariants",
+  "pinInputVariants",
   "switchVariants",
   "switchThumbVariants",
   "switchLabelVariants",

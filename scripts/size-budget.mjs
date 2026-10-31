@@ -10,7 +10,7 @@
 // size-budget.json (React) or size-budget.vue.json (Vue). The full bundle and the compiled CSS
 // have budgets too. A component's budget covers its JS plus its own CSS slice (scripts/size-css.mjs
 // explains how the slice is found), so a style-heavy component cannot hide behind a tiny script.
-// @mild-ui/primitives has one budget per module and a hard 15 kB min+gzip cap for all modules
+// @mild-ui/primitives has one budget per module and a hard 15 kB min+gzip cap for the R1-R2 modules
 // together; `--update` never raises that cap.
 //
 //   pnpm size                    # React: check (exit 1 when a budget is exceeded)
@@ -35,8 +35,24 @@ const compare = args.includes("--compare");
 const packageArg = args[args.indexOf("--package") + 1];
 const target = args.includes("--package") ? packageArg : "react";
 const HEADROOM = 1.15;
-/** Hard ceiling for all primitives modules bundled together (min+gzip), in bytes. */
+/** Hard ceiling for the R1-R2 primitives bundled together (min+gzip), in bytes. */
 const PRIMITIVES_CAP = 15 * 1024;
+// R1B-AC04 caps the foundation set. R3 adds opt-in modules that are tree-shaken per entry, so they
+// carry per-module budgets instead of consuming this cap.
+const CAPPED_PRIMITIVES = [
+  "accordion",
+  "checkbox",
+  "dialog",
+  "field",
+  "listbox",
+  "portal",
+  "radio-group",
+  "switch",
+  "tabs",
+  "toast",
+  "toggle-group",
+  "tooltip",
+];
 
 /** What differs between the two packages: entry, stylesheet, externals, budget file. */
 const TARGETS = {
@@ -162,7 +178,9 @@ for (const name of componentNames) {
   if (update) budgets.components[name] = roundUp(size.gzip, 50);
   results.push({ name, ...size, budget, over, other: otherBudgets?.components[name] });
 }
-const full = await bundleSize(exported);
+const full = await bundleSize(
+  isPrimitives ? exported.filter((name) => CAPPED_PRIMITIVES.includes(name)) : exported,
+);
 const fullBudget = config.fullCap ?? budgets.full;
 const cssSize = config.css
   ? (() => {

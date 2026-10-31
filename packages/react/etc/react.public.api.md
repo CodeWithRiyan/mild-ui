@@ -937,6 +937,12 @@ export interface DataTableSort {
     key: string;
 }
 
+// @public
+export function defaultRatingItemLabel(value: number): string;
+
+// @public
+export function defaultRatingValueLabel(value: number, count: number): string;
+
 // @public (undocumented)
 export const defaultTheme: ThemeConfig;
 
@@ -1817,6 +1823,46 @@ export function mergeThemes(...themes: Array<Partial<ThemeConfig>>): ThemeConfig
 export function nextSort(current: DataTableSort | null | undefined, key: string): DataTableSort;
 
 // @public
+export const NumberInput: React_2.ForwardRefExoticComponent<NumberInputProps & React_2.RefAttributes<HTMLInputElement>>;
+
+// @public (undocumented)
+export interface NumberInputProps extends Omit<React_2.InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "size" | "min" | "max" | "step" | "type" | "dir"> {
+    allowDecimal?: boolean;
+    // (undocumented)
+    decrementLabel?: string;
+    defaultValue?: number | null;
+    formatOptions?: Intl.NumberFormatOptions;
+    incrementLabel?: string;
+    // (undocumented)
+    invalid?: boolean;
+    largeStep?: number;
+    locale?: string;
+    // (undocumented)
+    max?: number;
+    // (undocumented)
+    min?: number;
+    name?: string;
+    onValueChange?: (value: number | null) => void;
+    showControls?: boolean;
+    // (undocumented)
+    size?: Size;
+    step?: number;
+    value?: number | null;
+    wrapperClassName?: string;
+}
+
+// @public (undocumented)
+export interface NumberInputVariantProps {
+    // (undocumented)
+    className?: string;
+    // (undocumented)
+    showControls?: boolean;
+}
+
+// @public (undocumented)
+export function numberInputVariants(props?: NumberInputVariantProps): string;
+
+// @public
 export function openStreetMapEmbedUrl(location: MapLocation): string;
 
 // @public
@@ -1824,6 +1870,44 @@ export function openStreetMapUrl(input: MapLocation): string;
 
 // @public (undocumented)
 export type OverflowValue = "visible" | "hidden" | "scroll" | "auto";
+
+// @public
+export const PinInput: React_2.ForwardRefExoticComponent<PinInputProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface PinInputProps extends Omit<React_2.HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> {
+    defaultValue?: string;
+    // (undocumented)
+    disabled?: boolean;
+    getInputLabel?: (index: number, length: number) => string;
+    // (undocumented)
+    invalid?: boolean;
+    length?: number;
+    mask?: boolean;
+    name?: string;
+    onComplete?: (value: string) => void;
+    // (undocumented)
+    onValueChange?: (value: string) => void;
+    placeholder?: string;
+    // (undocumented)
+    size?: Size;
+    type?: PinInputType;
+    value?: string;
+}
+
+// @public (undocumented)
+export type PinInputType = "numeric" | "alphanumeric";
+
+// @public (undocumented)
+export interface PinInputVariantProps {
+    // (undocumented)
+    className?: string;
+    // (undocumented)
+    size?: Size;
+}
+
+// @public (undocumented)
+export function pinInputVariants(props?: PinInputVariantProps): string;
 
 // @public
 export interface PolymorphicComponent<Default extends React_2.ElementType, OwnProps> {
@@ -2068,6 +2152,52 @@ export function radioVariants(props: RadioVariantProps): string;
 
 // @public
 export type RadiusToken = "none" | "sm" | "base" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
+
+// @public
+export const RangeSlider: React_2.ForwardRefExoticComponent<RangeSliderProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface RangeSliderProps extends SliderBaseProps {
+    defaultValue?: readonly [number, number];
+    // (undocumented)
+    onValueChange?: (value: [number, number]) => void;
+    // (undocumented)
+    onValueCommit?: (value: [number, number]) => void;
+    thumbLabels?: readonly [string, string];
+    value?: readonly [number, number];
+}
+
+// @public
+export const Rating: React_2.ForwardRefExoticComponent<RatingProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface RatingProps extends Omit<React_2.HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> {
+    count?: number;
+    defaultValue?: number;
+    // (undocumented)
+    disabled?: boolean;
+    getItemLabel?: (value: number, count: number) => string;
+    getValueLabel?: (value: number, count: number) => string;
+    invalid?: boolean;
+    name?: string;
+    // (undocumented)
+    onValueChange?: (value: number) => void;
+    readOnly?: boolean;
+    // (undocumented)
+    size?: Size;
+    value?: number;
+}
+
+// @public (undocumented)
+export interface RatingVariantProps {
+    // (undocumented)
+    className?: string;
+    // (undocumented)
+    size?: Size;
+}
+
+// @public (undocumented)
+export function ratingVariants(props?: RatingVariantProps): string;
 
 // @public
 export type ResolvedColorMode = "light" | "dark" | "high-contrast";
@@ -2382,6 +2512,54 @@ export interface SkeletonTextProps extends Omit<SkeletonProps, "variant"> {
 
 // @public (undocumented)
 export type SkeletonVariant = "text" | "circle" | "rect";
+
+// @public
+export const Slider: React_2.ForwardRefExoticComponent<SliderProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public
+export interface SliderBaseProps extends Omit<React_2.HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange" | "dir"> {
+    dir?: SliderDirection;
+    // (undocumented)
+    disabled?: boolean;
+    getValueText?: (value: number) => string;
+    invalid?: boolean;
+    largeStep?: number;
+    max?: number;
+    min?: number;
+    name?: string;
+    orientation?: SliderOrientation;
+    // (undocumented)
+    size?: Size;
+    step?: number;
+}
+
+// @public (undocumented)
+export type SliderDirection = "ltr" | "rtl";
+
+// @public (undocumented)
+export type SliderOrientation = "horizontal" | "vertical";
+
+// @public
+export function sliderPercent(value: number, min: number, max: number): number;
+
+// @public (undocumented)
+export interface SliderProps extends SliderBaseProps {
+    defaultValue?: number;
+    onValueChange?: (value: number) => void;
+    onValueCommit?: (value: number) => void;
+    value?: number;
+}
+
+// @public (undocumented)
+export interface SliderVariantProps {
+    // (undocumented)
+    className?: string;
+    // (undocumented)
+    size?: Size;
+}
+
+// @public (undocumented)
+export function sliderVariants(props?: SliderVariantProps): string;
 
 // @public
 export function sortRows<Row>(rows: Row[], columns: DataTableColumn<Row>[], sort: DataTableSort | null | undefined): Row[];

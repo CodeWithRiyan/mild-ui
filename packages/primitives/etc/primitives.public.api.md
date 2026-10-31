@@ -78,13 +78,22 @@ function createField(options: FieldOptions): FieldInstance;
 function createListbox(options: ListboxOptions): ListboxInstance;
 
 // @public (undocumented)
+function createNumberInput(options: NumberInputOptions): NumberInputInstance;
+
+// @public (undocumented)
 function createOverlayLayer(options: OverlayLayerOptions): OverlayLayerInstance;
+
+// @public (undocumented)
+function createPinInput(options: PinInputOptions): PinInputInstance;
 
 // @public (undocumented)
 function createPositioner(options: PositionerOptions): PositionerInstance;
 
 // @public (undocumented)
 function createRadioGroup(options: RadioGroupOptions): RadioGroupInstance;
+
+// @public (undocumented)
+function createSlider(options: SliderOptions): SliderInstance;
 
 // @public (undocumented)
 function createSwitch(options: SwitchOptions): SwitchInstance;
@@ -193,11 +202,19 @@ declare namespace i18n {
         formatTime,
         formatNumber,
         firstDayOfWeek,
+        numberSymbols,
+        parseNumber,
+        isNumberDraft,
         DateFormatOptions,
         NumberFormatOptions,
-        WeekdayIndex
+        WeekdayIndex,
+        NumberSymbols,
+        NumberDraftRules
     }
 }
+
+// @public
+function isNumberDraft(text: string, locale: string, rules?: NumberDraftRules): boolean;
 
 declare namespace listbox {
     export {
@@ -230,7 +247,79 @@ interface ListboxOptions {
 }
 
 // @public (undocumented)
+interface NumberDraftRules {
+    allowDecimal?: boolean;
+    allowNegative?: boolean;
+}
+
+// @public (undocumented)
 type NumberFormatOptions = Intl.NumberFormatOptions;
+
+declare namespace numberInput {
+    export {
+        createNumberInput,
+        NumberInputConfig,
+        NumberInputOptions,
+        NumberInputInstance
+    }
+}
+
+// @public
+interface NumberInputConfig {
+    // (undocumented)
+    disabled: boolean;
+    format: (value: number) => string;
+    inputMode: "decimal" | "numeric";
+    isDraft: (text: string) => boolean;
+    largeStep?: number;
+    // (undocumented)
+    max?: number;
+    // (undocumented)
+    min?: number;
+    parse: (text: string) => number | null;
+    // (undocumented)
+    readOnly: boolean;
+    step: number;
+}
+
+// @public (undocumented)
+interface NumberInputInstance {
+    destroy: () => void;
+    // (undocumented)
+    readonly element: HTMLInputElement;
+    // (undocumented)
+    getValue: () => number | null;
+    // (undocumented)
+    setOptions: (options: Partial<NumberInputConfig>) => void;
+    setValue: (value: number | null) => void;
+    stepBy: (direction: 1 | -1) => void;
+}
+
+// @public (undocumented)
+interface NumberInputOptions extends Partial<NumberInputConfig> {
+    element: HTMLInputElement;
+    // (undocumented)
+    format: NumberInputConfig["format"];
+    // (undocumented)
+    isDraft: NumberInputConfig["isDraft"];
+    onChange?: (value: number | null) => void;
+    // (undocumented)
+    parse: NumberInputConfig["parse"];
+    value: number | null;
+}
+
+// @public
+interface NumberSymbols {
+    // (undocumented)
+    decimal: string;
+    // (undocumented)
+    group: string;
+    // (undocumented)
+    minus: string;
+}
+
+// @public
+function numberSymbols(locale: string): NumberSymbols;
 
 // @public
 type OverlayDismissReason = "escape" | "outside" | "focus-outside";
@@ -252,6 +341,50 @@ interface OverlayLayerOptions {
     ignore?: ReadonlyArray<HTMLElement | null | undefined>;
     onDismiss?: (reason: OverlayDismissReason) => void;
 }
+
+// @public
+function parseNumber(text: string, locale: string): number | null;
+
+declare namespace pinInput {
+    export {
+        createPinInput,
+        PinInputType,
+        PinInputConfig,
+        PinInputOptions,
+        PinInputInstance
+    }
+}
+
+// @public (undocumented)
+interface PinInputConfig {
+    mask: boolean;
+    type: PinInputType;
+}
+
+// @public (undocumented)
+interface PinInputInstance {
+    clear: () => void;
+    destroy: () => void;
+    // (undocumented)
+    readonly element: HTMLElement;
+    focus: (index?: number) => void;
+    getValue: () => string;
+    // (undocumented)
+    setOptions: (options: Partial<PinInputConfig>) => void;
+    setValue: (value: string) => void;
+}
+
+// @public (undocumented)
+interface PinInputOptions extends Partial<PinInputConfig> {
+    element: HTMLElement;
+    inputs: HTMLInputElement[];
+    onChange?: (value: string) => void;
+    onComplete?: (value: string) => void;
+    value: string;
+}
+
+// @public
+type PinInputType = "numeric" | "alphanumeric";
 
 declare namespace portal {
     export {
@@ -349,6 +482,55 @@ interface RadioGroupOptions {
 
 // @public
 function resolvePortalContainer(target?: PortalTarget): HTMLElement;
+
+declare namespace slider {
+    export {
+        createSlider,
+        SliderOrientation,
+        SliderDirection,
+        SliderConfig,
+        SliderOptions,
+        SliderInstance
+    }
+}
+
+// @public (undocumented)
+interface SliderConfig {
+    dir: SliderDirection;
+    disabled: boolean;
+    largeStep?: number;
+    max: number;
+    min: number;
+    // (undocumented)
+    orientation: SliderOrientation;
+    step: number;
+}
+
+// @public (undocumented)
+type SliderDirection = "ltr" | "rtl";
+
+// @public (undocumented)
+interface SliderInstance {
+    destroy: () => void;
+    // (undocumented)
+    readonly element: HTMLElement;
+    // (undocumented)
+    getValues: () => number[];
+    setOptions: (options: Partial<SliderConfig>) => void;
+    setValues: (values: number[]) => void;
+}
+
+// @public (undocumented)
+interface SliderOptions extends Partial<SliderConfig> {
+    element: HTMLElement;
+    onChange?: (values: number[]) => void;
+    onChangeEnd?: (values: number[]) => void;
+    thumbs: HTMLElement[];
+    values: number[];
+}
+
+// @public
+type SliderOrientation = "horizontal" | "vertical";
 
 declare namespace switch {
     export {

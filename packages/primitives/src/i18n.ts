@@ -77,3 +77,69 @@ export function firstDayOfWeek(locale: string): WeekdayIndex {
   // Intl numbers the week 1 = Monday ... 7 = Sunday; fold 7 onto 0.
   return info ? ((info.firstDay % 7) as WeekdayIndex) : SUNDAY;
 }
+
+/** The characters a locale uses inside a formatted number. */
+export interface NumberSymbols {
+  decimal: string;
+  group: string;
+  minus: string;
+}
+
+export interface NumberDraftRules {
+  /** Accept a decimal separator. Defaults to `true`. */
+  allowDecimal?: boolean;
+  /** Accept a leading minus. Defaults to `true`. */
+  allowNegative?: boolean;
+}
+
+// formatToParts of a negative number with a group and a fraction exposes all three symbols.
+const SYMBOL_PROBE = -12345.6;
+const WHITESPACE = /\s/;
+const TYPOGRAPHIC_MINUS = "\u2212";
+const NUMBER_SHAPE = /^-?(\d+\.?\d*|\.\d+)$/;
+
+/**
+ * Decimal, group and minus characters of `locale` (Western digits only: en-US and id-ID).
+ * Falls back to the en-US characters for a locale that omits one of them.
+ */
+export function numberSymbols(locale: string): NumberSymbols {
+  const parts = new Intl.NumberFormat(locale, { useGrouping: true }).formatToParts(SYMBOL_PROBE);
+  const find = (type: string, fallback: string): string =>
+    parts.find((part) => part.type === type)?.value ?? fallback;
+  return {
+    decimal: find("decimal", "."),
+    group: find("group", ","),
+    minus: find("minusSign", "-"),
+  };
+}
+
+/** Text typed in `locale` with group separators dropped, "." as decimal and "-" as minus. */
+function canonicalNumber(text: string, locale: string): string {
+  const { decimal, group, minus } = numberSymbols(locale);
+  // Several locales group with a (narrow) no-break space, which keyboards type as a plain space.
+  const groupIsSpace = WHITESPACE.test(group);
+  return Array.from(text, (character) => {
+    if (character === decimal) return ".";
+    if (character === minus || character === TYPOGRAPHIC_MINUS) return "-";
+    return character === group || (groupIsSpace && WHITESPACE.test(character)) ? "" : character;
+  }).join("");
+}
+
+/**
+ * Reads text typed in `locale` as a number, or `null` when it is not one. Group separators are
+ * dropped and the locale's decimal separator is honoured, so "1.234,5" is 1234.5 in id-ID.
+ */
+export function parseNumber(text: string, locale: string): number | null {
+  const canonical = canonicalNumber(text, locale);
+  return NUMBER_SHAPE.test(canonical) ? Number(canonical) : null;
+}
+
+/**
+ * Whether `text` could still become a number in `locale` as the user keeps typing: digits, group
+ * separators, at most one decimal separator and a leading minus. The empty string counts.
+ */
+export function isNumberDraft(text: string, locale: string, rules: NumberDraftRules = {}): boolean {
+  const { allowDecimal = true, allowNegative = true } = rules;
+  const shape = new RegExp(`^${allowNegative ? "-?" : ""}\\d*${allowDecimal ? "\\.?\\d*" : ""}$`);
+  return shape.test(canonicalNumber(text, locale));
+}

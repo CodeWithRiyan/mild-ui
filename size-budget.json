@@ -79,10 +79,14 @@
     "ListItem": 1400,
     "Map": 2100,
     "Portal": 450,
+    "NumberInput": 4150,
+    "PinInput": 2850,
     "Progress": 1650,
     "Radio": 3250,
     "RadioGroup": 3250,
     "RadioGroupItem": 3250,
+    "RangeSlider": 3200,
+    "Rating": 2950,
     "ScrollArea": 1950,
     "SegmentedControl": 2750,
     "Select": 5400,
@@ -93,6 +97,7 @@
     "SelectValue": 5400,
     "Skeleton": 2050,
     "SkeletonText": 2050,
+    "Slider": 4150,
     "Spinner": 1450,
     "Stack": 1250,
     "Stat": 1500,
@@ -123,6 +128,6 @@
     "ToggleGroupItem": 3550,
     "Tooltip": 2300
   },
-  "full": 35840,
+  "full": 36864,
   "css": 35840
 }

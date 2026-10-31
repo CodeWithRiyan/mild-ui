@@ -30,6 +30,11 @@ const cases: Record<string, Case> = {
   Button: { create: () => h(M.Button, CUSTOM, () => "Save"), expected: "button.mild-button" },
   Checkbox: { create: () => h(M.Checkbox, CUSTOM), expected: "[role=checkbox].mild-checkbox" },
   Switch: { create: () => h(M.Switch, CUSTOM), expected: "[role=switch].mild-switch" },
+  Slider: { create: () => h(M.Slider, CUSTOM), expected: "div.mild-slider" },
+  RangeSlider: { create: () => h(M.RangeSlider, CUSTOM), expected: "div.mild-slider" },
+  Rating: { create: () => h(M.Rating, CUSTOM), expected: "[role=radiogroup].mild-rating" },
+  NumberInput: { create: () => h(M.NumberInput, CUSTOM), expected: "div.mild-number-input" },
+  PinInput: { create: () => h(M.PinInput, CUSTOM), expected: "div.mild-pin-input" },
   Radio: { create: () => h(M.Radio, { ...CUSTOM, items }), expected: "[role=radiogroup]" },
   RadioGroup: {
     create: () => h(M.RadioGroup, CUSTOM, () => h(M.RadioGroupItem, { value: "a" })),

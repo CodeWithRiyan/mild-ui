@@ -88,6 +88,11 @@ const catalogue: Record<string, React.ReactElement> = {
     </UI.ButtonGroup>
   ),
   Toggle: <UI.Toggle defaultPressed>toggle</UI.Toggle>,
+  Slider: <UI.Slider aria-label="slider" defaultValue={30} name="slider" />,
+  RangeSlider: <UI.RangeSlider aria-label="range" defaultValue={[20, 60]} />,
+  Rating: <UI.Rating aria-label="rating" defaultValue={3} name="rating" />,
+  NumberInput: <UI.NumberInput aria-label="number" defaultValue={1234.5} locale="id-ID" />,
+  PinInput: <UI.PinInput aria-label="pin" length={4} defaultValue="12" />,
   ToggleGroup: (
     <UI.ToggleGroup type="multiple" defaultValue={["a"]}>
       <UI.ToggleGroupItem value="a">a</UI.ToggleGroupItem>

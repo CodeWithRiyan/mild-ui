@@ -95,6 +95,11 @@ import {
   Radio,
   Select,
   Switch,
+  Slider,
+  RangeSlider,
+  Rating,
+  NumberInput,
+  PinInput,
   Text,
   ThemeProvider,
 } from "./index";
@@ -159,6 +164,31 @@ describe("server rendering", () => {
       "Switch",
       () => render(Switch, { id: "s", label: "Wi-Fi", defaultChecked: true }),
       ['role="switch"', 'aria-checked="true"'],
+    ],
+    [
+      "Slider",
+      () => render(Slider, { "aria-label": "Volume", defaultValue: 30, name: "volume" }),
+      ['role="slider"', 'aria-valuenow="30"', 'name="volume"'],
+    ],
+    [
+      "RangeSlider",
+      () => render(RangeSlider, { "aria-label": "Price", defaultValue: [20, 60] }),
+      ['role="group"', 'aria-valuenow="20"', 'aria-valuenow="60"'],
+    ],
+    [
+      "Rating",
+      () => render(Rating, { "aria-label": "Rating", defaultValue: 3 }),
+      ['role="radiogroup"', 'aria-checked="true"', "data-filled"],
+    ],
+    [
+      "NumberInput",
+      () => render(NumberInput, { "aria-label": "Amount", defaultValue: 1234.5, locale: "id-ID" }),
+      ['role="spinbutton"', 'value="1.234,5"'],
+    ],
+    [
+      "PinInput",
+      () => render(PinInput, { "aria-label": "Code", length: 4, defaultValue: "12" }),
+      ['autocomplete="one-time-code"', 'value="1"', 'value="2"'],
     ],
     [
       "Label",

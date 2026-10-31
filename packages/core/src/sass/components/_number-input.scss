@@ -1,0 +1,73 @@
+/// Number input styling
+/// @group components
+///
+/// DOM contract (driven by @mild-ui/primitives/number-input):
+///   .mild-number-input                    wrapper; --controls when the steppers are shown
+///     input.mild-input.mild-number-input__field[role=spinbutton]
+///     .mild-number-input__controls
+///       button.mild-number-input__button  increment, decrement (out of the tab order)
+
+@use "../mixins/component-base" as base;
+
+.mild-number-input {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  width: 100%;
+
+  &--controls .mild-number-input__field {
+    padding-inline-end: var(--mild-space-8);
+  }
+}
+
+.mild-number-input__field {
+  font-variant-numeric: tabular-nums;
+}
+
+.mild-number-input__controls {
+  position: absolute;
+  inset-block: var(--mild-border-width);
+  inset-inline-end: var(--mild-border-width);
+  display: flex;
+  flex-direction: column;
+  width: var(--mild-space-7);
+  overflow: hidden;
+  border-start-end-radius: var(--mild-radius-md);
+  border-end-end-radius: var(--mild-radius-md);
+}
+
+.mild-number-input__button {
+  @include base.component-base;
+  @include base.focus-ring;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-inline-start: var(--mild-border-width) solid var(--mild-border);
+  color: var(--mild-muted-foreground);
+  font-size: var(--mild-font-size-xs);
+  transition: var(--mild-transition-colors);
+
+  & + & {
+    border-top: var(--mild-border-width) solid var(--mild-border);
+  }
+
+  &:hover:not(:disabled) {
+    background-color: var(--mild-muted);
+    color: var(--mild-foreground);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+  }
+}

@@ -9,13 +9,13 @@ mild-ui is a UI component library for **React** and **Vue**, styled by a shared 
 
 ## Available
 
-| Package               | What it is                                                                                                                                               | Docs                                                        |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `@mild-ui/core`       | Framework-agnostic CSS, SCSS sources, light/dark themes, tokens                                                                                          | [Utilities](https://codewithriyan.github.io/mild-ui/core/)  |
-| `@mild-ui/react`      | React 18/19 components                                                                                                                                   | [Storybook](https://codewithriyan.github.io/mild-ui/react/) |
-| `@mild-ui/vue`        | Vue 3 components                                                                                                                                         | [Storybook](https://codewithriyan.github.io/mild-ui/vue/)   |
-| `@mild-ui/tokens`     | Design tokens as JSON, with CSS/SCSS/JSON/TS builds and a WCAG contrast check                                                                            | [README](./packages/tokens)                                 |
-| `@mild-ui/primitives` | Framework-agnostic, accessible UI behaviour (checkbox, radio group, switch, listbox, toggle group, tabs, accordion, dialog, tooltip, toast timer, field) | [README](./packages/primitives)                             |
+| Package               | What it is                                                                                                                                                                                | Docs                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `@mild-ui/core`       | Framework-agnostic CSS, SCSS sources, light/dark themes, tokens                                                                                                                           | [Utilities](https://codewithriyan.github.io/mild-ui/core/)  |
+| `@mild-ui/react`      | React 18/19 components                                                                                                                                                                    | [Storybook](https://codewithriyan.github.io/mild-ui/react/) |
+| `@mild-ui/vue`        | Vue 3 components                                                                                                                                                                          | [Storybook](https://codewithriyan.github.io/mild-ui/vue/)   |
+| `@mild-ui/tokens`     | Design tokens as JSON, with CSS/SCSS/JSON/TS builds and a WCAG contrast check                                                                                                             | [README](./packages/tokens)                                 |
+| `@mild-ui/primitives` | Framework-agnostic, accessible UI behaviour (checkbox, radio group, switch, listbox, toggle group, tabs, accordion, dialog, tooltip, toast timer, field, slider, number input, PIN input) | [README](./packages/primitives)                             |
 
 Components shipped today (React and Vue; Vue's set is listed below the table):
 

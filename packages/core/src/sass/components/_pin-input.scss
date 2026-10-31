@@ -1,0 +1,31 @@
+/// PIN / one-time-code input styling
+/// @group components
+///
+/// DOM contract (driven by @mild-ui/primitives/pin-input):
+///   .mild-pin-input[role=group]                 one cell per character
+///     input.mild-input.mild-pin-input__cell     one character; autocomplete="one-time-code"
+
+$pin-cell-widths: (
+  "sm": var(--mild-space-8),
+  "md": var(--mild-space-10),
+  "lg": var(--mild-space-12),
+);
+
+.mild-pin-input {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mild-space-2);
+
+  .mild-pin-input__cell {
+    width: var(--mild-space-10);
+    padding: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @each $size, $width in $pin-cell-widths {
+    &--#{$size} .mild-pin-input__cell {
+      width: $width;
+    }
+  }
+}

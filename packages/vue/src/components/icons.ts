@@ -112,3 +112,7 @@ export const ArrowDownIcon = icon("ArrowDownIcon", () => [
   h("path", { d: "M12 5v14" }),
   h("path", { d: "m19 12-7 7-7-7" }),
 ]);
+
+export const StarIcon = icon("StarIcon", () => [
+  h("path", { d: "m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z" }),
+]);

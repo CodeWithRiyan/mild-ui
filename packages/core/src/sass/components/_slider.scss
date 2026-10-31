@@ -1,0 +1,148 @@
+/// Slider and range slider styling
+/// @group components
+///
+/// DOM contract (driven by @mild-ui/primitives/slider):
+///   .mild-slider                          root; data-orientation, data-disabled
+///     .mild-slider__track                 the rail; pointer presses on it move the nearest thumb
+///       .mild-slider__range               the filled part, placed by --mild-slider-start/-end
+///       .mild-slider__thumb[role=slider]  one per value, placed by --mild-slider-position
+///
+/// The component sets the custom properties inline (percentages of the track).
+
+@use "sass:map";
+@use "../mixins/component-base" as base;
+@use "../mixins/motion";
+
+$slider-sizes: (
+  "sm": (
+    track: var(--mild-space-1),
+    thumb: var(--mild-space-4),
+  ),
+  "md": (
+    track: var(--mild-space-1-5),
+    thumb: var(--mild-space-5),
+  ),
+  "lg": (
+    track: var(--mild-space-2),
+    thumb: var(--mild-space-6),
+  ),
+);
+
+.mild-slider {
+  --mild-slider-track-size: #{map.get(map.get($slider-sizes, "md"), "track")};
+  --mild-slider-thumb-size: #{map.get(map.get($slider-sizes, "md"), "thumb")};
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--mild-slider-thumb-size);
+  touch-action: none;
+
+  &[data-orientation="vertical"] {
+    justify-content: center;
+    width: var(--mild-slider-thumb-size);
+    height: var(--mild-space-48);
+    min-height: 0;
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @each $size, $dims in $slider-sizes {
+    &--#{$size} {
+      --mild-slider-track-size: #{map.get($dims, "track")};
+      --mild-slider-thumb-size: #{map.get($dims, "thumb")};
+    }
+  }
+}
+
+.mild-slider__track {
+  position: relative;
+  flex: 1;
+  height: var(--mild-slider-track-size);
+  border-radius: var(--mild-radius-full);
+  background-color: var(--mild-tone-neutral-300);
+  cursor: pointer;
+  touch-action: none;
+
+  .mild-slider[data-orientation="vertical"] & {
+    width: var(--mild-slider-track-size);
+    height: 100%;
+    flex: none;
+  }
+
+  .mild-slider[data-disabled] & {
+    cursor: not-allowed;
+  }
+}
+
+.mild-slider__range {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--mild-slider-start, 0%);
+  inset-inline-end: calc(100% - var(--mild-slider-end, 0%));
+  border-radius: inherit;
+  background-color: var(--mild-color-accent);
+
+  .mild-slider[data-orientation="vertical"] & {
+    inset-block: auto;
+    inset-inline: 0;
+    bottom: var(--mild-slider-start, 0%);
+    top: calc(100% - var(--mild-slider-end, 0%));
+  }
+}
+
+.mild-slider__thumb {
+  @include base.component-base;
+  @include base.focus-ring;
+  position: absolute;
+  top: 50%;
+  inset-inline-start: var(--mild-slider-position, 0%);
+  box-sizing: border-box;
+  width: var(--mild-slider-thumb-size);
+  height: var(--mild-slider-thumb-size);
+  margin-inline-start: calc(var(--mild-slider-thumb-size) / -2);
+  margin-top: calc(var(--mild-slider-thumb-size) / -2);
+  border: calc(var(--mild-border-width) * 2) solid var(--mild-color-accent);
+  border-radius: var(--mild-radius-full);
+  background-color: var(--mild-color-white);
+  box-shadow: var(--mild-shadow-sm);
+  cursor: grab;
+  transition: var(--mild-transition-transform);
+  @include motion.reduced-motion;
+
+  &:hover:not([aria-disabled="true"]) {
+    transform: scale(1.1);
+  }
+
+  &:active:not([aria-disabled="true"]) {
+    cursor: grabbing;
+  }
+
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  .mild-slider[data-orientation="vertical"] & {
+    top: auto;
+    inset-inline-start: 50%;
+    bottom: var(--mild-slider-position, 0%);
+    margin-top: 0;
+    margin-bottom: calc(var(--mild-slider-thumb-size) / -2);
+  }
+}
+
+// Invalid: the thumbs carry aria-invalid; the rail and range turn to the danger tone
+.mild-slider[data-invalid] {
+  .mild-slider__range {
+    background-color: var(--mild-tone-danger-500);
+  }
+
+  .mild-slider__thumb {
+    border-color: var(--mild-tone-danger-500);
+  }
+}

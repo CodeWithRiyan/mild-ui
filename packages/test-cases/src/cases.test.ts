@@ -47,12 +47,17 @@ const EXPECTED_COMPONENTS = [
   "List",
   "Map",
   "Portal",
+  "NumberInput",
+  "PinInput",
   "Progress",
   "Radio",
+  "RangeSlider",
+  "Rating",
   "ScrollArea",
   "SegmentedControl",
   "Select",
   "Skeleton",
+  "Slider",
   "Spinner",
   "Stack",
   "Stat",
@@ -85,7 +90,7 @@ function hasAnyAssertion(c: RenderCase): boolean {
 describe("shared case catalogue", () => {
   it(`covers all ${EXPECTED_COMPONENTS.length} components`, () => {
     const components = ALL_CASES.map(([, c]) => c.component).sort();
-    expect(components).toEqual(EXPECTED_COMPONENTS);
+    expect([...components].sort()).toEqual([...EXPECTED_COMPONENTS].sort());
   });
 
   describe.each(ALL_CASES)("%s", (_exportName, componentCases) => {

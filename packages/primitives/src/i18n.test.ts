@@ -1,5 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { firstDayOfWeek, formatDate, formatNumber, formatTime } from "./i18n";
+import {
+  firstDayOfWeek,
+  formatDate,
+  formatNumber,
+  formatTime,
+  isNumberDraft,
+  numberSymbols,
+  parseNumber,
+} from "./i18n";
 
 // 2024-03-09 18:30 UTC is already 2024-03-10 01:30 in Asia/Jakarta (UTC+7): the pair that
 // exposes a day shift when a formatter silently uses the host time zone.
@@ -96,5 +104,61 @@ describe("firstDayOfWeek", () => {
       stubLocale({});
       expect(firstDayOfWeek("xx")).toBe(0);
     });
+  });
+});
+
+describe("numberSymbols", () => {
+  it.each([
+    ["en-US", ".", ","],
+    ["id-ID", ",", "."],
+  ])("reads the %s separators", (locale, decimal, group) => {
+    expect(numberSymbols(locale)).toMatchObject({ decimal, group });
+  });
+});
+
+describe("parseNumber", () => {
+  it.each([
+    ["en-US", "1,234.5", 1234.5],
+    ["id-ID", "1.234,5", 1234.5],
+    ["en-US", "-0.25", -0.25],
+    ["id-ID", "-12,75", -12.75],
+    ["en-US", "\u22128", -8],
+    ["en-US", "1.", 1],
+    ["id-ID", "42", 42],
+  ])("reads %s %s as %s", (locale, text, expected) => {
+    expect(parseNumber(text, locale)).toBe(expected);
+  });
+
+  it.each(["", "-", ".", "abc", "1.2.3", "1e5", "--1"])("rejects %j", (text) => {
+    expect(parseNumber(text, "en-US")).toBeNull();
+  });
+
+  it("does not read an en-US decimal point as the id-ID decimal comma", () => {
+    // In id-ID "." groups thousands, so "1.5" is fifteen.
+    expect(parseNumber("1.5", "id-ID")).toBe(15);
+  });
+});
+
+describe("isNumberDraft", () => {
+  it.each([
+    ["en-US", "", true],
+    ["en-US", "-", true],
+    ["en-US", "12,3", true],
+    ["en-US", "1.5", true],
+    ["en-US", "1.5.", false],
+    ["en-US", "a", false],
+    ["en-US", "1e", false],
+    ["en-US", "1-", false],
+    ["id-ID", "1,5", true],
+    ["id-ID", "1,5,", false],
+    ["id-ID", "1.234", true],
+  ])("%s %j -> %s", (locale, text, expected) => {
+    expect(isNumberDraft(text, locale)).toBe(expected);
+  });
+
+  it("can forbid decimals and negatives", () => {
+    expect(isNumberDraft("1.5", "en-US", { allowDecimal: false })).toBe(false);
+    expect(isNumberDraft("-1", "en-US", { allowNegative: false })).toBe(false);
+    expect(isNumberDraft("15", "en-US", { allowDecimal: false, allowNegative: false })).toBe(true);
   });
 });
