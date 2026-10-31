@@ -44,7 +44,7 @@ export const Sizes: Story = {
     components: { Container },
     template: `
       <div style="display: flex; flex-direction: column; gap: 0.5rem">
-        <Container v-for="size in ['sm', 'md', 'lg', 'xl', '2xl', 'full']" :key="size" :size="size" style="background: var(--mild-color-primary-100); padding-top: .5rem; padding-bottom: .5rem">
+        <Container v-for="size in ['sm', 'md', 'lg', 'xl', '2xl', 'full']" :key="size" :size="size" style="background: var(--mild-color-accent-muted); padding-top: .5rem; padding-bottom: .5rem">
           {{ size }}
         </Container>
       </div>

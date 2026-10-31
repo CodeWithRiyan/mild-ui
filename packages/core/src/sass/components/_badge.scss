@@ -81,7 +81,7 @@ $badge-colors: (
 // Variant x color
 @each $color, $props in $badge-colors {
   .mild-badge--solid.mild-badge--#{$color} {
-    color: var(--mild-color-white);
+    color: var(--mild-tone-on-solid);
     background-color: map.get($props, solid-bg);
   }
 

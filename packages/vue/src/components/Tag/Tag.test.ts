@@ -38,6 +38,13 @@ describe("Tag", () => {
     expect(screen.getByRole("button")).toBeDisabled();
   });
 
+  it("exposes the disabled state to assistive tech and contrast checkers", () => {
+    const disabled = render(h(Tag, { disabled: true }, () => "Design"));
+    expect(disabled.container.firstElementChild).toHaveAttribute("aria-disabled", "true");
+    const enabled = render(h(Tag, null, () => "Design"));
+    expect(enabled.container.firstElementChild).not.toHaveAttribute("aria-disabled");
+  });
+
   it("falls back to the bare close label without text", async () => {
     render(h(Tag, { closable: true, closeLabel: "Delete" }, () => h("i")));
     await nextTick();

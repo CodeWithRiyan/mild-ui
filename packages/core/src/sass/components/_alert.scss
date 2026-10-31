@@ -27,7 +27,7 @@
   }
 
   &--solid {
-    color: var(--mild-color-white);
+    color: var(--mild-tone-on-solid);
   }
 
   &--left-accent {
@@ -188,6 +188,11 @@
 .mild-alert__description {
   margin: 0;
   opacity: 0.9;
+
+  // Fading the text would drop a solid alert below 4.5:1.
+  .mild-alert--solid & {
+    opacity: 1;
+  }
 }
 
 .mild-alert__dismiss {

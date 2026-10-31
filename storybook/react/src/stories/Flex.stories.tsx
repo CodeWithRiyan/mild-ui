@@ -50,7 +50,7 @@ const item = (label: string, height = "2rem") => (
       padding: "var(--mild-space-2) var(--mild-space-4)",
       minHeight: height,
       borderRadius: "var(--mild-radius-md)",
-      background: "var(--mild-color-primary-500)",
+      background: "var(--mild-color-primary-700)",
       color: "white",
     }}
   >

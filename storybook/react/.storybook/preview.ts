@@ -18,13 +18,9 @@ const preview: Preview = {
       },
     },
     layout: "centered",
-    backgrounds: {
-      default: "light",
-      values: [
-        { name: "light", value: "#ffffff" },
-        { name: "dark", value: "#0f172a" },
-      ],
-    },
+    // The canvas follows the theme (core styles <html> with --mild-background); a fixed white
+    // backgrounds value would put dark-theme text on white.
+    backgrounds: { disable: true },
     options: {
       storySort: {
         order: [

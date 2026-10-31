@@ -44,7 +44,7 @@ export default meta;
 type Story = StoryObj<typeof Flex>;
 
 const item = (label: string, height = "2rem") =>
-  `<div style="padding: var(--mild-space-2) var(--mild-space-4); min-height: ${height}; border-radius: var(--mild-radius-md); background: var(--mild-color-primary-500); color: white">${label}</div>`;
+  `<div style="padding: var(--mild-space-2) var(--mild-space-4); min-height: ${height}; border-radius: var(--mild-radius-md); background: var(--mild-color-primary-700); color: white">${label}</div>`;
 
 export const Default: Story = {
   render: (args) => ({

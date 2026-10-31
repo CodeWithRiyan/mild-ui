@@ -161,7 +161,7 @@ export const SettingsPanel = {
           />
         </div>
 
-        <div className="mt-6 p-3 bg-gray-50 rounded text-sm">
+        <div className="mt-6 p-3 bg-[color:var(--mild-muted)] rounded text-sm">
           <strong>Current Settings:</strong>
           <pre className="mt-1 text-xs">{JSON.stringify(settings, null, 2)}</pre>
         </div>
@@ -279,7 +279,7 @@ export const AccessibilityDemo = {
           />
         </div>
 
-        <p className="text-xs text-gray-600 mt-4">
+        <p className="text-xs text-[color:var(--mild-muted-foreground)] mt-4">
           These settings help improve accessibility for users with different needs.
         </p>
       </div>
@@ -356,7 +356,7 @@ export const SwitchGroup = {
           />
         </div>
 
-        <div className="text-xs text-gray-600 mt-4">
+        <div className="text-xs text-[color:var(--mild-muted-foreground)] mt-4">
           {allEnabled
             ? "All permissions enabled"
             : someEnabled

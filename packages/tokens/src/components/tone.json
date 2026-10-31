@@ -1,6 +1,6 @@
 {
   "tone": {
-    "$description": "Feedback and neutral palette roles that component styles consume, so components never name a hue. Each step aliases a primitive; the stylesheet re-resolves them inside every [data-theme] scope. Source: packages/core/src/sass/tokens/_tone.scss.",
+    "$description": "Feedback and neutral palette roles that component styles consume, so components never name a hue. Each step aliases a primitive; the stylesheet re-resolves them inside every [data-theme] scope. Source: packages/core/src/sass/tokens/_tone.scss. In the light scope danger, success and info steps 500 and 600 alias one or two palette steps darker so solid fills with white text and tone text on the page clear WCAG AA; dark scopes in core mirror the scale.",
     "$type": "color",
     "neutral": {
       "50": {
@@ -54,10 +54,10 @@
         "$value": "{color.red.400}"
       },
       "500": {
-        "$value": "{color.red.500}"
+        "$value": "{color.red.600}"
       },
       "600": {
-        "$value": "{color.red.600}"
+        "$value": "{color.red.700}"
       },
       "700": {
         "$value": "{color.red.700}"
@@ -89,10 +89,10 @@
         "$value": "{color.green.400}"
       },
       "500": {
-        "$value": "{color.green.500}"
+        "$value": "{color.green.700}"
       },
       "600": {
-        "$value": "{color.green.600}"
+        "$value": "{color.green.800}"
       },
       "700": {
         "$value": "{color.green.700}"
@@ -159,10 +159,10 @@
         "$value": "{color.blue.400}"
       },
       "500": {
-        "$value": "{color.blue.500}"
+        "$value": "{color.blue.700}"
       },
       "600": {
-        "$value": "{color.blue.600}"
+        "$value": "{color.blue.800}"
       },
       "700": {
         "$value": "{color.blue.700}"

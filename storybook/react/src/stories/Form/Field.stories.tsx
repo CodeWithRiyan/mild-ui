@@ -330,7 +330,7 @@ export const CustomStyled: Story = {
           name="custom"
           label="Custom Styled Field"
           description="This field has custom styling applied"
-          className="p-4 bg-gray-50 rounded-lg border"
+          className="p-4 bg-[color:var(--mild-muted)] rounded-lg border"
         >
           <Input placeholder="Custom styled input" />
         </Field>

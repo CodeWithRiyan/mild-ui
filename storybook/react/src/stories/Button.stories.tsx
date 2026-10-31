@@ -276,7 +276,7 @@ export const ClickHandlers = {
           </Button>
         </div>
 
-        <div className="text-sm text-gray-600">
+        <div className="text-sm text-[color:var(--mild-muted-foreground)]">
           <p>Total clicks: {clickCount}</p>
           <p>Last clicked: {lastClicked || "None"}</p>
         </div>

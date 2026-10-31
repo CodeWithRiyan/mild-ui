@@ -38,7 +38,7 @@ describe("snapshots per output format", () => {
 describe("component tier", () => {
   it("emits tone tokens that reference the palette", () => {
     const css = read("tokens.css");
-    assert.match(css, /--mild-tone-danger-500: var\(--mild-color-red-500\);/);
+    assert.match(css, /--mild-tone-danger-500: var\(--mild-color-red-600\);/);
     assert.match(css, /--mild-tone-neutral-100: var\(--mild-color-gray-100\);/);
   });
 });

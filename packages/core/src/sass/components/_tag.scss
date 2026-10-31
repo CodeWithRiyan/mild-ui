@@ -85,7 +85,7 @@ $tag-colors: (
 // Variant x color
 @each $color, $props in $tag-colors {
   .mild-tag--solid.mild-tag--#{$color} {
-    color: var(--mild-color-white);
+    color: var(--mild-tone-on-solid);
     background-color: map.get($props, solid-bg);
   }
 

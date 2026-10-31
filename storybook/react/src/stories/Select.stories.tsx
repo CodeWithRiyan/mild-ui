@@ -68,7 +68,7 @@ export const Controlled = {
           options={options}
           placeholder="Select a country"
         />
-        <p className="mt-2 text-sm text-gray-600">Selected: {value}</p>
+        <p className="mt-2 text-sm text-[color:var(--mild-muted-foreground)]">Selected: {value}</p>
       </div>
     );
   },

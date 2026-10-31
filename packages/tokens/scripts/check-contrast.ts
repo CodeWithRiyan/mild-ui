@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const semanticsDir = join(root, "src/semantics");
 const primitivesDir = join(root, "src/primitives");
+const componentsDir = join(root, "src/components");
 
 // -------------------------------------------------------------------------------------------
 // WCAG 2.x contrast math (https://www.w3.org/TR/WCAG21/#contrast-minimum)
@@ -149,6 +150,57 @@ const PAIRS: Pair[] = [
   { name: "ring/background", foreground: "ring", background: "background", kind: "ui" },
 ];
 
+/** Brand and tone pairs the Storybook axe run found failing. Both sides are token paths looked up
+ * in the theme's merged tokens, so dark.json can override color.accent while light and
+ * high-contrast fall back to colors.json. "white" is the fixed on-solid text of light scopes. */
+interface TokenPair extends Pair {
+  lightOnly?: boolean;
+}
+
+const TOKEN_PAIRS: TokenPair[] = [
+  {
+    name: "accent-foreground/accent (solid button, tab, badge)",
+    foreground: "color.accent-foreground",
+    background: "color.accent",
+    kind: "text",
+  },
+  {
+    name: "accent/background (outline button, link)",
+    foreground: "color.accent",
+    background: "background",
+    kind: "text",
+  },
+  {
+    name: "accent/accent-subtle (primary badge)",
+    foreground: "color.accent",
+    background: "color.accent-subtle",
+    kind: "text",
+  },
+  ...(["danger", "success", "info"] as const).flatMap((tone): TokenPair[] => [
+    {
+      name: `tone.${tone}.500/background (text)`,
+      foreground: `tone.${tone}.500`,
+      background: "background",
+      kind: "text",
+      lightOnly: true,
+    },
+    {
+      name: `white/tone.${tone}.500 (solid fill)`,
+      foreground: "color.white",
+      background: `tone.${tone}.500`,
+      kind: "text",
+      lightOnly: true,
+    },
+    {
+      name: `white/tone.${tone}.600 (hover, subtle badge)`,
+      foreground: "color.white",
+      background: `tone.${tone}.600`,
+      kind: "text",
+      lightOnly: true,
+    },
+  ]),
+];
+
 const THRESHOLD: Record<Pair["kind"], number> = { text: 4.5, ui: 3 };
 const AAA_TEXT_THRESHOLD = 7;
 
@@ -167,28 +219,39 @@ interface Result {
 function checkTheme(file: string): Result[] {
   const primitives = loadTokenDir(primitivesDir);
   const semanticColors = loadTokenFile(join(semanticsDir, "colors.json"));
+  const tones = loadTokenDir(componentsDir);
   const themeTokens = loadTokenFile(join(semanticsDir, file));
   // A theme's own keys resolve first (e.g. "ring"); any "{color...}" reference falls through to
   // the primitives and to the semantic color roles (primary, secondary, ...) in colors.json.
-  const lookup: TokenMap = new Map([...primitives, ...semanticColors, ...themeTokens]);
+  const lookup: TokenMap = new Map([...primitives, ...semanticColors, ...tones, ...themeTokens]);
+  // The dark scope mirrors each tone's scale in core, which tone.json cannot express.
+  const isDark = file === "dark.json";
 
-  return PAIRS.map(({ name, foreground, background, kind }) => {
-    if (!themeTokens.has(foreground)) throw new Error(`${file}: missing token "${foreground}"`);
-    if (!themeTokens.has(background)) throw new Error(`${file}: missing token "${background}"`);
-    const fg = resolveValue(themeTokens.get(foreground), lookup);
-    const bg = resolveValue(themeTokens.get(background), lookup);
-    const ratio = contrastRatio(fg, bg);
-    const required = THRESHOLD[kind];
-    return {
-      theme: file,
-      pair: name,
-      kind,
-      ratio,
-      required,
-      pass: ratio >= required,
-      aaa: kind === "text" && ratio >= AAA_TEXT_THRESHOLD,
-    };
+  const themePairs = PAIRS.map((pair) => {
+    for (const role of [pair.foreground, pair.background]) {
+      if (!themeTokens.has(role)) throw new Error(`${file}: missing token "${role}"`);
+    }
+    return pair;
   });
+  const tokenPairs = TOKEN_PAIRS.filter((pair) => !(isDark && pair.lightOnly));
+  return [...themePairs, ...tokenPairs].map((pair) => measurePair(file, pair, lookup));
+}
+
+function measurePair(file: string, pair: Pair, lookup: TokenMap): Result {
+  const { name, foreground, background, kind } = pair;
+  const fg = resolveValue(lookup.get(foreground) ?? `{${foreground}}`, lookup);
+  const bg = resolveValue(lookup.get(background) ?? `{${background}}`, lookup);
+  const ratio = contrastRatio(fg, bg);
+  const required = THRESHOLD[kind];
+  return {
+    theme: file,
+    pair: name,
+    kind,
+    ratio,
+    required,
+    pass: ratio >= required,
+    aaa: kind === "text" && ratio >= AAA_TEXT_THRESHOLD,
+  };
 }
 
 /** A "theme" file is any src/semantics/*.json that defines every role PAIRS needs (background,

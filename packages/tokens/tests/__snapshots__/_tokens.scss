@@ -328,8 +328,8 @@ $mild-tone-danger-100: $mild-color-red-100 !default;
 $mild-tone-danger-200: $mild-color-red-200 !default;
 $mild-tone-danger-300: $mild-color-red-300 !default;
 $mild-tone-danger-400: $mild-color-red-400 !default;
-$mild-tone-danger-500: $mild-color-red-500 !default;
-$mild-tone-danger-600: $mild-color-red-600 !default;
+$mild-tone-danger-500: $mild-color-red-600 !default;
+$mild-tone-danger-600: $mild-color-red-700 !default;
 $mild-tone-danger-700: $mild-color-red-700 !default;
 $mild-tone-danger-800: $mild-color-red-800 !default;
 $mild-tone-danger-900: $mild-color-red-900 !default;
@@ -339,8 +339,8 @@ $mild-tone-success-100: $mild-color-green-100 !default;
 $mild-tone-success-200: $mild-color-green-200 !default;
 $mild-tone-success-300: $mild-color-green-300 !default;
 $mild-tone-success-400: $mild-color-green-400 !default;
-$mild-tone-success-500: $mild-color-green-500 !default;
-$mild-tone-success-600: $mild-color-green-600 !default;
+$mild-tone-success-500: $mild-color-green-700 !default;
+$mild-tone-success-600: $mild-color-green-800 !default;
 $mild-tone-success-700: $mild-color-green-700 !default;
 $mild-tone-success-800: $mild-color-green-800 !default;
 $mild-tone-success-900: $mild-color-green-900 !default;
@@ -361,15 +361,15 @@ $mild-tone-info-100: $mild-color-blue-100 !default;
 $mild-tone-info-200: $mild-color-blue-200 !default;
 $mild-tone-info-300: $mild-color-blue-300 !default;
 $mild-tone-info-400: $mild-color-blue-400 !default;
-$mild-tone-info-500: $mild-color-blue-500 !default;
-$mild-tone-info-600: $mild-color-blue-600 !default;
+$mild-tone-info-500: $mild-color-blue-700 !default;
+$mild-tone-info-600: $mild-color-blue-800 !default;
 $mild-tone-info-700: $mild-color-blue-700 !default;
 $mild-tone-info-800: $mild-color-blue-800 !default;
 $mild-tone-info-900: $mild-color-blue-900 !default;
 $mild-tone-info-950: $mild-color-blue-950 !default;
-$mild-color-accent: $mild-color-primary-500 !default; // The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss.
-$mild-color-accent-hover: $mild-color-primary-600 !default; // Accent on hover. Source: the :root block of packages/core/src/sass/index.scss.
-$mild-color-accent-active: $mild-color-primary-700 !default; // Accent while pressed. Source: the :root block of packages/core/src/sass/index.scss.
+$mild-color-accent: $mild-color-primary-700 !default; // The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss. Step 700 so white text on it and the accent as text on the page both clear 4.5:1; 500 gave 2.77:1.
+$mild-color-accent-hover: $mild-color-primary-800 !default; // Accent on hover. Source: the :root block of packages/core/src/sass/index.scss.
+$mild-color-accent-active: $mild-color-primary-900 !default; // Accent while pressed. Source: the :root block of packages/core/src/sass/index.scss.
 $mild-color-accent-soft: $mild-color-primary-300 !default; // Accent-tinted borders, e.g. hover on a checkbox. Source: the :root block of packages/core/src/sass/index.scss.
 $mild-color-accent-subtle: $mild-color-primary-50 !default; // Accent-tinted backgrounds, e.g. hover on a ghost button. Source: the :root block of packages/core/src/sass/index.scss.
 $mild-color-accent-muted: $mild-color-primary-100 !default; // Stronger accent-tinted backgrounds, e.g. a pressed ghost button. Source: the :root block of packages/core/src/sass/index.scss.

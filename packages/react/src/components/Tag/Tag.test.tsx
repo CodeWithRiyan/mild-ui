@@ -44,6 +44,13 @@ describe("Tag", () => {
     expect(close.closest(".mild-tag")).toHaveClass("mild-tag--disabled");
   });
 
+  it("exposes the disabled state to assistive tech and contrast checkers", () => {
+    const { container, rerender } = render(<Tag disabled>Design</Tag>);
+    expect(container.firstElementChild).toHaveAttribute("aria-disabled", "true");
+    rerender(<Tag>Design</Tag>);
+    expect(container.firstElementChild).not.toHaveAttribute("aria-disabled");
+  });
+
   it("maps variant, color, size and pill; TagCloseButton composes", () => {
     const onClick = vi.fn();
     const { container } = render(

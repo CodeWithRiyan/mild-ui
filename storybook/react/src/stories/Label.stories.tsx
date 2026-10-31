@@ -49,14 +49,14 @@ export const WithError = {
 export const CustomClassName = {
   args: {
     children: "Phone number",
-    className: "text-blue-600 font-semibold",
+    className: "text-[color:var(--mild-color-accent)] font-semibold",
   },
 } satisfies Story;
 
 export const CustomUI = {
   args: {
     children: "Email address",
-    className: "text-blue-600 font-semibold",
+    className: "text-[color:var(--mild-color-accent)] font-semibold",
     ui: {
       asterisk: "text-blue-500",
     },

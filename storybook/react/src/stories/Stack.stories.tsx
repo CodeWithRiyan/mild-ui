@@ -50,7 +50,7 @@ const item = (label: string) => (
     style={{
       padding: "var(--mild-space-3)",
       borderRadius: "var(--mild-radius-md)",
-      background: "var(--mild-color-primary-500)",
+      background: "var(--mild-color-primary-700)",
       color: "white",
     }}
   >

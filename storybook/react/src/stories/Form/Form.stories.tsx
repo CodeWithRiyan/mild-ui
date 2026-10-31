@@ -88,11 +88,11 @@ export const RegistrationForm: Story = {
     const TermCondition = () => (
       <span>
         <span>I agree to the </span>
-        <a href="#" className="text-blue-600 hover:underline">
+        <a href="#" className="text-[color:var(--mild-color-accent)] hover:underline">
           Terms and Conditions
         </a>
         <span> and </span>
-        <a href="#" className="text-blue-600 hover:underline">
+        <a href="#" className="text-[color:var(--mild-color-accent)] hover:underline">
           Privacy Policy
         </a>
       </span>

@@ -25,7 +25,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const fill = (label: string, background = "var(--mild-color-primary-500)", color = "white") => (
+const fill = (label: string, background = "var(--mild-color-primary-700)", color = "white") => (
   <div
     style={{
       display: "grid",

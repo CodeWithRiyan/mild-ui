@@ -118,7 +118,7 @@ export const LabelWithError: Story = {
 export const CustomStyledLabel: Story = {
   render: (args) => (
     <FormLabelWrapper>
-      <FormLabel {...args} className="text-lg font-bold text-blue-600">
+      <FormLabel {...args} className="text-lg font-bold text-[color:var(--mild-color-accent)]">
         Custom Styled Label
       </FormLabel>
     </FormLabelWrapper>

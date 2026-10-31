@@ -125,7 +125,7 @@ export const DescriptionWithMarkup: Story = {
 export const CustomStyledDescription: Story = {
   render: (args) => (
     <FormDescriptionWrapper>
-      <FormDescription {...args} className="text-blue-600 font-medium">
+      <FormDescription {...args} className="text-[color:var(--mild-color-accent)] font-medium">
         This description has custom styling applied
       </FormDescription>
     </FormDescriptionWrapper>
@@ -247,11 +247,11 @@ export const DescriptionWithLinks: Story = {
     <FormDescriptionWrapper labelText="Terms of Service">
       <FormDescription {...args}>
         By creating an account, you agree to our{" "}
-        <a href="#" className="text-blue-600 underline hover:text-blue-800">
+        <a href="#" className="text-[color:var(--mild-color-accent)] underline hover:text-blue-800">
           Terms of Service
         </a>{" "}
         and{" "}
-        <a href="#" className="text-blue-600 underline hover:text-blue-800">
+        <a href="#" className="text-[color:var(--mild-color-accent)] underline hover:text-blue-800">
           Privacy Policy
         </a>
         .

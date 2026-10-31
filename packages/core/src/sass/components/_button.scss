@@ -16,7 +16,7 @@ $button-variants: (
   "solid": (
     "primary": (
       bg: var(--mild-color-accent),
-      color: var(--mild-color-white),
+      color: var(--mild-color-accent-foreground),
       border: var(--mild-color-accent),
       hover-bg: var(--mild-color-accent-hover),
       hover-border: var(--mild-color-accent-hover),
@@ -25,7 +25,7 @@ $button-variants: (
     ),
     "secondary": (
       bg: var(--mild-tone-neutral-500),
-      color: var(--mild-color-white),
+      color: var(--mild-tone-on-solid),
       border: var(--mild-tone-neutral-500),
       hover-bg: var(--mild-tone-neutral-600),
       hover-border: var(--mild-tone-neutral-600),
@@ -34,7 +34,7 @@ $button-variants: (
     ),
     "success": (
       bg: var(--mild-tone-success-500),
-      color: var(--mild-color-white),
+      color: var(--mild-tone-on-solid),
       border: var(--mild-tone-success-500),
       hover-bg: var(--mild-tone-success-600),
       hover-border: var(--mild-tone-success-600),
@@ -52,7 +52,7 @@ $button-variants: (
     ),
     "danger": (
       bg: var(--mild-tone-danger-500),
-      color: var(--mild-color-white),
+      color: var(--mild-tone-on-solid),
       border: var(--mild-tone-danger-500),
       hover-bg: var(--mild-tone-danger-600),
       hover-border: var(--mild-tone-danger-600),
@@ -61,7 +61,7 @@ $button-variants: (
     ),
     "gray": (
       bg: var(--mild-tone-neutral-400),
-      color: var(--mild-color-white),
+      color: var(--mild-tone-on-solid),
       border: var(--mild-tone-neutral-400),
       hover-bg: var(--mild-tone-neutral-500),
       hover-border: var(--mild-tone-neutral-500),

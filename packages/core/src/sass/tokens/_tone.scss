@@ -5,6 +5,8 @@
 /// Components ask for a tone (danger, success, ...) and a step, never for a hue, so re-pointing a
 /// tone re-colors every component at once. Mirrors packages/tokens/src/components/tone.json.
 
+@use "sass:map";
+
 $mild-tones: (
   "neutral": "gray",
   "danger": "red",
@@ -15,13 +17,35 @@ $mild-tones: (
 
 $mild-tone-steps: (50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950) !default;
 
+/// Light-theme steps that point at a darker palette step so the tone clears WCAG AA (4.5:1) as
+/// text on the page and as a background behind white text. Dark scopes mirror the scale instead.
+$mild-tone-contrast-steps: (
+  "danger": (
+    500: 600,
+    600: 700,
+  ),
+  "success": (
+    500: 700,
+    600: 800,
+  ),
+  "info": (
+    500: 700,
+    600: 800,
+  ),
+) !default;
+
 /// Emits `--mild-tone-<tone>-<step>: var(--mild-color-<hue>-<step>)`. Include it on every
 /// theme scope (`:root, [data-theme]`) so the palette references resolve against the scope's own
-/// palette, e.g. the remapped grays of the dark theme.
-@mixin generate-tone-properties() {
+/// palette, e.g. the remapped grays of the dark theme. Pass `$contrast: false` in dark scopes, which mirror each hue's scale (step 50 becomes 950) the
+/// same way the dark theme remaps the grays; 500 stays put.
+@mixin generate-tone-properties($contrast: true) {
+  --mild-tone-on-solid: #{if($contrast, var(--mild-color-white), var(--mild-color-black))};
   @each $tone, $hue in $mild-tones {
+    $overrides: if($contrast, map.get($mild-tone-contrast-steps, $tone), null);
     @each $step in $mild-tone-steps {
-      --mild-tone-#{$tone}-#{$step}: var(--mild-color-#{$hue}-#{$step});
+      $source: if($overrides, map.get($overrides, $step), null);
+      $mirrored: if($contrast or $tone == "neutral", $step, 1000 - $step);
+      --mild-tone-#{$tone}-#{$step}: var(--mild-color-#{$hue}-#{if($source, $source, $mirrored)});
     }
   }
 }

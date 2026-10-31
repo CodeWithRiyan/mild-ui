@@ -32,7 +32,7 @@ export const Default: Story = {
     template: `
       <div style="width: 20rem">
         <AspectRatio v-bind="args">
-          <div style="display: grid; place-items: center; background: var(--mild-color-primary-500); color: white; border-radius: var(--mild-radius-md)">{{ args.ratio }}</div>
+          <div style="display: grid; place-items: center; background: var(--mild-color-primary-700); color: white; border-radius: var(--mild-radius-md)">{{ args.ratio }}</div>
         </AspectRatio>
       </div>
     `,

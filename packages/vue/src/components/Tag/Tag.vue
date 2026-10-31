@@ -55,7 +55,11 @@ const classes = computed(() =>
 </script>
 
 <template>
-  <span :class="classes" :data-disabled="disabled ? '' : undefined">
+  <span
+    :class="classes"
+    :data-disabled="disabled ? '' : undefined"
+    :aria-disabled="disabled ? 'true' : undefined"
+  >
     <span v-if="$slots.icon" class="mild-tag__icon" aria-hidden="true"><slot name="icon" /></span>
     <span ref="label" class="mild-tag__label"><slot /></span>
     <TagCloseButton v-if="closable" :label="closeName" @click="close" />

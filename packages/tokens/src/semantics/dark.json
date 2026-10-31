@@ -73,5 +73,31 @@
     "$type": "color",
     "$value": "{color.gray.900}",
     "$description": "Matches $mild-destructive-foreground in packages/core/src/sass/themes/dark.scss: 6.41:1 on destructive."
+  },
+  "color": {
+    "$type": "color",
+    "accent": {
+      "$value": "{color.primary.400}",
+      "$description": "Brand accent on dark surfaces: a light step, since primary.700 is 3.0:1 on the dark background. Matches the dark scope in packages/core/src/sass/index.scss."
+    },
+    "accent-hover": {
+      "$value": "{color.primary.300}"
+    },
+    "accent-active": {
+      "$value": "{color.primary.200}"
+    },
+    "accent-foreground": {
+      "$value": "{color.primary.950}",
+      "$description": "Dark text on the light dark-theme accent: white on primary.400 is only 2.14:1."
+    },
+    "accent-soft": {
+      "$value": "{color.primary.700}"
+    },
+    "accent-subtle": {
+      "$value": "{color.primary.950}"
+    },
+    "accent-muted": {
+      "$value": "{color.primary.900}"
+    }
   }
 }

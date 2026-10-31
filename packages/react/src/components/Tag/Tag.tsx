@@ -55,6 +55,7 @@ export const Tag = React.forwardRef<HTMLSpanElement, TagProps>(
             className,
           )}
           data-disabled={disabled ? "" : undefined}
+          aria-disabled={disabled ? true : undefined}
           {...rest}
         >
           {icon !== undefined && icon !== null && (

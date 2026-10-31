@@ -53,7 +53,7 @@ export const Sizes = {
           key={size}
           size={size}
           style={{
-            background: "var(--mild-color-primary-100)",
+            background: "var(--mild-color-accent-muted)",
             paddingTop: ".5rem",
             paddingBottom: ".5rem",
           }}

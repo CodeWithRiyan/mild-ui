@@ -224,17 +224,17 @@
     },
     "accent": {
       "$type": "color",
-      "$value": "{color.primary.500}",
-      "$description": "The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss."
+      "$value": "{color.primary.700}",
+      "$description": "The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss. Step 700 so white text on it and the accent as text on the page both clear 4.5:1; 500 gave 2.77:1."
     },
     "accent-hover": {
       "$type": "color",
-      "$value": "{color.primary.600}",
+      "$value": "{color.primary.800}",
       "$description": "Accent on hover. Source: the :root block of packages/core/src/sass/index.scss."
     },
     "accent-active": {
       "$type": "color",
-      "$value": "{color.primary.700}",
+      "$value": "{color.primary.900}",
       "$description": "Accent while pressed. Source: the :root block of packages/core/src/sass/index.scss."
     },
     "accent-foreground": {

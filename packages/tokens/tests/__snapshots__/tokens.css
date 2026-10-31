@@ -330,8 +330,8 @@
   --mild-tone-danger-200: var(--mild-color-red-200);
   --mild-tone-danger-300: var(--mild-color-red-300);
   --mild-tone-danger-400: var(--mild-color-red-400);
-  --mild-tone-danger-500: var(--mild-color-red-500);
-  --mild-tone-danger-600: var(--mild-color-red-600);
+  --mild-tone-danger-500: var(--mild-color-red-600);
+  --mild-tone-danger-600: var(--mild-color-red-700);
   --mild-tone-danger-700: var(--mild-color-red-700);
   --mild-tone-danger-800: var(--mild-color-red-800);
   --mild-tone-danger-900: var(--mild-color-red-900);
@@ -341,8 +341,8 @@
   --mild-tone-success-200: var(--mild-color-green-200);
   --mild-tone-success-300: var(--mild-color-green-300);
   --mild-tone-success-400: var(--mild-color-green-400);
-  --mild-tone-success-500: var(--mild-color-green-500);
-  --mild-tone-success-600: var(--mild-color-green-600);
+  --mild-tone-success-500: var(--mild-color-green-700);
+  --mild-tone-success-600: var(--mild-color-green-800);
   --mild-tone-success-700: var(--mild-color-green-700);
   --mild-tone-success-800: var(--mild-color-green-800);
   --mild-tone-success-900: var(--mild-color-green-900);
@@ -363,15 +363,15 @@
   --mild-tone-info-200: var(--mild-color-blue-200);
   --mild-tone-info-300: var(--mild-color-blue-300);
   --mild-tone-info-400: var(--mild-color-blue-400);
-  --mild-tone-info-500: var(--mild-color-blue-500);
-  --mild-tone-info-600: var(--mild-color-blue-600);
+  --mild-tone-info-500: var(--mild-color-blue-700);
+  --mild-tone-info-600: var(--mild-color-blue-800);
   --mild-tone-info-700: var(--mild-color-blue-700);
   --mild-tone-info-800: var(--mild-color-blue-800);
   --mild-tone-info-900: var(--mild-color-blue-900);
   --mild-tone-info-950: var(--mild-color-blue-950);
-  --mild-color-accent: var(--mild-color-primary-500); /* The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-hover: var(--mild-color-primary-600); /* Accent on hover. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-active: var(--mild-color-primary-700); /* Accent while pressed. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent: var(--mild-color-primary-700); /* The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss. Step 700 so white text on it and the accent as text on the page both clear 4.5:1; 500 gave 2.77:1. */
+  --mild-color-accent-hover: var(--mild-color-primary-800); /* Accent on hover. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-active: var(--mild-color-primary-900); /* Accent while pressed. Source: the :root block of packages/core/src/sass/index.scss. */
   --mild-color-accent-soft: var(--mild-color-primary-300); /* Accent-tinted borders, e.g. hover on a checkbox. Source: the :root block of packages/core/src/sass/index.scss. */
   --mild-color-accent-subtle: var(--mild-color-primary-50); /* Accent-tinted backgrounds, e.g. hover on a ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
   --mild-color-accent-muted: var(--mild-color-primary-100); /* Stronger accent-tinted backgrounds, e.g. a pressed ghost button. Source: the :root block of packages/core/src/sass/index.scss. */

@@ -17,5 +17,12 @@
   --mild-input: var(--mild-color-gray-500); /* Same value as border, and the same fix; core hardcodes #262626 here too. */
   --mild-destructive: var(--mild-color-red-400); /* Matches $mild-destructive in packages/core/src/sass/themes/dark.scss. */
   --mild-destructive-foreground: var(--mild-color-gray-900); /* Matches $mild-destructive-foreground in packages/core/src/sass/themes/dark.scss: 6.41:1 on destructive. */
+  --mild-color-accent: var(--mild-color-primary-400); /* Brand accent on dark surfaces: a light step, since primary.700 is 3.0:1 on the dark background. Matches the dark scope in packages/core/src/sass/index.scss. */
+  --mild-color-accent-hover: var(--mild-color-primary-300);
+  --mild-color-accent-active: var(--mild-color-primary-200);
+  --mild-color-accent-foreground: var(--mild-color-primary-950); /* Dark text on the light dark-theme accent: white on primary.400 is only 2.14:1. */
+  --mild-color-accent-soft: var(--mild-color-primary-700);
+  --mild-color-accent-subtle: var(--mild-color-primary-950);
+  --mild-color-accent-muted: var(--mild-color-primary-900);
   --mild-ring: var(--mild-color-primary-400); /* Matches $mild-ring in packages/core/src/sass/themes/dark.scss: 9.24:1 on background, already well above the 3:1 non-text minimum. */
 }

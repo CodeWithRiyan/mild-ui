@@ -70,7 +70,7 @@ export const Controlled = {
 
     return (
       <div className="space-y-4">
-        <p className="text-sm text-gray-600">Selected: {value}</p>
+        <p className="text-sm text-[color:var(--mild-muted-foreground)]">Selected: {value}</p>
         <Radio
           items={[
             { value: "option1", label: "Option 1" },

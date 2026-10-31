@@ -10,7 +10,7 @@ const meta: Meta<typeof Box> = {
     docs: {
       description: {
         component:
-          'Layout primitive. Renders a `div` by default, or the element given with `as`. Its style props take design-token keys only (`padding="4"`, `width="1/2"`, `backgroundColor="primary-500"`) and resolve to themed `--mild-*` custom properties.',
+          'Layout primitive. Renders a `div` by default, or the element given with `as`. Its style props take design-token keys only (`padding="4"`, `width="1/2"`, `backgroundColor="primary-700"`) and resolve to themed `--mild-*` custom properties.',
       },
     },
   },
@@ -27,7 +27,7 @@ const meta: Meta<typeof Box> = {
     backgroundColor: { control: "text" },
     color: { control: "text" },
   },
-  args: { padding: "4", borderRadius: "lg", backgroundColor: "primary-500", color: "white" },
+  args: { padding: "4", borderRadius: "lg", backgroundColor: "primary-700", color: "white" },
 };
 
 export default meta;
@@ -47,9 +47,9 @@ export const FlexLayout: Story = {
     components: { Box, Text },
     template: `
       <Box display="flex" gap="3" padding="4" border-radius="md" background-color="gray-100">
-        <Box padding="3" border-radius="md" background-color="primary-500" color="white">One</Box>
-        <Box padding="3" border-radius="md" background-color="primary-600" color="white">Two</Box>
-        <Box padding="3" border-radius="md" background-color="primary-700" color="white">Three</Box>
+        <Box padding="3" border-radius="md" background-color="primary-700" color="white">One</Box>
+        <Box padding="3" border-radius="md" background-color="primary-800" color="white">Two</Box>
+        <Box padding="3" border-radius="md" background-color="primary-900" color="white">Three</Box>
       </Box>
     `,
   }),

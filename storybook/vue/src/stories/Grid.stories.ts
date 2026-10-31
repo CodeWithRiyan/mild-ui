@@ -31,7 +31,7 @@ export default meta;
 type Story = StoryObj<typeof Grid>;
 
 const cell = (label: string) =>
-  `<div style="padding: var(--mild-space-4); border-radius: var(--mild-radius-md); background: var(--mild-color-primary-500); color: white; text-align: center">${label}</div>`;
+  `<div style="padding: var(--mild-space-4); border-radius: var(--mild-radius-md); background: var(--mild-color-primary-700); color: white; text-align: center">${label}</div>`;
 
 export const Default: Story = {
   render: (args) => ({
