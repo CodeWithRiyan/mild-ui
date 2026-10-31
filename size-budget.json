@@ -39,6 +39,7 @@
     "CollapsibleTrigger": 2100,
     "ColorModeScript": 550,
     "Container": 1100,
+    "ContextMenu": 12400,
     "DataTable": 5700,
     "Dialog": 5650,
     "DialogBody": 5650,
@@ -61,6 +62,7 @@
     "Grid": 2550,
     "GridItem": 2550,
     "Heading": 1150,
+    "HoverCard": 11050,
     "IconButton": 1850,
     "Image": 1900,
     "Input": 1500,
@@ -78,6 +80,15 @@
     "List": 1400,
     "ListItem": 1400,
     "Map": 2100,
+    "Menu": 13200,
+    "MenuCheckboxItem": 2600,
+    "MenuItem": 2600,
+    "MenuLabel": 2600,
+    "MenuRadioGroup": 2600,
+    "MenuRadioItem": 2600,
+    "MenuSeparator": 2600,
+    "MenuSub": 2600,
+    "Popover": 11550,
     "Portal": 450,
     "NumberInput": 4150,
     "PinInput": 2850,
@@ -128,6 +139,6 @@
     "ToggleGroupItem": 3550,
     "Tooltip": 2300
   },
-  "full": 36864,
-  "css": 35840
+  "full": 50176,
+  "css": 36864
 }

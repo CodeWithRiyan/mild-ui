@@ -867,6 +867,32 @@ export type ContainerProps<T extends React_2.ElementType = "div"> = PolymorphicP
 export type ContainerSize = Breakpoint | "full";
 
 // @public
+export function ContextMenu(input: ContextMenuProps): React_2.ReactElement;
+
+// @public (undocumented)
+export namespace ContextMenu {
+    var // (undocumented)
+    displayName: string;
+}
+
+// @public (undocumented)
+export interface ContextMenuCoreProps extends OpenStateProps {
+    // (undocumented)
+    container?: PortalContainer;
+    disabled?: boolean;
+    label?: string;
+    // (undocumented)
+    size?: FloatingCoreProps["size"];
+}
+
+// @public (undocumented)
+export interface ContextMenuProps extends ContextMenuCoreProps {
+    children?: React_2.ReactNode;
+    className?: string;
+    trigger: React_2.ReactElement;
+}
+
+// @public
 export function cssVar(property: string, value?: string): string;
 
 // @public
@@ -1143,6 +1169,22 @@ export type FlexProps<T extends React_2.ElementType = "div"> = PolymorphicProps<
 export type FlexWrap = "nowrap" | "wrap" | "wrap-reverse";
 
 // @public (undocumented)
+export interface FloatingCoreProps extends OpenStateProps {
+    container?: PortalContainer;
+    disabled?: boolean;
+    offset?: number;
+    placement?: FloatingPlacement;
+    // (undocumented)
+    size?: FloatingSize;
+}
+
+// @public
+export type FloatingPlacement = "top" | "bottom" | "left" | "right" | "top-start" | "top-end" | "bottom-start" | "bottom-end" | "left-start" | "left-end" | "right-start" | "right-end";
+
+// @public (undocumented)
+export type FloatingSize = "sm" | "md" | "lg";
+
+// @public (undocumented)
 export type FontSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "6xl";
 
 // @public (undocumented)
@@ -1346,6 +1388,29 @@ export interface HeadingOwnProps extends HeadingCoreProps {
 
 // @public
 export type HeadingProps<T extends React_2.ElementType = "h2"> = PolymorphicProps<T, HeadingOwnProps>;
+
+// @public
+export function HoverCard(input: HoverCardProps): React_2.ReactElement;
+
+// @public (undocumented)
+export namespace HoverCard {
+    var // (undocumented)
+    displayName: string;
+}
+
+// @public (undocumented)
+export interface HoverCardCoreProps extends FloatingCoreProps {
+    closeDelay?: number;
+    label?: string;
+    openDelay?: number;
+}
+
+// @public (undocumented)
+export interface HoverCardProps extends HoverCardCoreProps {
+    children?: React_2.ReactNode;
+    className?: string;
+    trigger: React_2.ReactElement;
+}
 
 // @public
 export const IconButton: React_2.ForwardRefExoticComponent<IconButtonProps & React_2.RefAttributes<HTMLButtonElement>>;
@@ -1817,6 +1882,127 @@ export interface MapProps extends MapCoreProps, Omit<React_2.HTMLAttributes<HTML
 export type MapProvider = "openstreetmap";
 
 // @public
+export function Menu(input: MenuProps): React_2.ReactElement;
+
+// @public (undocumented)
+export namespace Menu {
+    var // (undocumented)
+    displayName: string;
+}
+
+// @public
+export const MenuCheckboxItem: React_2.ForwardRefExoticComponent<MenuCheckboxItemProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface MenuCheckboxItemProps extends Omit<MenuItemProps, "onSelect"> {
+    // (undocumented)
+    checked?: boolean;
+    // (undocumented)
+    defaultChecked?: boolean;
+    // (undocumented)
+    onCheckedChange?: (checked: boolean) => void;
+}
+
+// @public (undocumented)
+export interface MenuCoreProps extends FloatingCoreProps {
+    label?: string;
+}
+
+// @public
+export const MenuItem: React_2.ForwardRefExoticComponent<MenuItemProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface MenuItemCoreProps {
+    // (undocumented)
+    disabled?: boolean;
+    keepOpen?: boolean;
+    // (undocumented)
+    variant?: MenuItemVariant;
+}
+
+// Warning: (ae-forgotten-export) The symbol "DivProps" needs to be exported by the entry point index.d.mts
+//
+// @public (undocumented)
+export interface MenuItemProps extends MenuItemCoreProps, DivProps {
+    onSelect?: (event: React_2.MouseEvent<HTMLDivElement>) => void;
+    shortcut?: React_2.ReactNode;
+}
+
+// @public (undocumented)
+export type MenuItemVariant = "default" | "danger";
+
+// @public
+export function MenuLabel(input: DivProps): React_2.ReactElement;
+
+// @public (undocumented)
+export namespace MenuLabel {
+    var // (undocumented)
+    displayName: string;
+}
+
+// @public (undocumented)
+export interface MenuProps extends MenuCoreProps {
+    children?: React_2.ReactNode;
+    className?: string;
+    trigger: React_2.ReactElement;
+}
+
+// @public
+export function MenuRadioGroup(input: MenuRadioGroupProps): React_2.ReactElement;
+
+// @public (undocumented)
+export namespace MenuRadioGroup {
+    var // (undocumented)
+    displayName: string;
+}
+
+// @public (undocumented)
+export interface MenuRadioGroupProps extends DivProps {
+    // (undocumented)
+    defaultValue?: string;
+    // (undocumented)
+    onValueChange?: (value: string) => void;
+    // (undocumented)
+    value?: string;
+}
+
+// @public
+export const MenuRadioItem: React_2.ForwardRefExoticComponent<MenuRadioItemProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface MenuRadioItemProps extends Omit<MenuItemProps, "onSelect"> {
+    // (undocumented)
+    value: string;
+}
+
+// @public
+export function MenuSeparator(input: DivProps): React_2.ReactElement;
+
+// @public (undocumented)
+export namespace MenuSeparator {
+    var // (undocumented)
+    displayName: string;
+}
+
+// @public
+export function MenuSub(input: MenuSubProps): React_2.ReactElement;
+
+// @public (undocumented)
+export namespace MenuSub {
+    var // (undocumented)
+    displayName: string;
+}
+
+// @public (undocumented)
+export interface MenuSubProps extends Omit<DivProps, "children"> {
+    // (undocumented)
+    children?: React_2.ReactNode;
+    // (undocumented)
+    disabled?: boolean;
+    label: string;
+}
+
+// @public
 export function mergeThemes(...themes: Array<Partial<ThemeConfig>>): ThemeConfig;
 
 // @public
@@ -1861,6 +2047,13 @@ export interface NumberInputVariantProps {
 
 // @public (undocumented)
 export function numberInputVariants(props?: NumberInputVariantProps): string;
+
+// @public
+export interface OpenStateProps {
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    open?: boolean;
+}
 
 // @public
 export function openStreetMapEmbedUrl(location: MapLocation): string;
@@ -1929,6 +2122,29 @@ export type PolymorphicPropsWithRef<T extends React_2.ElementType, OwnProps> = P
 
 // @public
 export type PolymorphicRef<T extends React_2.ElementType> = React_2.ComponentPropsWithRef<T>["ref"];
+
+// @public
+export function Popover(input: PopoverProps): React_2.ReactElement;
+
+// @public (undocumented)
+export namespace Popover {
+    var // (undocumented)
+    displayName: string;
+}
+
+// @public (undocumented)
+export interface PopoverCoreProps extends FloatingCoreProps {
+    closeOnEscape?: boolean;
+    closeOnOutsidePress?: boolean;
+    label?: string;
+}
+
+// @public (undocumented)
+export interface PopoverProps extends PopoverCoreProps {
+    children?: React_2.ReactNode;
+    className?: string;
+    trigger: React_2.ReactElement;
+}
 
 // @public
 export function Portal(input: PortalProps): React_2.ReactElement;

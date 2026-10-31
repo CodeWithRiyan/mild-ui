@@ -1,0 +1,145 @@
+// packages/core/src/sass/components/_menu.scss
+/// Menu and context menu styling: a floating list of actions with submenus.
+/// @group components
+
+@use "../mixins/motion";
+
+.mild-menu {
+  // Placed by the positioner; this is where the menu sits before the first computation.
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--mild-z-dropdown);
+  min-width: 12rem;
+  padding: var(--mild-space-1);
+  font-size: var(--mild-font-size-sm);
+  line-height: var(--mild-line-height-normal);
+  color: var(--mild-foreground);
+  background-color: var(--mild-background);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  box-shadow: var(--mild-shadow-lg);
+  outline: none;
+  animation: mild-fade-in var(--mild-duration-150) var(--mild-easing-out);
+  @include motion.reduced-motion;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &--sm {
+    min-width: 9rem;
+    font-size: var(--mild-font-size-xs);
+  }
+
+  &--lg {
+    min-width: 16rem;
+    font-size: var(--mild-font-size-base);
+  }
+
+  // A submenu is placed by the positioner relative to its wrapper.
+  &--sub {
+    min-width: 10rem;
+  }
+}
+
+.mild-menu__sub {
+  position: relative;
+}
+
+.mild-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--mild-space-2);
+  padding: var(--mild-space-2) var(--mild-space-3);
+  border-radius: var(--mild-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+
+  &:hover,
+  &:focus,
+  &[data-highlighted] {
+    background-color: var(--mild-accent);
+  }
+
+  &:focus-visible {
+    outline: var(--mild-outline-width) solid var(--mild-ring);
+    outline-offset: calc(var(--mild-outline-width) * -1);
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--danger {
+    color: var(--mild-destructive);
+  }
+
+  // Room for the check mark so checkable and plain items line up.
+  &--checkable {
+    padding-inline-start: var(--mild-space-8);
+  }
+}
+
+.mild-menu__item-label {
+  flex: 1;
+}
+
+.mild-menu__indicator {
+  position: absolute;
+  inset-inline-start: var(--mild-space-2);
+  display: flex;
+  align-items: center;
+  width: var(--mild-space-4);
+  height: var(--mild-space-4);
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.mild-menu__shortcut {
+  margin-inline-start: auto;
+  padding-inline-start: var(--mild-space-4);
+  font-size: var(--mild-font-size-xs);
+  color: var(--mild-muted-foreground);
+}
+
+.mild-menu__chevron {
+  width: var(--mild-space-4);
+  height: var(--mild-space-4);
+  margin-inline-start: auto;
+}
+
+.mild-menu__label {
+  padding: var(--mild-space-2) var(--mild-space-3);
+  font-size: var(--mild-font-size-xs);
+  font-weight: var(--mild-font-weight-semibold);
+  color: var(--mild-muted-foreground);
+}
+
+.mild-menu__group + .mild-menu__group {
+  margin-top: var(--mild-space-1);
+}
+
+.mild-menu__separator {
+  height: var(--mild-border-width);
+  margin: var(--mild-space-1) calc(var(--mild-space-1) * -1);
+  background-color: var(--mild-border);
+}
+
+.mild-context-menu__anchor {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+// Menus open away from the trigger; right-to-left text mirrors the submenu chevron.
+[dir="rtl"] .mild-menu__chevron {
+  transform: scaleX(-1);
+}

@@ -29,6 +29,7 @@ const EXPECTED_COMPONENTS = [
   "Code",
   "Collapsible",
   "Container",
+  "ContextMenu",
   "DataTable",
   "Dialog",
   "Divider",
@@ -36,6 +37,7 @@ const EXPECTED_COMPONENTS = [
   "Form",
   "Grid",
   "Heading",
+  "HoverCard",
   "IconButton",
   "Image",
   "Input",
@@ -46,6 +48,8 @@ const EXPECTED_COMPONENTS = [
   "Link",
   "List",
   "Map",
+  "Menu",
+  "Popover",
   "Portal",
   "NumberInput",
   "PinInput",
@@ -88,9 +92,10 @@ function hasAnyAssertion(c: RenderCase): boolean {
 }
 
 describe("shared case catalogue", () => {
-  it(`covers all ${EXPECTED_COMPONENTS.length} components`, () => {
+  it("covers every expected component", () => {
     const components = ALL_CASES.map(([, c]) => c.component).sort();
     expect([...components].sort()).toEqual([...EXPECTED_COMPONENTS].sort());
+    expect(components).toEqual([...EXPECTED_COMPONENTS].sort());
   });
 
   describe.each(ALL_CASES)("%s", (_exportName, componentCases) => {

@@ -53,6 +53,17 @@ import {
   TableRow,
   DataTable,
   Portal,
+  MenuItem,
+  MenuCheckboxItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuLabel,
+  MenuSeparator,
+  MenuSub,
+  Popover,
+  HoverCard,
+  Menu,
+  ContextMenu,
   Tabs,
   TabsContent,
   TabsList,
@@ -595,6 +606,68 @@ describe("server rendering", () => {
           }),
         ),
       ["mild-data-table__empty", "No data", 'aria-busy="true"', "Loading..."],
+    ],
+    [
+      "Menu parts",
+      () =>
+        render(MenuRadioGroup, { defaultValue: "a" }, () => [
+          h(MenuItem, { shortcut: "X" }, () => "Cut"),
+          h(MenuItem, null, { default: () => "Copy", shortcut: () => "C" }),
+          h(MenuCheckboxItem, { defaultChecked: true, shortcut: "B" }, () => "Bold"),
+          h(MenuCheckboxItem, null, { default: () => "Grid", shortcut: () => "G" }),
+          h(MenuRadioItem, { value: "a", shortcut: "1" }, () => "A"),
+          h(MenuRadioItem, { value: "b" }, { default: () => "B", shortcut: () => "2" }),
+          h(MenuLabel, null, () => "Label"),
+          h(MenuSeparator),
+          h(MenuSub, { label: "More" }, () => "Sub"),
+        ]),
+      [
+        'role="menuitem"',
+        'role="menuitemcheckbox"',
+        'aria-checked="true"',
+        'role="separator"',
+        "hidden",
+      ],
+    ],
+    [
+      "Popover",
+      () =>
+        render(
+          Popover,
+          { defaultOpen: true },
+          { trigger: () => h("button", "Open"), default: () => "Body" },
+        ),
+      ['aria-haspopup="dialog"', 'aria-expanded="true"', "<button"],
+    ],
+    [
+      "HoverCard",
+      () =>
+        render(
+          HoverCard,
+          { defaultOpen: true },
+          { trigger: () => h("a", "Link"), default: () => "Body" },
+        ),
+      ["<a", "Link"],
+    ],
+    [
+      "Menu",
+      () =>
+        render(
+          Menu,
+          { defaultOpen: true },
+          { trigger: () => h("button", "Actions"), default: () => "Body" },
+        ),
+      ['aria-haspopup="menu"', "Actions"],
+    ],
+    [
+      "ContextMenu",
+      () =>
+        render(
+          ContextMenu,
+          { defaultOpen: true },
+          { trigger: () => h("div", "Canvas"), default: () => "Body" },
+        ),
+      ['tabindex="0"', "Canvas"],
     ],
     ["Portal", () => render(Portal, {}, () => h("i", "layered")), ["<!---->"]],
     [

@@ -44,3 +44,5 @@ export * from "./tooltip";
 export * from "./tokens";
 export * from "./polymorphic";
 export * from "./table";
+export * from "./popover";
+export * from "./menu";

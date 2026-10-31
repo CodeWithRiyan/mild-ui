@@ -75,7 +75,13 @@ function createDialog(options: DialogOptions): DialogInstance;
 function createField(options: FieldOptions): FieldInstance;
 
 // @public (undocumented)
+function createHoverIntent(options: HoverIntentOptions): HoverIntentInstance;
+
+// @public (undocumented)
 function createListbox(options: ListboxOptions): ListboxInstance;
+
+// @public (undocumented)
+function createMenu(options: MenuOptions): MenuInstance;
 
 // @public (undocumented)
 function createNumberInput(options: NumberInputOptions): NumberInputInstance;
@@ -85,6 +91,9 @@ function createOverlayLayer(options: OverlayLayerOptions): OverlayLayerInstance;
 
 // @public (undocumented)
 function createPinInput(options: PinInputOptions): PinInputInstance;
+
+// @public (undocumented)
+function createPopover(options: PopoverOptions): PopoverInstance;
 
 // @public (undocumented)
 function createPositioner(options: PositionerOptions): PositionerInstance;
@@ -196,6 +205,26 @@ function formatTime(value: Date, locale: string, options?: DateFormatOptions): s
 // @public
 function getOverlayDepth(): number;
 
+// @public (undocumented)
+interface HoverIntentInstance {
+    // (undocumented)
+    destroy: () => void;
+    // (undocumented)
+    isOpen: () => boolean;
+    setContent: (content: HTMLElement | null) => void;
+    setOpen: (open: boolean) => void;
+}
+
+// @public (undocumented)
+interface HoverIntentOptions {
+    closeDelay?: number;
+    // (undocumented)
+    onOpenChange?: (open: boolean) => void;
+    openDelay?: number;
+    // (undocumented)
+    trigger: HTMLElement;
+}
+
 declare namespace i18n {
     export {
         formatDate,
@@ -244,6 +273,33 @@ interface ListboxOptions {
     selectionFollowsFocus?: boolean;
     typeaheadTimeout?: number;
     value?: string | null;
+}
+
+declare namespace menu {
+    export {
+        createMenu,
+        MenuCloseReason,
+        MenuOptions,
+        MenuInstance
+    }
+}
+
+// @public
+type MenuCloseReason = "escape" | "tab" | "select";
+
+// @public (undocumented)
+interface MenuInstance {
+    destroy: () => void;
+}
+
+// @public (undocumented)
+interface MenuOptions {
+    hoverDelay?: number;
+    initialFocus?: "first" | "last" | "menu";
+    menu: HTMLElement;
+    onClose?: (reason: MenuCloseReason) => void;
+    positionSub?: (item: HTMLElement, sub: HTMLElement) => () => void;
+    trigger?: HTMLElement | null;
 }
 
 // @public (undocumented)
@@ -385,6 +441,30 @@ interface PinInputOptions extends Partial<PinInputConfig> {
 
 // @public
 type PinInputType = "numeric" | "alphanumeric";
+
+declare namespace popover {
+    export {
+        createPopover,
+        createHoverIntent,
+        PopoverOptions,
+        PopoverInstance,
+        HoverIntentOptions,
+        HoverIntentInstance
+    }
+}
+
+// @public (undocumented)
+interface PopoverInstance {
+    destroy: () => void;
+}
+
+// @public
+interface PopoverOptions {
+    autoFocus?: boolean;
+    content: HTMLElement;
+    onOpenChange?: (open: boolean) => void;
+    trigger: HTMLElement;
+}
 
 declare namespace portal {
     export {

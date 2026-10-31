@@ -211,6 +211,26 @@ const catalogue: Record<string, React.ReactElement> = {
       defaultSort={{ key: "n", direction: "ascending" }}
     />
   ),
+  Popover: (
+    <UI.Popover trigger={<button type="button">Open</button>} defaultOpen>
+      <p>Panel</p>
+    </UI.Popover>
+  ),
+  HoverCard: (
+    <UI.HoverCard trigger={<a href="/mild">@mild</a>} defaultOpen>
+      <p>Card</p>
+    </UI.HoverCard>
+  ),
+  Menu: (
+    <UI.Menu trigger={<button type="button">Actions</button>} defaultOpen>
+      <UI.MenuItem>Cut</UI.MenuItem>
+    </UI.Menu>
+  ),
+  ContextMenu: (
+    <UI.ContextMenu trigger={<div>Canvas</div>} defaultOpen>
+      <UI.MenuItem>Cut</UI.MenuItem>
+    </UI.ContextMenu>
+  ),
   Portal: (
     <UI.Portal>
       <i>layered</i>
@@ -225,7 +245,7 @@ const componentNames = Object.keys(UI).filter(
     !name.startsWith("Theme") &&
     !name.startsWith("ColorMode") &&
     // Compound parts are exercised through their root.
-    !/^(Dialog|AlertDialog|Tabs|Accordion|Collapsible|Card|Form|Select|Radio|Input|Toggle|Breadcrumb|List|Grid|Skeleton|Stat|Tag|Toast|Avatar|Table)[A-Z]/.test(
+    !/^(Dialog|AlertDialog|Tabs|Accordion|Collapsible|Card|Form|Select|Radio|Input|Toggle|Breadcrumb|List|Grid|Skeleton|Stat|Tag|Toast|Avatar|Table|Menu)[A-Z]/.test(
       name,
     ) &&
     ![

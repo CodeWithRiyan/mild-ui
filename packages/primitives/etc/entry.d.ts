@@ -4,6 +4,8 @@ export * as dialog from "../dist/dialog.js";
 export * as field from "../dist/field.js";
 export * as i18n from "../dist/i18n.js";
 export * as listbox from "../dist/listbox.js";
+export * as menu from "../dist/menu.js";
+export * as popover from "../dist/popover.js";
 export * as portal from "../dist/portal.js";
 export * as numberInput from "../dist/number-input.js";
 export * as pinInput from "../dist/pin-input.js";

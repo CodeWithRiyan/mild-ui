@@ -1,0 +1,53 @@
+// packages/core/src/sass/components/_popover.scss
+/// Popover and hover card styling: a floating panel placed by the positioner.
+/// @group components
+
+@use "../mixins/motion";
+
+.mild-popover,
+.mild-hover-card {
+  // Placed by the positioner; this is where the panel sits before the first computation.
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--mild-z-dropdown);
+  width: max-content;
+  max-width: calc(100vw - var(--mild-space-4));
+  padding: var(--mild-space-4);
+  font-size: var(--mild-font-size-sm);
+  line-height: var(--mild-line-height-normal);
+  color: var(--mild-foreground);
+  background-color: var(--mild-background);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-lg);
+  box-shadow: var(--mild-shadow-lg);
+  outline: none;
+  animation: mild-fade-in var(--mild-duration-150) var(--mild-easing-out);
+  @include motion.reduced-motion;
+
+  &--sm {
+    width: 14rem;
+    padding: var(--mild-space-3);
+    font-size: var(--mild-font-size-xs);
+  }
+
+  &--md {
+    width: 20rem;
+  }
+
+  &--lg {
+    width: 28rem;
+    padding: var(--mild-space-5);
+    font-size: var(--mild-font-size-base);
+  }
+}
+
+// Hover cards are read, not operated: narrower padding keeps them compact.
+.mild-hover-card {
+  padding: var(--mild-space-3);
+}
+
+.mild-popover:focus-visible {
+  outline: var(--mild-outline-width) solid var(--mild-ring);
+  outline-offset: var(--mild-ring-offset-width);
+}

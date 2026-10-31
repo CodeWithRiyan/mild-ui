@@ -40,6 +40,8 @@ export * from "./feedback";
 export * from "./toast";
 export * from "./dialog";
 export * from "./portal";
+export * from "./popover";
+export * from "./menu";
 export * from "./tooltip";
 export * from "./tabs";
 export * from "./disclosure";

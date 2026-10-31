@@ -6,6 +6,8 @@
     "field": 850,
     "i18n": 950,
     "listbox": 1300,
+    "menu": 1750,
+    "popover": 950,
     "portal": 800,
     "number-input": 1200,
     "pin-input": 1250,

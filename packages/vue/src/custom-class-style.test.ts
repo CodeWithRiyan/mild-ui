@@ -21,6 +21,8 @@ interface Case {
 const items = [{ value: "a", label: "Alpha" }];
 const inField = (part: VNode) => h(M.FormItem, { error: "Required" }, () => part);
 const inDialog = (part: VNode) => h(M.Dialog, { open: true }, () => h(M.DialogContent, () => part));
+const inMenu = (part: VNode) =>
+  h(M.Menu, { defaultOpen: true }, { trigger: () => h("button", "o"), default: () => part });
 const inTabs = (part: VNode) => h(M.Tabs, { defaultValue: "a" }, () => part);
 const inAccordion = (part: VNode) =>
   h(M.Accordion, { defaultValue: "a" }, () => h(M.AccordionItem, { value: "a" }, () => part));
@@ -205,6 +207,71 @@ const cases: Record<string, Case> = {
     // Renders no element of its own: the children are teleported; `class`/`style` are not applicable.
     create: () => h(M.Portal, { disabled: true }, () => h("i", CUSTOM)),
     expected: "i",
+  },
+  Popover: {
+    // The attributes go on the panel, not on the trigger.
+    create: () =>
+      h(
+        M.Popover,
+        { ...CUSTOM, defaultOpen: true },
+        { trigger: () => h("button", "o"), default: () => "p" },
+      ),
+    expected: "[role=dialog].mild-popover",
+  },
+  HoverCard: {
+    create: () =>
+      h(
+        M.HoverCard,
+        { ...CUSTOM, defaultOpen: true },
+        { trigger: () => h("a", "o"), default: () => "p" },
+      ),
+    expected: ".mild-hover-card",
+  },
+  Menu: {
+    create: () =>
+      h(
+        M.Menu,
+        { ...CUSTOM, defaultOpen: true },
+        { trigger: () => h("button", "o"), default: () => "p" },
+      ),
+    expected: "[role=menu].mild-menu",
+  },
+  ContextMenu: {
+    create: () =>
+      h(
+        M.ContextMenu,
+        { ...CUSTOM, defaultOpen: true },
+        { trigger: () => h("div", "o"), default: () => "p" },
+      ),
+    expected: "[role=menu].mild-menu",
+  },
+  MenuItem: {
+    create: () => inMenu(h(M.MenuItem, CUSTOM, () => "i")),
+    expected: "[role=menuitem].mild-menu__item",
+  },
+  MenuCheckboxItem: {
+    create: () => inMenu(h(M.MenuCheckboxItem, CUSTOM, () => "i")),
+    expected: "[role=menuitemcheckbox]",
+  },
+  MenuRadioGroup: {
+    create: () => inMenu(h(M.MenuRadioGroup, CUSTOM)),
+    expected: "[role=group].mild-menu__group",
+  },
+  MenuRadioItem: {
+    create: () =>
+      inMenu(
+        h(M.MenuRadioGroup, null, () => h(M.MenuRadioItem, { ...CUSTOM, value: "a" }, () => "i")),
+      ),
+    expected: "[role=menuitemradio]",
+  },
+  MenuLabel: {
+    create: () => inMenu(h(M.MenuLabel, CUSTOM, () => "l")),
+    expected: ".mild-menu__label",
+  },
+  MenuSeparator: { create: () => inMenu(h(M.MenuSeparator, CUSTOM)), expected: "[role=separator]" },
+  MenuSub: {
+    create: () => inMenu(h(M.MenuSub, { ...CUSTOM, label: "More" })),
+    expected: ".mild-menu__sub",
   },
   ToastRegion: {
     create: () => h(M.ToastRegion, { ...CUSTOM, placement: "top" }),

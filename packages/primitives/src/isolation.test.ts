@@ -71,6 +71,26 @@ describe("primitive isolation", () => {
       "toggle-group.ts",
       "tooltip.ts",
     ]);
+    expect([...primitives].sort()).toEqual(
+      [
+        "accordion.ts",
+        "checkbox.ts",
+        "dialog.ts",
+        "field.ts",
+        "i18n.ts",
+        "listbox.ts",
+        "menu.ts",
+        "popover.ts",
+        "portal.ts",
+        "positioner.ts",
+        "radio-group.ts",
+        "switch.ts",
+        "tabs.ts",
+        "toast.ts",
+        "toggle-group.ts",
+        "tooltip.ts",
+      ].sort(),
+    );
   });
 
   it.each(primitives)("%s bundles to exactly one module", async (entry) => {
