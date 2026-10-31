@@ -76,8 +76,8 @@
   --mild-color-yellow-800: #854d0e;
   --mild-color-yellow-900: #713f12;
   --mild-color-yellow-950: #422006;
-  --mild-color-white: #ffffff; /** Source: $mild-color-white. */
-  --mild-color-black: #000000; /** Source: $mild-color-black. */
+  --mild-color-white: #ffffff; /* Source: $mild-color-white. */
+  --mild-color-black: #000000; /* Source: $mild-color-black. */
   --mild-color-black-alpha-0: rgba(0, 0, 0, 0);
   --mild-color-black-alpha-10: rgba(0, 0, 0, 0.1);
   --mild-color-black-alpha-20: rgba(0, 0, 0, 0.2);
@@ -162,7 +162,7 @@
   --mild-radius-2xl: 1rem;
   --mild-radius-3xl: 1.5rem;
   --mild-radius-full: 9999px;
-  --mild-space-base: 0.25rem; /** Base spacing unit (4px). Source: $mild-spacing-base. */
+  --mild-space-base: 0.25rem; /* Base spacing unit (4px). Source: $mild-spacing-base. */
   --mild-space-0: 0px;
   --mild-space-1: 0.25rem;
   --mild-space-2: 0.5rem;
@@ -235,11 +235,11 @@
   --mild-letter-spacing-wide: 0.025em;
   --mild-letter-spacing-wider: 0.05em;
   --mild-letter-spacing-widest: 0.1em;
-  --mild-z-raised: 1; /** Lifts a focused or hovered item above its siblings, e.g. an attached button in a group. */
-  --mild-z-dropdown: 50; /** Listboxes and menus anchored to a trigger. */
-  --mild-z-modal: 50; /** Modal overlay and dialog. */
-  --mild-z-toast: 60; /** Toast region, above modals. */
-  --mild-z-tooltip: 70; /** Tooltips, above everything else. */
+  --mild-z-raised: 1; /* Lifts a focused or hovered item above its siblings, e.g. an attached button in a group. */
+  --mild-z-dropdown: 50; /* Listboxes and menus anchored to a trigger. */
+  --mild-z-modal: 50; /* Modal overlay and dialog. */
+  --mild-z-toast: 60; /* Toast region, above modals. */
+  --mild-z-tooltip: 70; /* Tooltips, above everything else. */
   --mild-transition-none: none;
   --mild-color-primary-50: var(--mild-color-blue-50);
   --mild-color-primary-100: var(--mild-color-blue-100);
@@ -307,7 +307,7 @@
   --mild-color-error-800: var(--mild-color-red-800);
   --mild-color-error-900: var(--mild-color-red-900);
   --mild-color-error-950: var(--mild-color-red-950);
-  --mild-color-accent-foreground: var(--mild-color-white); /** Text and icons on top of the accent. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-foreground: var(--mild-color-white); /* Text and icons on top of the accent. Source: the :root block of packages/core/src/sass/index.scss. */
   --mild-transition-all: all var(--mild-duration-150) var(--mild-easing-in-out);
   --mild-transition-default: all var(--mild-duration-150) var(--mild-easing-in-out);
   --mild-transition-colors: color var(--mild-duration-150) var(--mild-easing-in-out);
@@ -369,10 +369,10 @@
   --mild-tone-info-800: var(--mild-color-blue-800);
   --mild-tone-info-900: var(--mild-color-blue-900);
   --mild-tone-info-950: var(--mild-color-blue-950);
-  --mild-color-accent: var(--mild-color-primary-500); /** The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-hover: var(--mild-color-primary-600); /** Accent on hover. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-active: var(--mild-color-primary-700); /** Accent while pressed. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-soft: var(--mild-color-primary-300); /** Accent-tinted borders, e.g. hover on a checkbox. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-subtle: var(--mild-color-primary-50); /** Accent-tinted backgrounds, e.g. hover on a ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-muted: var(--mild-color-primary-100); /** Stronger accent-tinted backgrounds, e.g. a pressed ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent: var(--mild-color-primary-500); /* The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-hover: var(--mild-color-primary-600); /* Accent on hover. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-active: var(--mild-color-primary-700); /* Accent while pressed. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-soft: var(--mild-color-primary-300); /* Accent-tinted borders, e.g. hover on a checkbox. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-subtle: var(--mild-color-primary-50); /* Accent-tinted backgrounds, e.g. hover on a ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-muted: var(--mild-color-primary-100); /* Stronger accent-tinted backgrounds, e.g. a pressed ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
 }

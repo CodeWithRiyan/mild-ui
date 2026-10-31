@@ -3,19 +3,19 @@
  */
 
 [data-theme="dark"] {
-  --mild-background: #0a0a0a; /** Matches $mild-background in packages/core/src/sass/themes/dark.scss. Not a palette shade: core hardcodes this hex rather than referencing color.gray.950 (#030712). */
-  --mild-foreground: #fafafa; /** Matches $mild-foreground in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
-  --mild-muted: #262626; /** Matches $mild-muted in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
-  --mild-muted-foreground: #a3a3a3; /** Matches $mild-muted-foreground in packages/core/src/sass/themes/dark.scss: 7.85:1 on background, 6.00:1 on muted. Not a palette shade; see background above. */
-  --mild-card: #0a0a0a; /** Matches $mild-card in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
-  --mild-card-foreground: #fafafa; /** Matches $mild-card-foreground in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
-  --mild-popover: #0a0a0a; /** Matches $mild-popover in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
-  --mild-popover-foreground: #fafafa; /** Matches $mild-popover-foreground in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
-  --mild-accent: #262626; /** Matches $mild-accent in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
-  --mild-accent-foreground: #fafafa; /** Matches $mild-accent-foreground in packages/core/src/sass/themes/dark.scss: 14.50:1 on accent. */
-  --mild-border: var(--mild-color-gray-500); /** core hardcodes #262626 here (same as muted), which is 1.31:1 on background and fails the 3:1 non-text contrast minimum (WCAG 1.4.11). color.gray.500 is 4.10:1; see scripts/check-contrast.ts. */
-  --mild-input: var(--mild-color-gray-500); /** Same value as border, and the same fix; core hardcodes #262626 here too. */
-  --mild-destructive: var(--mild-color-red-400); /** Matches $mild-destructive in packages/core/src/sass/themes/dark.scss. */
-  --mild-destructive-foreground: var(--mild-color-gray-900); /** Matches $mild-destructive-foreground in packages/core/src/sass/themes/dark.scss: 6.41:1 on destructive. */
-  --mild-ring: var(--mild-color-primary-400); /** Matches $mild-ring in packages/core/src/sass/themes/dark.scss: 9.24:1 on background, already well above the 3:1 non-text minimum. */
+  --mild-background: #0a0a0a; /* Matches $mild-background in packages/core/src/sass/themes/dark.scss. Not a palette shade: core hardcodes this hex rather than referencing color.gray.950 (#030712). */
+  --mild-foreground: #fafafa; /* Matches $mild-foreground in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
+  --mild-muted: #262626; /* Matches $mild-muted in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
+  --mild-muted-foreground: #a3a3a3; /* Matches $mild-muted-foreground in packages/core/src/sass/themes/dark.scss: 7.85:1 on background, 6.00:1 on muted. Not a palette shade; see background above. */
+  --mild-card: #0a0a0a; /* Matches $mild-card in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
+  --mild-card-foreground: #fafafa; /* Matches $mild-card-foreground in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
+  --mild-popover: #0a0a0a; /* Matches $mild-popover in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
+  --mild-popover-foreground: #fafafa; /* Matches $mild-popover-foreground in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
+  --mild-accent: #262626; /* Matches $mild-accent in packages/core/src/sass/themes/dark.scss. Not a palette shade; see background above. */
+  --mild-accent-foreground: #fafafa; /* Matches $mild-accent-foreground in packages/core/src/sass/themes/dark.scss: 14.50:1 on accent. */
+  --mild-border: var(--mild-color-gray-500); /* core hardcodes #262626 here (same as muted), which is 1.31:1 on background and fails the 3:1 non-text contrast minimum (WCAG 1.4.11). color.gray.500 is 4.10:1; see scripts/check-contrast.ts. */
+  --mild-input: var(--mild-color-gray-500); /* Same value as border, and the same fix; core hardcodes #262626 here too. */
+  --mild-destructive: var(--mild-color-red-400); /* Matches $mild-destructive in packages/core/src/sass/themes/dark.scss. */
+  --mild-destructive-foreground: var(--mild-color-gray-900); /* Matches $mild-destructive-foreground in packages/core/src/sass/themes/dark.scss: 6.41:1 on destructive. */
+  --mild-ring: var(--mild-color-primary-400); /* Matches $mild-ring in packages/core/src/sass/themes/dark.scss: 9.24:1 on background, already well above the 3:1 non-text minimum. */
 }

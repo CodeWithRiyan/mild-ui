@@ -3,19 +3,19 @@
  */
 
 [data-theme="high-contrast"] {
-  --mild-background: #ffffff; /** New theme, not present in @mild-ui/core. Pure white/black maximize contrast (21:1) instead of referencing the gray scale. */
-  --mild-foreground: #000000; /** New theme, not present in @mild-ui/core. 21:1 on background. */
-  --mild-muted-foreground: #000000; /** New theme, not present in @mild-ui/core. 16.96:1 on muted; see muted above. */
-  --mild-border: #000000; /** New theme, not present in @mild-ui/core. 21:1 on background, far above the 3:1 non-text minimum (WCAG 1.4.11). */
-  --mild-input: #000000; /** Same value as border. */
-  --mild-card: #ffffff; /** Same value as background. */
-  --mild-card-foreground: #000000; /** Same value as foreground. */
-  --mild-popover: #ffffff; /** Same value as background. */
-  --mild-popover-foreground: #000000; /** Same value as foreground. */
-  --mild-accent-foreground: #ffffff; /** New theme, not present in @mild-ui/core. 17.74:1 on accent. */
-  --mild-destructive-foreground: #ffffff; /** New theme, not present in @mild-ui/core. 6.47:1 on destructive. */
-  --mild-muted: var(--mild-color-gray-200); /** New theme, not present in @mild-ui/core. Text stays pure black rather than gray, so muted surfaces don't need a dimmer foreground to read as 'muted'. */
-  --mild-accent: var(--mild-color-gray-900); /** New theme, not present in @mild-ui/core. A solid near-black block instead of a subtle tint, so the accented state stays unambiguous. */
-  --mild-destructive: var(--mild-color-red-700); /** New theme, not present in @mild-ui/core. Darker than light.json's destructive for extra margin. */
-  --mild-ring: var(--mild-color-primary-900); /** New theme, not present in @mild-ui/core. 9.46:1 on background; a distinct hue from the black border/text so focus is still visible as a separate signal. */
+  --mild-background: #ffffff; /* New theme, not present in @mild-ui/core. Pure white/black maximize contrast (21:1) instead of referencing the gray scale. */
+  --mild-foreground: #000000; /* New theme, not present in @mild-ui/core. 21:1 on background. */
+  --mild-muted-foreground: #000000; /* New theme, not present in @mild-ui/core. 16.96:1 on muted; see muted above. */
+  --mild-border: #000000; /* New theme, not present in @mild-ui/core. 21:1 on background, far above the 3:1 non-text minimum (WCAG 1.4.11). */
+  --mild-input: #000000; /* Same value as border. */
+  --mild-card: #ffffff; /* Same value as background. */
+  --mild-card-foreground: #000000; /* Same value as foreground. */
+  --mild-popover: #ffffff; /* Same value as background. */
+  --mild-popover-foreground: #000000; /* Same value as foreground. */
+  --mild-accent-foreground: #ffffff; /* New theme, not present in @mild-ui/core. 17.74:1 on accent. */
+  --mild-destructive-foreground: #ffffff; /* New theme, not present in @mild-ui/core. 6.47:1 on destructive. */
+  --mild-muted: var(--mild-color-gray-200); /* New theme, not present in @mild-ui/core. Text stays pure black rather than gray, so muted surfaces don't need a dimmer foreground to read as 'muted'. */
+  --mild-accent: var(--mild-color-gray-900); /* New theme, not present in @mild-ui/core. A solid near-black block instead of a subtle tint, so the accented state stays unambiguous. */
+  --mild-destructive: var(--mild-color-red-700); /* New theme, not present in @mild-ui/core. Darker than light.json's destructive for extra margin. */
+  --mild-ring: var(--mild-color-primary-900); /* New theme, not present in @mild-ui/core. 9.46:1 on background; a distinct hue from the black border/text so focus is still visible as a separate signal. */
 }

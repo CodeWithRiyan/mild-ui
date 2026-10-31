@@ -3,19 +3,19 @@
  */
 
 [data-theme="light"] {
-  --mild-destructive-foreground: #ffffff; /** core uses color.gray.50 here. Pure white gives a little more margin on the darker destructive red above (4.83:1 vs. 4.62:1) and there is no #ffffff primitive to reference. */
-  --mild-background: var(--mild-color-gray-50); /** Matches $mild-background in packages/core/src/sass/themes/light.scss. */
-  --mild-foreground: var(--mild-color-gray-900); /** Matches $mild-foreground in packages/core/src/sass/themes/light.scss. */
-  --mild-muted: var(--mild-color-gray-100); /** Matches $mild-muted in packages/core/src/sass/themes/light.scss. */
-  --mild-muted-foreground: var(--mild-color-gray-600); /** core uses color.gray.500 here, which is 4.39:1 on muted and fails WCAG AA (4.5:1) for text. color.gray.600 is 6.87:1 on muted and 7.23:1 on background; see scripts/check-contrast.ts. */
-  --mild-border: var(--mild-color-gray-500); /** core uses color.gray.200 here, which is 1.18:1 on background and fails the 3:1 non-text contrast minimum (WCAG 1.4.11). color.gray.500 is 4.63:1; see scripts/check-contrast.ts. */
-  --mild-input: var(--mild-color-gray-500); /** Same value as border, and the same fix; core uses color.gray.200 here too. */
-  --mild-card: var(--mild-color-gray-50); /** Matches $mild-card in packages/core/src/sass/themes/light.scss. */
-  --mild-card-foreground: var(--mild-color-gray-900); /** Matches $mild-card-foreground in packages/core/src/sass/themes/light.scss. */
-  --mild-popover: var(--mild-color-gray-50); /** Matches $mild-popover in packages/core/src/sass/themes/light.scss. */
-  --mild-popover-foreground: var(--mild-color-gray-900); /** Matches $mild-popover-foreground in packages/core/src/sass/themes/light.scss. */
-  --mild-accent: var(--mild-color-gray-100); /** Matches $mild-accent in packages/core/src/sass/themes/light.scss. */
-  --mild-accent-foreground: var(--mild-color-gray-900); /** Matches $mild-accent-foreground in packages/core/src/sass/themes/light.scss. */
-  --mild-destructive: var(--mild-color-red-600); /** core uses color.red.500 here, which only reaches 3.60:1 (3.76:1 with a pure white foreground) and fails WCAG AA (4.5:1) for text. color.red.600 is 4.83:1 with a white foreground; see scripts/check-contrast.ts. */
-  --mild-ring: var(--mild-color-primary-600); /** core uses color.primary.500 here, which is 2.65:1 on background and fails the 3:1 non-text contrast minimum (WCAG 1.4.11). color.primary.600 is 3.92:1; see scripts/check-contrast.ts. */
+  --mild-destructive-foreground: #ffffff; /* core uses color.gray.50 here. Pure white gives a little more margin on the darker destructive red above (4.83:1 vs. 4.62:1) and there is no #ffffff primitive to reference. */
+  --mild-background: var(--mild-color-gray-50); /* Matches $mild-background in packages/core/src/sass/themes/light.scss. */
+  --mild-foreground: var(--mild-color-gray-900); /* Matches $mild-foreground in packages/core/src/sass/themes/light.scss. */
+  --mild-muted: var(--mild-color-gray-100); /* Matches $mild-muted in packages/core/src/sass/themes/light.scss. */
+  --mild-muted-foreground: var(--mild-color-gray-600); /* core uses color.gray.500 here, which is 4.39:1 on muted and fails WCAG AA (4.5:1) for text. color.gray.600 is 6.87:1 on muted and 7.23:1 on background; see scripts/check-contrast.ts. */
+  --mild-border: var(--mild-color-gray-500); /* core uses color.gray.200 here, which is 1.18:1 on background and fails the 3:1 non-text contrast minimum (WCAG 1.4.11). color.gray.500 is 4.63:1; see scripts/check-contrast.ts. */
+  --mild-input: var(--mild-color-gray-500); /* Same value as border, and the same fix; core uses color.gray.200 here too. */
+  --mild-card: var(--mild-color-gray-50); /* Matches $mild-card in packages/core/src/sass/themes/light.scss. */
+  --mild-card-foreground: var(--mild-color-gray-900); /* Matches $mild-card-foreground in packages/core/src/sass/themes/light.scss. */
+  --mild-popover: var(--mild-color-gray-50); /* Matches $mild-popover in packages/core/src/sass/themes/light.scss. */
+  --mild-popover-foreground: var(--mild-color-gray-900); /* Matches $mild-popover-foreground in packages/core/src/sass/themes/light.scss. */
+  --mild-accent: var(--mild-color-gray-100); /* Matches $mild-accent in packages/core/src/sass/themes/light.scss. */
+  --mild-accent-foreground: var(--mild-color-gray-900); /* Matches $mild-accent-foreground in packages/core/src/sass/themes/light.scss. */
+  --mild-destructive: var(--mild-color-red-600); /* core uses color.red.500 here, which only reaches 3.60:1 (3.76:1 with a pure white foreground) and fails WCAG AA (4.5:1) for text. color.red.600 is 4.83:1 with a white foreground; see scripts/check-contrast.ts. */
+  --mild-ring: var(--mild-color-primary-600); /* core uses color.primary.500 here, which is 2.65:1 on background and fails the 3:1 non-text contrast minimum (WCAG 1.4.11). color.primary.600 is 3.92:1; see scripts/check-contrast.ts. */
 }
