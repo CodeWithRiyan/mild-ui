@@ -67,6 +67,9 @@ interface RunCasesOptions {
  * runComponentCases(buttonCases, (c) => <Button {...c.props}>{c.children}</Button>);
  * ```
  */
+// Axe runs once per case, so a catalogue of cases can outlast the default 5 s on a busy CI machine.
+const AXE_TEST_TIMEOUT_MS = 30_000;
+
 export function runComponentCases(
   componentCases: ComponentCases,
   createElement: ElementFactory,
@@ -106,6 +109,7 @@ export function runComponentCases(
           root.removeAttribute(RESOLVED_ATTRIBUTE);
         }
       },
+      AXE_TEST_TIMEOUT_MS,
     );
   });
 }
