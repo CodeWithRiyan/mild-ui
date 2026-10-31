@@ -198,14 +198,9 @@
   --mild-space-1-5: 0.375rem;
   --mild-space-2-5: 0.625rem;
   --mild-space-3-5: 0.875rem;
-  --mild-font-family-sans:
-    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-    "Noto Color Emoji";
-  --mild-font-family-serif: Georgia, Cambria, "Times New Roman", Times, serif;
-  --mild-font-family-mono:
-    "JetBrains Mono", "SF Mono", Monaco, Inconsolata, "Roboto Mono", source-code-pro, Menlo,
-    Consolas, "DejaVu Sans Mono", monospace;
+  --mild-font-family-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --mild-font-family-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
+  --mild-font-family-mono: 'JetBrains Mono', 'SF Mono', Monaco, Inconsolata, 'Roboto Mono', source-code-pro, Menlo, Consolas, 'DejaVu Sans Mono', monospace;
   --mild-font-size-xs: 0.75rem;
   --mild-font-size-sm: 0.875rem;
   --mild-font-size-base: 1rem;
@@ -312,9 +307,7 @@
   --mild-color-error-800: var(--mild-color-red-800);
   --mild-color-error-900: var(--mild-color-red-900);
   --mild-color-error-950: var(--mild-color-red-950);
-  --mild-color-accent-foreground: var(
-    --mild-color-white
-  ); /** Text and icons on top of the accent. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-foreground: var(--mild-color-white); /** Text and icons on top of the accent. Source: the :root block of packages/core/src/sass/index.scss. */
   --mild-transition-all: all var(--mild-duration-150) var(--mild-easing-in-out);
   --mild-transition-default: all var(--mild-duration-150) var(--mild-easing-in-out);
   --mild-transition-colors: color var(--mild-duration-150) var(--mild-easing-in-out);
@@ -376,22 +369,10 @@
   --mild-tone-info-800: var(--mild-color-blue-800);
   --mild-tone-info-900: var(--mild-color-blue-900);
   --mild-tone-info-950: var(--mild-color-blue-950);
-  --mild-color-accent: var(
-    --mild-color-primary-500
-  ); /** The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-hover: var(
-    --mild-color-primary-600
-  ); /** Accent on hover. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-active: var(
-    --mild-color-primary-700
-  ); /** Accent while pressed. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-soft: var(
-    --mild-color-primary-300
-  ); /** Accent-tinted borders, e.g. hover on a checkbox. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-subtle: var(
-    --mild-color-primary-50
-  ); /** Accent-tinted backgrounds, e.g. hover on a ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
-  --mild-color-accent-muted: var(
-    --mild-color-primary-100
-  ); /** Stronger accent-tinted backgrounds, e.g. a pressed ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent: var(--mild-color-primary-500); /** The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-hover: var(--mild-color-primary-600); /** Accent on hover. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-active: var(--mild-color-primary-700); /** Accent while pressed. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-soft: var(--mild-color-primary-300); /** Accent-tinted borders, e.g. hover on a checkbox. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-subtle: var(--mild-color-primary-50); /** Accent-tinted backgrounds, e.g. hover on a ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-muted: var(--mild-color-primary-100); /** Stronger accent-tinted backgrounds, e.g. a pressed ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
 }

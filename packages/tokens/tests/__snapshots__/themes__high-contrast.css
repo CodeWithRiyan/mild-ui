@@ -14,16 +14,8 @@
   --mild-popover-foreground: #000000; /** Same value as foreground. */
   --mild-accent-foreground: #ffffff; /** New theme, not present in @mild-ui/core. 17.74:1 on accent. */
   --mild-destructive-foreground: #ffffff; /** New theme, not present in @mild-ui/core. 6.47:1 on destructive. */
-  --mild-muted: var(
-    --mild-color-gray-200
-  ); /** New theme, not present in @mild-ui/core. Text stays pure black rather than gray, so muted surfaces don't need a dimmer foreground to read as 'muted'. */
-  --mild-accent: var(
-    --mild-color-gray-900
-  ); /** New theme, not present in @mild-ui/core. A solid near-black block instead of a subtle tint, so the accented state stays unambiguous. */
-  --mild-destructive: var(
-    --mild-color-red-700
-  ); /** New theme, not present in @mild-ui/core. Darker than light.json's destructive for extra margin. */
-  --mild-ring: var(
-    --mild-color-primary-900
-  ); /** New theme, not present in @mild-ui/core. 9.46:1 on background; a distinct hue from the black border/text so focus is still visible as a separate signal. */
+  --mild-muted: var(--mild-color-gray-200); /** New theme, not present in @mild-ui/core. Text stays pure black rather than gray, so muted surfaces don't need a dimmer foreground to read as 'muted'. */
+  --mild-accent: var(--mild-color-gray-900); /** New theme, not present in @mild-ui/core. A solid near-black block instead of a subtle tint, so the accented state stays unambiguous. */
+  --mild-destructive: var(--mild-color-red-700); /** New theme, not present in @mild-ui/core. Darker than light.json's destructive for extra margin. */
+  --mild-ring: var(--mild-color-primary-900); /** New theme, not present in @mild-ui/core. 9.46:1 on background; a distinct hue from the black border/text so focus is still visible as a separate signal. */
 }

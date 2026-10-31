@@ -1,3 +1,4 @@
+
 // Do not edit directly, this file was auto-generated.
 
 $mild-duration-75: 75ms !default;
@@ -142,21 +143,11 @@ $mild-dimension-5-12: 41.666667% !default;
 $mild-dimension-7-12: 58.333333% !default;
 $mild-dimension-11-12: 91.666667% !default;
 $mild-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !default;
-$mild-shadow-sm:
-  0 1px 2px 0 rgba(0, 0, 0, 0.05),
-  0 1px 3px 0 rgba(0, 0, 0, 0.1) !default;
-$mild-shadow-base:
-  0 1px 3px 0 rgba(0, 0, 0, 0.1),
-  0 1px 2px 0 rgba(0, 0, 0, 0.06) !default;
-$mild-shadow-md:
-  0 4px 6px -1px rgba(0, 0, 0, 0.1),
-  0 2px 4px -1px rgba(0, 0, 0, 0.06) !default;
-$mild-shadow-lg:
-  0 10px 15px -3px rgba(0, 0, 0, 0.1),
-  0 4px 6px -2px rgba(0, 0, 0, 0.05) !default;
-$mild-shadow-xl:
-  0 20px 25px -5px rgba(0, 0, 0, 0.1),
-  0 10px 10px -5px rgba(0, 0, 0, 0.04) !default;
+$mild-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.1) !default;
+$mild-shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !default;
+$mild-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !default;
+$mild-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !default;
+$mild-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !default;
 $mild-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !default;
 $mild-shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06) !default;
 $mild-shadow-none: none !default;
@@ -205,24 +196,9 @@ $mild-space-0-5: 0.125rem !default;
 $mild-space-1-5: 0.375rem !default;
 $mild-space-2-5: 0.625rem !default;
 $mild-space-3-5: 0.875rem !default;
-$mild-font-family-sans:
-  Inter,
-  -apple-system,
-  BlinkMacSystemFont,
-  "Segoe UI",
-  Roboto,
-  "Helvetica Neue",
-  Arial,
-  "Noto Sans",
-  sans-serif,
-  "Apple Color Emoji",
-  "Segoe UI Emoji",
-  "Segoe UI Symbol",
-  "Noto Color Emoji" !default;
-$mild-font-family-serif: Georgia, Cambria, "Times New Roman", Times, serif !default;
-$mild-font-family-mono:
-  "JetBrains Mono", "SF Mono", Monaco, Inconsolata, "Roboto Mono", source-code-pro, Menlo, Consolas,
-  "DejaVu Sans Mono", monospace !default;
+$mild-font-family-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji' !default;
+$mild-font-family-serif: Georgia, Cambria, 'Times New Roman', Times, serif !default;
+$mild-font-family-mono: 'JetBrains Mono', 'SF Mono', Monaco, Inconsolata, 'Roboto Mono', source-code-pro, Menlo, Consolas, 'DejaVu Sans Mono', monospace !default;
 $mild-font-size-xs: 0.75rem !default;
 $mild-font-size-sm: 0.875rem !default;
 $mild-font-size-base: 1rem !default;

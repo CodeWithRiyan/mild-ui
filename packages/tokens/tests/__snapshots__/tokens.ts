@@ -4,7 +4,7 @@
  */
 
 export const tokens = {
-  duration: {
+  "duration": {
     "75": "75ms",
     "100": "100ms",
     "150": "150ms",
@@ -14,22 +14,22 @@ export const tokens = {
     "700": "700ms",
     "1000": "1000ms",
   },
-  easing: {
-    linear: "linear",
-    in: "cubic-bezier(0.4, 0, 1, 1)",
-    out: "cubic-bezier(0, 0, 0.2, 1)",
+  "easing": {
+    "linear": "linear",
+    "in": "cubic-bezier(0.4, 0, 1, 1)",
+    "out": "cubic-bezier(0, 0, 0.2, 1)",
     "in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
   },
-  breakpoint: {
-    xs: "0",
-    sm: "640px",
-    md: "768px",
-    lg: "1024px",
-    xl: "1280px",
+  "breakpoint": {
+    "xs": "0",
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px",
     "2xl": "1536px",
   },
-  color: {
-    blue: {
+  "color": {
+    "blue": {
       "50": "#f0f9ff",
       "100": "#e0f2fe",
       "200": "#bae6fd",
@@ -42,7 +42,7 @@ export const tokens = {
       "900": "#0c4a6e",
       "950": "#082f49",
     },
-    gray: {
+    "gray": {
       "50": "#f9fafb",
       "100": "#f3f4f6",
       "200": "#e5e7eb",
@@ -55,7 +55,7 @@ export const tokens = {
       "900": "#111827",
       "950": "#030712",
     },
-    red: {
+    "red": {
       "50": "#fef2f2",
       "100": "#fee2e2",
       "200": "#fecaca",
@@ -68,7 +68,7 @@ export const tokens = {
       "900": "#7f1d1d",
       "950": "#450a0a",
     },
-    green: {
+    "green": {
       "50": "#f0fdf4",
       "100": "#dcfce7",
       "200": "#bbf7d0",
@@ -81,7 +81,7 @@ export const tokens = {
       "900": "#14532d",
       "950": "#052e16",
     },
-    yellow: {
+    "yellow": {
       "50": "#fefce8",
       "100": "#fef9c3",
       "200": "#fef08a",
@@ -94,8 +94,8 @@ export const tokens = {
       "900": "#713f12",
       "950": "#422006",
     },
-    white: "#ffffff",
-    black: "#000000",
+    "white": "#ffffff",
+    "black": "#000000",
     "black-alpha": {
       "0": "rgba(0, 0, 0, 0)",
       "10": "rgba(0, 0, 0, 0.1)",
@@ -120,7 +120,7 @@ export const tokens = {
       "80": "rgba(255, 255, 255, 0.8)",
       "90": "rgba(255, 255, 255, 0.9)",
     },
-    primary: {
+    "primary": {
       "50": "#f0f9ff",
       "100": "#e0f2fe",
       "200": "#bae6fd",
@@ -133,7 +133,7 @@ export const tokens = {
       "900": "#0c4a6e",
       "950": "#082f49",
     },
-    secondary: {
+    "secondary": {
       "50": "#f9fafb",
       "100": "#f3f4f6",
       "200": "#e5e7eb",
@@ -146,7 +146,7 @@ export const tokens = {
       "900": "#111827",
       "950": "#030712",
     },
-    success: {
+    "success": {
       "50": "#f0fdf4",
       "100": "#dcfce7",
       "200": "#bbf7d0",
@@ -159,7 +159,7 @@ export const tokens = {
       "900": "#14532d",
       "950": "#052e16",
     },
-    warning: {
+    "warning": {
       "50": "#fefce8",
       "100": "#fef9c3",
       "200": "#fef08a",
@@ -172,7 +172,7 @@ export const tokens = {
       "900": "#713f12",
       "950": "#422006",
     },
-    danger: {
+    "danger": {
       "50": "#fef2f2",
       "100": "#fee2e2",
       "200": "#fecaca",
@@ -185,7 +185,7 @@ export const tokens = {
       "900": "#7f1d1d",
       "950": "#450a0a",
     },
-    error: {
+    "error": {
       "50": "#fef2f2",
       "100": "#fee2e2",
       "200": "#fecaca",
@@ -198,7 +198,7 @@ export const tokens = {
       "900": "#7f1d1d",
       "950": "#450a0a",
     },
-    accent: "#0ea5e9",
+    "accent": "#0ea5e9",
     "accent-hover": "#0284c7",
     "accent-active": "#0369a1",
     "accent-foreground": "#ffffff",
@@ -206,8 +206,8 @@ export const tokens = {
     "accent-subtle": "#f0f9ff",
     "accent-muted": "#e0f2fe",
   },
-  dimension: {
-    full: "100%",
+  "dimension": {
+    "full": "100%",
     "1-2": "50%",
     "1-3": "33.333333%",
     "2-3": "66.666667%",
@@ -254,30 +254,30 @@ export const tokens = {
     "7-12": "58.333333%",
     "11-12": "91.666667%",
   },
-  shadow: {
-    xs: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
-    sm: "0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.1)",
-    base: "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)",
-    md: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-    lg: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
-    xl: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
+  "shadow": {
+    "xs": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+    "sm": "0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.1)",
+    "base": "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)",
+    "md": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+    "lg": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
+    "xl": "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
     "2xl": "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
-    inner: "inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)",
-    none: "none",
+    "inner": "inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)",
+    "none": "none",
   },
-  radius: {
-    none: "0px",
-    sm: "0.125rem",
-    base: "0.25rem",
-    md: "0.375rem",
-    lg: "0.5rem",
-    xl: "0.75rem",
+  "radius": {
+    "none": "0px",
+    "sm": "0.125rem",
+    "base": "0.25rem",
+    "md": "0.375rem",
+    "lg": "0.5rem",
+    "xl": "0.75rem",
     "2xl": "1rem",
     "3xl": "1.5rem",
-    full: "9999px",
+    "full": "9999px",
   },
   "space-base": "0.25rem",
-  space: {
+  "space": {
     "0": "0px",
     "1": "0.25rem",
     "2": "0.5rem",
@@ -308,15 +308,15 @@ export const tokens = {
     "72": "18rem",
     "80": "20rem",
     "96": "24rem",
-    px: "1px",
+    "px": "1px",
     "0-5": "0.125rem",
     "1-5": "0.375rem",
     "2-5": "0.625rem",
     "3-5": "0.875rem",
   },
-  font: {
-    family: {
-      sans: [
+  "font": {
+    "family": {
+      "sans": [
         "Inter",
         "-apple-system",
         "BlinkMacSystemFont",
@@ -331,8 +331,8 @@ export const tokens = {
         "Segoe UI Symbol",
         "Noto Color Emoji",
       ],
-      serif: ["Georgia", "Cambria", "Times New Roman", "Times", "serif"],
-      mono: [
+      "serif": ["Georgia","Cambria","Times New Roman","Times","serif"],
+      "mono": [
         "JetBrains Mono",
         "SF Mono",
         "Monaco",
@@ -345,12 +345,12 @@ export const tokens = {
         "monospace",
       ],
     },
-    size: {
-      xs: "0.75rem",
-      sm: "0.875rem",
-      base: "1rem",
-      lg: "1.125rem",
-      xl: "1.25rem",
+    "size": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
       "2xl": "1.5rem",
       "3xl": "1.875rem",
       "4xl": "2.25rem",
@@ -360,52 +360,52 @@ export const tokens = {
       "8xl": "6rem",
       "9xl": "8rem",
     },
-    weight: {
-      thin: 100,
-      extralight: 200,
-      light: 300,
-      normal: 400,
-      medium: 500,
-      semibold: 600,
-      bold: 700,
-      extrabold: 800,
-      black: 900,
+    "weight": {
+      "thin": 100,
+      "extralight": 200,
+      "light": 300,
+      "normal": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800,
+      "black": 900,
     },
   },
   "line-height": {
-    none: 1,
-    tight: 1.25,
-    snug: 1.375,
-    normal: 1.5,
-    relaxed: 1.625,
-    loose: 2,
+    "none": 1,
+    "tight": 1.25,
+    "snug": 1.375,
+    "normal": 1.5,
+    "relaxed": 1.625,
+    "loose": 2,
   },
   "letter-spacing": {
-    tighter: "-0.05em",
-    tight: "-0.025em",
-    normal: "0em",
-    wide: "0.025em",
-    wider: "0.05em",
-    widest: "0.1em",
+    "tighter": "-0.05em",
+    "tight": "-0.025em",
+    "normal": "0em",
+    "wide": "0.025em",
+    "wider": "0.05em",
+    "widest": "0.1em",
   },
-  z: {
-    raised: 1,
-    dropdown: 50,
-    modal: 50,
-    toast: 60,
-    tooltip: 70,
+  "z": {
+    "raised": 1,
+    "dropdown": 50,
+    "modal": 50,
+    "toast": 60,
+    "tooltip": 70,
   },
-  transition: {
-    none: "none",
-    all: "all 150ms cubic-bezier(0.4, 0, 0.2, 1)",
-    default: "all 150ms cubic-bezier(0.4, 0, 0.2, 1)",
-    colors: "color 150ms cubic-bezier(0.4, 0, 0.2, 1)",
-    opacity: "opacity 150ms cubic-bezier(0.4, 0, 0.2, 1)",
-    shadow: "box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1)",
-    transform: "transform 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+  "transition": {
+    "none": "none",
+    "all": "all 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+    "default": "all 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+    "colors": "color 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+    "opacity": "opacity 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+    "shadow": "box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+    "transform": "transform 150ms cubic-bezier(0.4, 0, 0.2, 1)",
   },
-  tone: {
-    neutral: {
+  "tone": {
+    "neutral": {
       "50": "#f9fafb",
       "100": "#f3f4f6",
       "200": "#e5e7eb",
@@ -418,7 +418,7 @@ export const tokens = {
       "900": "#111827",
       "950": "#030712",
     },
-    danger: {
+    "danger": {
       "50": "#fef2f2",
       "100": "#fee2e2",
       "200": "#fecaca",
@@ -431,7 +431,7 @@ export const tokens = {
       "900": "#7f1d1d",
       "950": "#450a0a",
     },
-    success: {
+    "success": {
       "50": "#f0fdf4",
       "100": "#dcfce7",
       "200": "#bbf7d0",
@@ -444,7 +444,7 @@ export const tokens = {
       "900": "#14532d",
       "950": "#052e16",
     },
-    warning: {
+    "warning": {
       "50": "#fefce8",
       "100": "#fef9c3",
       "200": "#fef08a",
@@ -457,7 +457,7 @@ export const tokens = {
       "900": "#713f12",
       "950": "#422006",
     },
-    info: {
+    "info": {
       "50": "#f0f9ff",
       "100": "#e0f2fe",
       "200": "#bae6fd",
