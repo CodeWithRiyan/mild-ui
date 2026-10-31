@@ -43,3 +43,7 @@ pnpm-debug.log*
 *.sln
 *.sw?
 site/assets/mild-ui.min.css
+
+# Playwright output
+test-results
+playwright-report

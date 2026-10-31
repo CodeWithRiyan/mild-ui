@@ -64,6 +64,24 @@ And for every Vue component (`pnpm --filter @mild-ui/vue test:coverage`):
 
 The pre-commit hook formats staged files with Prettier, runs `eslint --fix` on staged `.ts`, `.tsx`, and `.vue` files, and Stylelint on staged component SCSS; a commit with remaining lint errors is rejected.
 
+### Visual regression and hydration smoke tests (Playwright)
+
+```bash
+pnpm exec playwright install chromium   # once; Chromium is the only browser used
+pnpm test:visual                        # both playgrounds at 375 and 1280 px, light and dark
+pnpm test:smoke                         # builds templates/next-app-router and templates/nuxt against
+                                        # the local packages, then fails on any console error/warning
+```
+
+`test:smoke` needs the packages built first (`pnpm --filter "./packages/*" build`). Configs:
+`playwright.config.ts` (visual), `playwright.smoke.config.ts` (smoke), shared in `playwright.shared.ts`.
+
+Baselines live in `e2e/__screenshots__` and carry the platform in the file name (`-darwin`,
+`-linux`) because fonts render differently per OS. A diff means a style changed: if the change is
+intended, run `pnpm test:visual:update`, review the new images, and commit them. Linux baselines
+(the ones CI compares against) come from the manual "Visual baselines" workflow: run it from the
+Actions tab, download the artifact, and commit its files into `e2e/__screenshots__`.
+
 ## Pull requests
 
 1. Branch from `main`. Direct pushes to `main` are blocked.
