@@ -35,7 +35,7 @@ export interface TabsProps
 }
 
 /** Tabs root: owns the selected value and hands it to `TabsList`/`TabsTrigger`/`TabsContent`. */
-export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
+const TabsRoot = React.forwardRef<HTMLDivElement, TabsProps>(
   (
     {
       value: valueProp,
@@ -87,7 +87,7 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
     );
   },
 );
-Tabs.displayName = "Tabs";
+TabsRoot.displayName = "Tabs";
 
 export interface TabsListProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
@@ -218,3 +218,13 @@ export const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(
   },
 );
 TabsContent.displayName = "TabsContent";
+
+/**
+ * Tabs root with its parts as properties: `Tabs.List`, `Tabs.Trigger` and `Tabs.Panel`. The flat
+ * names (`TabsList`, `TabsTrigger`, `TabsContent`) stay exported and are the same components.
+ */
+export const Tabs = /* @__PURE__ */ Object.assign(TabsRoot, {
+  List: TabsList,
+  Trigger: TabsTrigger,
+  Panel: TabsContent,
+});

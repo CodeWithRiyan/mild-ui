@@ -1,9 +1,10 @@
 <!-- packages/vue/src/components/Dialog/Dialog.vue -->
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, ref } from "vue";
 import { cn } from "../../utils/cn";
 import { useId } from "../../composables/useId";
 import { provideDialog } from "./context";
+import Portal from "../Portal/Portal.vue";
 import type { DialogProps } from "../../types/dialog";
 
 // Attributes (class, style) go on the overlay, not on the teleport.
@@ -21,6 +22,7 @@ const props = withDefaults(defineProps<DialogProps>(), {
   initialFocus: undefined,
   finalFocus: undefined,
   blurOverlay: false,
+  container: null,
 });
 
 const emit = defineEmits<{
@@ -29,11 +31,6 @@ const emit = defineEmits<{
 }>();
 
 const baseId = useId();
-// Teleports cannot be server-rendered: the dialog mounts once the page is hydrated.
-const mounted = ref(false);
-onMounted(() => {
-  mounted.value = true;
-});
 
 const closeOnOverlayClick = computed(
   () => props.closeOnOverlayClick ?? props.role !== "alertdialog",
@@ -63,7 +60,7 @@ function onOverlayClick(event: MouseEvent): void {
 </script>
 
 <template>
-  <Teleport v-if="mounted && open" to="body">
+  <Portal v-if="open" :container="container">
     <div
       :class="cn('mild-modal-overlay', blurOverlay && 'mild-modal-overlay--blur')"
       data-dialog-overlay=""
@@ -72,5 +69,5 @@ function onOverlayClick(event: MouseEvent): void {
     >
       <slot />
     </div>
-  </Teleport>
+  </Portal>
 </template>

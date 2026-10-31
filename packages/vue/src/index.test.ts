@@ -53,6 +53,7 @@ const COMPONENT_EXPORTS = [
   "Switch",
   "Table",
   "DataTable",
+  "Portal",
   "Tabs",
   "Tag",
   "Text",

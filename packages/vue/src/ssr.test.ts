@@ -52,6 +52,7 @@ import {
   TableHeader,
   TableRow,
   DataTable,
+  Portal,
   Tabs,
   TabsContent,
   TabsList,
@@ -564,6 +565,12 @@ describe("server rendering", () => {
           }),
         ),
       ["mild-data-table__empty", "No data", 'aria-busy="true"', "Loading..."],
+    ],
+    ["Portal", () => render(Portal, {}, () => h("i", "layered")), ["<!---->"]],
+    [
+      "Portal disabled",
+      () => render(Portal, { disabled: true }, () => h("i", "layered")),
+      ["<i>layered</i>"],
     ],
   ] as const)("renders %s on the server", async (_name, renderComponent, expected) => {
     const html = await renderComponent();

@@ -72,3 +72,17 @@ export const Multiple = {
     </Accordion>
   ),
 } satisfies Story;
+
+/** The parts as properties of the root; the flat names above are the same components. */
+export const CompoundNames = {
+  render: () => (
+    <Accordion defaultValue="shipping" className="w-96">
+      <Accordion.Item value="shipping">
+        <Accordion.Trigger>Shipping</Accordion.Trigger>
+        <Accordion.Content>
+          <Text as="p">Ships in two days.</Text>
+        </Accordion.Content>
+      </Accordion.Item>
+    </Accordion>
+  ),
+} satisfies Story;

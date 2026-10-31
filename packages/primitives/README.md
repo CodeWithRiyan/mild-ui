@@ -21,6 +21,7 @@ npm install @mild-ui/primitives
 | `@mild-ui/primitives/tooltip`      | `createTooltip`                                              | [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)                                                                                        |
 | `@mild-ui/primitives/toast`        | `createToastTimer`                                           | [Alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/): auto-dismiss that pauses on hover and focus                                               |
 | `@mild-ui/primitives/field`        | `createField`                                                | [Names and descriptions](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/)                                                         |
+| `@mild-ui/primitives/portal`       | `createOverlayLayer`, `resolvePortalContainer`               | Overlay stack and portal target for popovers, menus, dialogs and toasts: only the topmost layer handles Escape and outside presses                  |
 | `@mild-ui/primitives/positioner`   | `createPositioner`                                           | Anchored placement for popovers, menus and lists: flip, shift, arrow, width match (on `@floating-ui/dom`)                                           |
 | `@mild-ui/primitives/i18n`         | `formatDate`, `formatTime`, `formatNumber`, `firstDayOfWeek` | `Intl`-based helpers, no date library; Indonesian weeks start on Monday                                                                             |
 

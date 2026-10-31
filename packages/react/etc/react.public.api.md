@@ -9,7 +9,11 @@ import { default as default_2 } from 'react';
 import * as React_2 from 'react';
 
 // @public
-export const Accordion: React_2.ForwardRefExoticComponent<AccordionProps & React_2.RefAttributes<HTMLDivElement>>;
+export const Accordion: React_2.ForwardRefExoticComponent<AccordionProps & React_2.RefAttributes<HTMLDivElement>> & {
+    Item: React_2.ForwardRefExoticComponent<AccordionItemProps & React_2.RefAttributes<HTMLDivElement>>;
+    Trigger: React_2.ForwardRefExoticComponent<AccordionTriggerProps & React_2.RefAttributes<HTMLButtonElement>>;
+    Content: React_2.ForwardRefExoticComponent<AccordionContentProps & React_2.RefAttributes<HTMLDivElement>>;
+};
 
 // @public
 export const AccordionContent: React_2.ForwardRefExoticComponent<AccordionContentProps & React_2.RefAttributes<HTMLDivElement>>;
@@ -936,14 +940,18 @@ export interface DataTableSort {
 // @public (undocumented)
 export const defaultTheme: ThemeConfig;
 
+// Warning: (ae-forgotten-export) The symbol "DialogRoot" needs to be exported by the entry point index.d.mts
+//
 // @public
-export function Dialog(input: DialogProps): React_2.ReactElement | null;
-
-// @public (undocumented)
-export namespace Dialog {
-    var // (undocumented)
-    displayName: string;
-}
+export const Dialog: typeof DialogRoot & {
+    Content: React_2.ForwardRefExoticComponent<DialogContentProps & React_2.RefAttributes<HTMLDivElement>>;
+    Header: React_2.ForwardRefExoticComponent<DialogHeaderProps & React_2.RefAttributes<HTMLDivElement>>;
+    Title: React_2.ForwardRefExoticComponent<DialogTitleProps & React_2.RefAttributes<HTMLHeadingElement>>;
+    Description: React_2.ForwardRefExoticComponent<DialogDescriptionProps & React_2.RefAttributes<HTMLParagraphElement>>;
+    Body: React_2.ForwardRefExoticComponent<DialogBodyProps & React_2.RefAttributes<HTMLDivElement>>;
+    Footer: React_2.ForwardRefExoticComponent<DialogFooterProps & React_2.RefAttributes<HTMLDivElement>>;
+    CloseButton: React_2.ForwardRefExoticComponent<DialogCloseButtonProps & React_2.RefAttributes<HTMLButtonElement>>;
+};
 
 // @public (undocumented)
 export const DialogBody: React_2.ForwardRefExoticComponent<DialogBodyProps & React_2.RefAttributes<HTMLDivElement>>;
@@ -974,6 +982,7 @@ export interface DialogCoreProps {
     blurOverlay?: boolean;
     closeOnEscape?: boolean;
     closeOnOverlayClick?: boolean;
+    container?: PortalContainer;
     finalFocusRef?: React.RefObject<HTMLElement | null>;
     initialFocusRef?: React.RefObject<HTMLElement | null>;
     onOpenChange?: (open: boolean) => void;
@@ -1837,6 +1846,30 @@ export type PolymorphicPropsWithRef<T extends React_2.ElementType, OwnProps> = P
 // @public
 export type PolymorphicRef<T extends React_2.ElementType> = React_2.ComponentPropsWithRef<T>["ref"];
 
+// @public
+export function Portal(input: PortalProps): React_2.ReactElement;
+
+// @public (undocumented)
+export namespace Portal {
+    var // (undocumented)
+    displayName: string;
+}
+
+// @public
+export type PortalContainer = HTMLElement | string | null;
+
+// @public (undocumented)
+export interface PortalCoreProps {
+    container?: PortalContainer;
+    disabled?: boolean;
+}
+
+// @public (undocumented)
+export interface PortalProps extends PortalCoreProps {
+    // (undocumented)
+    children?: React_2.ReactNode;
+}
+
 // @public (undocumented)
 export type PositionValue = "static" | "relative" | "absolute" | "fixed" | "sticky";
 
@@ -2613,7 +2646,11 @@ export type TableVariant = "simple" | "striped" | "outline";
 export const tabPanelId: (baseId: string, value: string) => string;
 
 // @public
-export const Tabs: React_2.ForwardRefExoticComponent<TabsProps & React_2.RefAttributes<HTMLDivElement>>;
+export const Tabs: React_2.ForwardRefExoticComponent<TabsProps & React_2.RefAttributes<HTMLDivElement>> & {
+    List: React_2.ForwardRefExoticComponent<TabsListProps & React_2.RefAttributes<HTMLDivElement>>;
+    Trigger: React_2.ForwardRefExoticComponent<TabsTriggerProps & React_2.RefAttributes<HTMLButtonElement>>;
+    Panel: React_2.ForwardRefExoticComponent<TabsContentProps & React_2.RefAttributes<HTMLDivElement>>;
+};
 
 // @public (undocumented)
 export type TabsActivation = "automatic" | "manual";

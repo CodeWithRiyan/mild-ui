@@ -29,6 +29,8 @@
   "files": [
     "dist/",
     "src/styles/",
+    "codemods/*.mjs",
+    "codemods/*.d.mts",
     "README.md"
   ],
   "main": "./dist/index.cjs",

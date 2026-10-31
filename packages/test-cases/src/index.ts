@@ -19,6 +19,7 @@ export { breadcrumbCases } from "./cases/breadcrumb.cases";
 export { checkboxCases } from "./cases/checkbox.cases";
 export { circularProgressCases } from "./cases/circular-progress.cases";
 export { closeButtonCases } from "./cases/close-button.cases";
+export { portalCases } from "./cases/portal.cases";
 export { collapsibleCases } from "./cases/collapsible.cases";
 export { codeCases } from "./cases/code.cases";
 export { containerCases } from "./cases/container.cases";

@@ -74,3 +74,28 @@ function DialogDemo(args: DialogProps) {
 export const Default = {
   render: (args) => <DialogDemo {...args} />,
 } satisfies Story;
+
+function CompoundDialogDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open dialog</Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>Compound names</Dialog.Title>
+            <Dialog.CloseButton />
+          </Dialog.Header>
+          <Dialog.Body>
+            <Dialog.Description>The parts are properties of Dialog.</Dialog.Description>
+          </Dialog.Body>
+        </Dialog.Content>
+      </Dialog>
+    </>
+  );
+}
+
+/** The parts as properties of the root; the flat names above are the same components. */
+export const CompoundNames = {
+  render: () => <CompoundDialogDemo />,
+} satisfies Story;

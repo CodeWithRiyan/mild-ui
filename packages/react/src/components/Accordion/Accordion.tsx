@@ -58,7 +58,7 @@ function toArray(value: string | string[] | null | undefined): string[] {
  * Accordion root. `type="single"` (default) opens one panel at a time, `type="multiple"` any
  * number. Compose with `AccordionItem` > `AccordionTrigger` + `AccordionContent`.
  */
-export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>((props, ref) => {
+const AccordionRoot = React.forwardRef<HTMLDivElement, AccordionProps>((props, ref) => {
   const {
     type = "single",
     value: valueProp,
@@ -135,7 +135,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>((props
     </AccordionContext.Provider>
   );
 });
-Accordion.displayName = "Accordion";
+AccordionRoot.displayName = "Accordion";
 
 export interface AccordionItemProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string;
@@ -263,3 +263,14 @@ export const AccordionContent = React.forwardRef<HTMLDivElement, AccordionConten
   },
 );
 AccordionContent.displayName = "AccordionContent";
+
+/**
+ * Accordion root with its parts as properties: `Accordion.Item`, `Accordion.Trigger` and
+ * `Accordion.Content`. The flat names (`AccordionItem`, ...) stay exported and are the same
+ * components.
+ */
+export const Accordion = /* @__PURE__ */ Object.assign(AccordionRoot, {
+  Item: AccordionItem,
+  Trigger: AccordionTrigger,
+  Content: AccordionContent,
+});

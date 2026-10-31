@@ -196,6 +196,11 @@ const cases: Record<string, Case> = {
     create: () => h(M.ToastProvider, {}, () => h("i", CUSTOM)),
     expected: "i",
   },
+  Portal: {
+    // Renders no element of its own: the children are teleported; `class`/`style` are not applicable.
+    create: () => h(M.Portal, { disabled: true }, () => h("i", CUSTOM)),
+    expected: "i",
+  },
   ToastRegion: {
     create: () => h(M.ToastRegion, { ...CUSTOM, placement: "top" }),
     expected: "[role=region].mild-toast-region",

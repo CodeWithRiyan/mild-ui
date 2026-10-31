@@ -76,3 +76,17 @@ export const Vertical = {
   args: { orientation: "vertical", variant: "underline", defaultValue: "account" },
   render: Default.render,
 } satisfies Story;
+
+/** The parts as properties of the root; the flat names above are the same components. */
+export const CompoundNames = {
+  render: () => (
+    <Tabs defaultValue="account" className="w-96">
+      <Tabs.List aria-label="Compound names">
+        <Tabs.Trigger value="account">Account</Tabs.Trigger>
+        <Tabs.Trigger value="password">Password</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Panel value="account">Manage your account details.</Tabs.Panel>
+      <Tabs.Panel value="password">Change your password.</Tabs.Panel>
+    </Tabs>
+  ),
+} satisfies Story;

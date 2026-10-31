@@ -1,9 +1,10 @@
 <!-- packages/vue/src/components/Toast/ToastProvider.vue -->
 <script setup lang="ts">
-import { computed, onMounted, readonly, ref } from "vue";
+import { computed, readonly, ref } from "vue";
 import { provideToast } from "./context";
 import ToastRegion from "./ToastRegion.vue";
 import Toast from "./Toast.vue";
+import Portal from "../Portal/Portal.vue";
 import type {
   ToastData,
   ToastOptions,
@@ -31,11 +32,6 @@ const PLACEMENTS: readonly ToastPlacement[] = [
 
 let nextToastId = 0;
 const toasts = ref<ToastData[]>([]);
-// The regions are teleports: they mount once the page is hydrated.
-const mounted = ref(false);
-onMounted(() => {
-  mounted.value = true;
-});
 
 function dismiss(id: string): void {
   toasts.value = toasts.value.filter((entry) => entry.id !== id);
@@ -87,7 +83,7 @@ function close(entry: ToastData): void {
 
 <template>
   <slot />
-  <Teleport v-if="mounted" to="body">
+  <Portal>
     <ToastRegion
       v-for="region in regions"
       :key="region.placement"
@@ -109,5 +105,5 @@ function close(entry: ToastData): void {
         <template v-if="entry.icon" #icon><component :is="entry.icon" /></template>
       </Toast>
     </ToastRegion>
-  </Teleport>
+  </Portal>
 </template>

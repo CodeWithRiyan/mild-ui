@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Text } from "@mild-ui/vue";
+import { h } from "vue";
 
 const meta: Meta<typeof Accordion> = {
   title: "Disclosure/Accordion",
@@ -55,4 +56,17 @@ export const Default: Story = {
 export const Multiple: Story = {
   args: { type: "multiple", defaultValue: ["shipping", "returns"], variant: "bordered" },
   render: Default.render,
+};
+
+/** The parts as properties of the root; the flat names above are the same components. */
+export const CompoundNames: Story = {
+  render: () => ({
+    render: () =>
+      h(Accordion, { defaultValue: "shipping", class: "w-96" }, () =>
+        h(Accordion.Item, { value: "shipping" }, () => [
+          h(Accordion.Trigger, null, () => "Shipping"),
+          h(Accordion.Content, null, () => "Ships in two days."),
+        ]),
+      ),
+  }),
 };

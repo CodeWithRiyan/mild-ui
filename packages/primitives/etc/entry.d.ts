@@ -4,6 +4,7 @@ export * as dialog from "../dist/dialog.js";
 export * as field from "../dist/field.js";
 export * as i18n from "../dist/i18n.js";
 export * as listbox from "../dist/listbox.js";
+export * as portal from "../dist/portal.js";
 export * as positioner from "../dist/positioner.js";
 export * as radioGroup from "../dist/radio-group.js";
 export * as switch from "../dist/switch.js";

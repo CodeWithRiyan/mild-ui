@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
 import { Tabs, TabsContent, TabsList, TabsTrigger, Text } from "@mild-ui/vue";
-import { ref } from "vue";
+import { h, ref } from "vue";
 
 const meta: Meta<typeof Tabs> = {
   title: "Disclosure/Tabs",
@@ -73,4 +73,19 @@ export const Controlled: Story = {
 export const Vertical: Story = {
   args: { orientation: "vertical", variant: "underline", defaultValue: "account" },
   render: Default.render,
+};
+
+/** The parts as properties of the root; the flat names above are the same components. */
+export const CompoundNames: Story = {
+  render: () => ({
+    render: () =>
+      h(Tabs, { defaultValue: "account", class: "w-96" }, () => [
+        h(Tabs.List, { "aria-label": "Compound names" }, () => [
+          h(Tabs.Trigger, { value: "account" }, () => "Account"),
+          h(Tabs.Trigger, { value: "password" }, () => "Password"),
+        ]),
+        h(Tabs.Panel, { value: "account" }, () => "Manage your account details."),
+        h(Tabs.Panel, { value: "password" }, () => "Change your password."),
+      ]),
+  }),
 };

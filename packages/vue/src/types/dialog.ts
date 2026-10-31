@@ -1,5 +1,6 @@
 // packages/vue/src/types/dialog.ts
 // Dialog / AlertDialog component types.
+import type { PortalContainer } from "./portal";
 
 export type DialogSize = "xs" | "sm" | "md" | "lg" | "xl" | "full";
 export type DialogRole = "dialog" | "alertdialog";
@@ -21,6 +22,8 @@ export interface DialogCoreProps {
   finalFocus?: FocusTarget;
   /** Blur the page behind the overlay. */
   blurOverlay?: boolean;
+  /** Where the dialog is mounted. Default `document.body`. */
+  container?: PortalContainer;
 }
 
 export interface DialogProps extends DialogCoreProps {

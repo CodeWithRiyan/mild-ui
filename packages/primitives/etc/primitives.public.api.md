@@ -78,6 +78,9 @@ function createField(options: FieldOptions): FieldInstance;
 function createListbox(options: ListboxOptions): ListboxInstance;
 
 // @public (undocumented)
+function createOverlayLayer(options: OverlayLayerOptions): OverlayLayerInstance;
+
+// @public (undocumented)
 function createPositioner(options: PositionerOptions): PositionerInstance;
 
 // @public (undocumented)
@@ -181,6 +184,9 @@ function formatNumber(value: number, locale: string, options?: NumberFormatOptio
 // @public
 function formatTime(value: Date, locale: string, options?: DateFormatOptions): string;
 
+// @public
+function getOverlayDepth(): number;
+
 declare namespace i18n {
     export {
         formatDate,
@@ -225,6 +231,42 @@ interface ListboxOptions {
 
 // @public (undocumented)
 type NumberFormatOptions = Intl.NumberFormatOptions;
+
+// @public
+type OverlayDismissReason = "escape" | "outside" | "focus-outside";
+
+// @public (undocumented)
+interface OverlayLayerInstance {
+    destroy: () => void;
+    // (undocumented)
+    readonly element: HTMLElement;
+    isTop: () => boolean;
+}
+
+// @public (undocumented)
+interface OverlayLayerOptions {
+    closeOnEscape?: boolean;
+    closeOnFocusOutside?: boolean;
+    closeOnOutsidePress?: boolean;
+    element: HTMLElement;
+    ignore?: ReadonlyArray<HTMLElement | null | undefined>;
+    onDismiss?: (reason: OverlayDismissReason) => void;
+}
+
+declare namespace portal {
+    export {
+        getOverlayDepth,
+        resolvePortalContainer,
+        createOverlayLayer,
+        OverlayDismissReason,
+        PortalTarget,
+        OverlayLayerOptions,
+        OverlayLayerInstance
+    }
+}
+
+// @public (undocumented)
+type PortalTarget = HTMLElement | string | null | undefined;
 
 declare namespace positioner {
     export {
@@ -304,6 +346,9 @@ interface RadioGroupOptions {
     onChange?: (value: string) => void;
     value?: string | null;
 }
+
+// @public
+function resolvePortalContainer(target?: PortalTarget): HTMLElement;
 
 declare namespace switch {
     export {

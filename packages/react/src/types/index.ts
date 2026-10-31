@@ -7,6 +7,7 @@ export * from "./code";
 export * from "./container";
 export * from "./data-display";
 export * from "./dialog";
+export * from "./portal";
 export * from "./disclosure";
 export * from "./divider";
 export * from "./feedback";

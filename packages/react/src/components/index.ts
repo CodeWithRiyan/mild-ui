@@ -51,3 +51,4 @@ export * from "./Kbd";
 export * from "./List";
 export * from "./Table";
 export * from "./DataTable";
+export * from "./Portal";

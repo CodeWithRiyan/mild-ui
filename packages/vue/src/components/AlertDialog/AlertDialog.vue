@@ -16,6 +16,7 @@ withDefaults(defineProps<AlertDialogProps>(), {
   finalFocus: undefined,
   leastDestructive: undefined,
   blurOverlay: false,
+  container: null,
 });
 
 const emit = defineEmits<{
@@ -34,6 +35,7 @@ const emit = defineEmits<{
     :initial-focus="leastDestructive"
     :final-focus="finalFocus"
     :blur-overlay="blurOverlay"
+    :container="container"
     v-bind="$attrs"
     @update:open="emit('update:open', $event)"
   >

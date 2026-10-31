@@ -57,6 +57,18 @@ const TABBABLE =
 
 const SCROLL_LOCK_CLASS = "mild-modal-open";
 
+// Same registered symbol as portal.ts: primitives never import each other, so the overlay stack
+// is shared through globalThis. A popover opened from a dialog sits above it, and Escape reaches
+// the popover first.
+const OVERLAY_STACK_KEY = Symbol.for("@mild-ui/primitives/overlay-stack");
+type OverlayStackHost = { [OVERLAY_STACK_KEY]?: object[] };
+
+function overlayStack(): object[] {
+  const host = globalThis as OverlayStackHost;
+  host[OVERLAY_STACK_KEY] ??= [];
+  return host[OVERLAY_STACK_KEY];
+}
+
 /** Open dialogs, bottom to top. Shared by every instance in this module. */
 const stack: DialogInstance[] = [];
 let lockedOverflow: string | null = null;
@@ -93,9 +105,10 @@ export function createDialog(options: DialogOptions): DialogInstance {
   element.setAttribute("aria-modal", String(modal));
   if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "-1");
 
+  const overlays = overlayStack();
   const instance: DialogInstance = {
     element,
-    isTop: () => stack[stack.length - 1] === instance,
+    isTop: () => overlays[overlays.length - 1] === instance,
     focusInitial,
     destroy,
   };
@@ -146,6 +159,8 @@ export function createDialog(options: DialogOptions): DialogInstance {
     document.removeEventListener("focusin", handleFocusIn);
     const index = stack.indexOf(instance);
     if (index !== -1) stack.splice(index, 1);
+    const overlayIndex = overlays.indexOf(instance);
+    if (overlayIndex !== -1) overlays.splice(overlayIndex, 1);
     if (modal && !stack.some((open) => open.element.getAttribute("aria-modal") === "true")) {
       unlockScroll();
     }
@@ -155,6 +170,7 @@ export function createDialog(options: DialogOptions): DialogInstance {
   }
 
   stack.push(instance);
+  overlays.push(instance);
   if (modal) lockScroll();
   // Capture phase: the dialog sees Escape before anything inside it (a listbox, an editor).
   document.addEventListener("keydown", handleKeyDown, true);

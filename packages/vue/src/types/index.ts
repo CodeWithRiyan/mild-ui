@@ -35,6 +35,7 @@ export * from "./toggle";
 export * from "./feedback";
 export * from "./toast";
 export * from "./dialog";
+export * from "./portal";
 export * from "./tooltip";
 export * from "./tabs";
 export * from "./disclosure";

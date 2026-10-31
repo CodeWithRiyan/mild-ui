@@ -206,6 +206,11 @@ const catalogue: Record<string, React.ReactElement> = {
       defaultSort={{ key: "n", direction: "ascending" }}
     />
   ),
+  Portal: (
+    <UI.Portal>
+      <i>layered</i>
+    </UI.Portal>
+  ),
 };
 
 /** Names of every component the package exports (from the public API test's point of view). */
@@ -292,7 +297,15 @@ describe("server rendering and hydration", () => {
     expect(missing).toEqual([]);
   });
 
-  it.each(Object.entries(catalogue))(
+  it("<Portal /> leaves the server HTML empty and mounts its children once hydrated", () => {
+    const html = serverRenderAndHydrate(catalogue.Portal);
+    expect(html).toBe("");
+    expect(document.body.querySelector("i")).toHaveTextContent("layered");
+    expect(errors).toEqual([]);
+    expect(warnings).toEqual([]);
+  });
+
+  it.each(Object.entries(catalogue).filter(([name]) => name !== "Portal"))(
     "<%s /> renders on the server and hydrates cleanly",
     (name, element) => {
       const html = serverRenderAndHydrate(element);

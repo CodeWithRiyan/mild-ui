@@ -7,13 +7,12 @@
 // notification. The auto-dismiss timer (paused while hovered or focused) comes from
 // `@mild-ui/primitives/toast`.
 import * as React from "react";
-import { createPortal } from "react-dom";
 import { createToastTimer } from "@mild-ui/primitives/toast";
 import type { ToastData, ToastOptions, ToastPlacement, ToastStatus } from "../../types";
 import { cn } from "../../utils";
 import { useMachine } from "../../hooks/useMachine";
-import { useHydrated } from "../../hooks/useHydrated";
 import { CloseButton } from "../CloseButton";
+import { Portal } from "../Portal";
 import { StatusIcon } from "../icons";
 
 export interface ToastContextValue {
@@ -70,8 +69,6 @@ export function ToastProvider({
   label = "Notifications",
 }: ToastProviderProps): React.ReactElement {
   const [toasts, setToasts] = React.useState<ToastData[]>([]);
-  // The regions are portals: they mount once the page is hydrated.
-  const hydrated = useHydrated();
 
   const dismiss = React.useCallback((id: string) => {
     setToasts((current) => current.filter((toast) => toast.id !== id));
@@ -135,7 +132,7 @@ export function ToastProvider({
   return (
     <ToastContext.Provider value={context}>
       {children}
-      {hydrated && createPortal(regions, document.body)}
+      <Portal>{regions}</Portal>
     </ToastContext.Provider>
   );
 }

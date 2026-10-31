@@ -51,7 +51,7 @@ async function bundleInputs(entry: string): Promise<string[]> {
 }
 
 describe("primitive isolation", () => {
-  it("ships the thirteen documented primitives", () => {
+  it("ships the fourteen documented primitives", () => {
     expect(primitives).toEqual([
       "accordion.ts",
       "checkbox.ts",
@@ -59,6 +59,7 @@ describe("primitive isolation", () => {
       "field.ts",
       "i18n.ts",
       "listbox.ts",
+      "portal.ts",
       "positioner.ts",
       "radio-group.ts",
       "switch.ts",

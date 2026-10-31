@@ -12,7 +12,7 @@ import {
   Input,
   Label,
 } from "@mild-ui/vue";
-import { ref } from "vue";
+import { h, ref } from "vue";
 
 const meta: Meta<typeof Dialog> = {
   title: "Overlay/Dialog",
@@ -81,5 +81,31 @@ export const Default: Story = {
         </DialogContent>
       </Dialog>
     `,
+  }),
+};
+
+/** The parts as properties of the root; the flat names above are the same components. */
+export const CompoundNames: Story = {
+  render: () => ({
+    setup() {
+      const open = ref(false);
+      return () => [
+        h(Button, { onClick: () => (open.value = true) }, () => "Open dialog"),
+        h(
+          Dialog,
+          { open: open.value, "onUpdate:open": (value: boolean) => (open.value = value) },
+          () =>
+            h(Dialog.Content, null, () => [
+              h(Dialog.Header, null, () => [
+                h(Dialog.Title, null, () => "Compound names"),
+                h(Dialog.CloseButton),
+              ]),
+              h(Dialog.Body, null, () =>
+                h(Dialog.Description, null, () => "The parts are properties of Dialog."),
+              ),
+            ]),
+        ),
+      ];
+    },
   }),
 };

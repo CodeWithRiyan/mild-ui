@@ -46,6 +46,7 @@ const EXPECTED_COMPONENTS = [
   "Link",
   "List",
   "Map",
+  "Portal",
   "Progress",
   "Radio",
   "ScrollArea",
