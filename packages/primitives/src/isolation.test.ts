@@ -52,25 +52,6 @@ async function bundleInputs(entry: string): Promise<string[]> {
 
 describe("primitive isolation", () => {
   it("ships the documented primitives", () => {
-    expect(primitives).toEqual([
-      "accordion.ts",
-      "checkbox.ts",
-      "dialog.ts",
-      "field.ts",
-      "i18n.ts",
-      "listbox.ts",
-      "number-input.ts",
-      "pin-input.ts",
-      "portal.ts",
-      "positioner.ts",
-      "radio-group.ts",
-      "slider.ts",
-      "switch.ts",
-      "tabs.ts",
-      "toast.ts",
-      "toggle-group.ts",
-      "tooltip.ts",
-    ]);
     expect([...primitives].sort()).toEqual(
       [
         "accordion.ts",
@@ -80,10 +61,13 @@ describe("primitive isolation", () => {
         "i18n.ts",
         "listbox.ts",
         "menu.ts",
+        "number-input.ts",
+        "pin-input.ts",
         "popover.ts",
         "portal.ts",
         "positioner.ts",
         "radio-group.ts",
+        "slider.ts",
         "switch.ts",
         "tabs.ts",
         "toast.ts",
