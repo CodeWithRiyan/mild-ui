@@ -31,6 +31,207 @@ interface AccordionOptions {
     value?: string[];
 }
 
+// @public (undocumented)
+function addDays(value: CalendarDay, amount: number): CalendarDay;
+
+// @public
+function addMonths(value: CalendarDay, amount: number): CalendarDay;
+
+// @public (undocumented)
+function addYears(value: CalendarDay, amount: number): CalendarDay;
+
+// @public
+function buildMonthGrid(year: number, month: number, firstDay: WeekdayIndex): CalendarDay[][];
+
+declare namespace calendar {
+    export {
+        daysInMonth,
+        addDays,
+        addMonths,
+        addYears,
+        compareDays,
+        isSameDay,
+        weekdayOf,
+        startOfWeek,
+        endOfWeek,
+        clampDay,
+        isDayDisabled,
+        toCalendarDay,
+        fromCalendarDay,
+        formatIsoDay,
+        parseIsoDay,
+        buildMonthGrid,
+        nextFocusDay,
+        monthLabel,
+        dayLabel,
+        dayNumber,
+        weekdayNames,
+        calendarLabels,
+        createCalendar,
+        initialFocusTarget,
+        trapTabKey,
+        WeekdayIndex,
+        CalendarDay,
+        CalendarDirection,
+        DayBounds,
+        FocusContext,
+        WeekdayName,
+        CalendarLabels,
+        CalendarMode,
+        CalendarSelection,
+        CalendarConfig,
+        CalendarOptions,
+        CalendarState,
+        CalendarDayState,
+        CalendarCell,
+        CalendarInstance
+    }
+}
+
+// @public
+interface CalendarCell {
+    // (undocumented)
+    day: CalendarDay;
+    iso: string;
+    label: string;
+    // (undocumented)
+    state: CalendarDayState;
+    text: string;
+}
+
+// @public (undocumented)
+interface CalendarConfig {
+    // (undocumented)
+    dir: CalendarDirection;
+    firstDay: WeekdayIndex;
+    // (undocumented)
+    isDisabled?: (day: CalendarDay) => boolean;
+    locale: string;
+    // (undocumented)
+    max: CalendarDay | null;
+    // (undocumented)
+    min: CalendarDay | null;
+    // (undocumented)
+    mode: CalendarMode;
+}
+
+// @public
+interface CalendarDay {
+    // (undocumented)
+    day: number;
+    // (undocumented)
+    month: number;
+    // (undocumented)
+    year: number;
+}
+
+// @public (undocumented)
+interface CalendarDayState {
+    // (undocumented)
+    disabled: boolean;
+    // (undocumented)
+    focused: boolean;
+    // (undocumented)
+    inRange: boolean;
+    outside: boolean;
+    // (undocumented)
+    rangeEnd: boolean;
+    // (undocumented)
+    rangeStart: boolean;
+    // (undocumented)
+    selected: boolean;
+    // (undocumented)
+    today: boolean;
+}
+
+// @public (undocumented)
+type CalendarDirection = "ltr" | "rtl";
+
+// @public (undocumented)
+interface CalendarInstance {
+    // (undocumented)
+    canShowMonth: (offset: -1 | 1) => boolean;
+    // (undocumented)
+    focusDay: (day: CalendarDay) => void;
+    // (undocumented)
+    getDayState: (day: CalendarDay) => CalendarDayState;
+    // (undocumented)
+    getGrid: () => CalendarDay[][];
+    // (undocumented)
+    getState: () => CalendarState;
+    getTitle: () => string;
+    getWeekdays: () => WeekdayName[];
+    getWeeks: () => CalendarCell[][];
+    handleKey: (key: string, shift: boolean) => boolean;
+    // (undocumented)
+    hoverDay: (day: CalendarDay | null) => void;
+    // (undocumented)
+    selectDay: (day: CalendarDay) => void;
+    setOptions: (options: Partial<CalendarConfig> & {
+        selection?: CalendarSelection;
+    }) => void;
+    setSelection: (selection: CalendarSelection) => void;
+    showMonth: (offset: number) => void;
+    subscribe: (listener: () => void) => () => void;
+}
+
+// @public (undocumented)
+interface CalendarLabels {
+    // (undocumented)
+    chooseDate: string;
+    // (undocumented)
+    clear: string;
+    // (undocumented)
+    dateTimePlaceholder: string;
+    done: string;
+    // (undocumented)
+    nextMonth: string;
+    placeholder: string;
+    // (undocumented)
+    previousMonth: string;
+    // (undocumented)
+    rangePlaceholder: string;
+}
+
+// @public
+function calendarLabels(locale: string): CalendarLabels;
+
+// @public (undocumented)
+type CalendarMode = "single" | "range";
+
+// @public (undocumented)
+interface CalendarOptions extends Partial<CalendarConfig> {
+    // (undocumented)
+    firstDay: WeekdayIndex;
+    focus?: CalendarDay;
+    onSelectionChange?: (selection: CalendarSelection) => void;
+    // (undocumented)
+    selection?: CalendarSelection;
+    today?: CalendarDay;
+}
+
+// @public
+interface CalendarSelection {
+    // (undocumented)
+    end: CalendarDay | null;
+    // (undocumented)
+    start: CalendarDay | null;
+}
+
+// @public (undocumented)
+interface CalendarState {
+    focused: CalendarDay;
+    hovered: CalendarDay | null;
+    month: {
+        year: number;
+        month: number;
+    };
+    // (undocumented)
+    selection: CalendarSelection;
+    // (undocumented)
+    today: CalendarDay;
+}
+
 declare namespace checkbox {
     export {
         createCheckbox,
@@ -62,8 +263,23 @@ interface CheckboxOptions {
 // @public
 type CheckboxState = boolean | "mixed";
 
+// @public
+function clampDay(value: CalendarDay, min?: CalendarDay | null, max?: CalendarDay | null): CalendarDay;
+
+// @public (undocumented)
+function clampTime(value: TimeValue, min?: TimeValue | null, max?: TimeValue | null): TimeValue;
+
+// @public (undocumented)
+function compareDays(a: CalendarDay, b: CalendarDay): number;
+
+// @public (undocumented)
+function compareTimes(a: TimeValue, b: TimeValue): number;
+
 // @public (undocumented)
 function createAccordion(options: AccordionOptions): AccordionInstance;
+
+// @public
+function createCalendar(options: CalendarOptions): CalendarInstance;
 
 // @public (undocumented)
 function createCheckbox(options: CheckboxOptions): CheckboxInstance;
@@ -122,6 +338,28 @@ function createTooltip(options: TooltipOptions): TooltipInstance;
 // @public
 type DateFormatOptions = Intl.DateTimeFormatOptions;
 
+// @public (undocumented)
+interface DayBounds {
+    // (undocumented)
+    isDisabled?: (day: CalendarDay) => boolean;
+    // (undocumented)
+    max?: CalendarDay | null;
+    // (undocumented)
+    min?: CalendarDay | null;
+}
+
+// @public
+function dayLabel(value: CalendarDay, locale: string): string;
+
+// @public
+function dayNumber(value: CalendarDay, locale: string): string;
+
+// @public (undocumented)
+type DayPeriod = "am" | "pm";
+
+// @public
+function daysInMonth(year: number, month: number): number;
+
 declare namespace dialog {
     export {
         createDialog,
@@ -148,6 +386,12 @@ interface DialogOptions {
     onClose?: () => void;
     returnFocus?: HTMLElement | boolean;
 }
+
+// @public
+function displayHour(value: TimeValue, hour12: boolean): number;
+
+// @public (undocumented)
+function endOfWeek(value: CalendarDay, firstDay: WeekdayIndex): CalendarDay;
 
 declare namespace field {
     export {
@@ -191,16 +435,33 @@ interface FieldOptions {
 }
 
 // @public
-function firstDayOfWeek(locale: string): WeekdayIndex;
+function firstDayOfWeek(locale: string): WeekdayIndex_2;
+
+// @public (undocumented)
+interface FocusContext {
+    // (undocumented)
+    dir: CalendarDirection;
+    // (undocumented)
+    firstDay: WeekdayIndex;
+}
 
 // @public
 function formatDate(value: Date, locale: string, options?: DateFormatOptions): string;
+
+// @public (undocumented)
+function formatIsoDay(value: CalendarDay): string;
+
+// @public (undocumented)
+function formatIsoTime(value: TimeValue): string;
 
 // @public
 function formatNumber(value: number, locale: string, options?: NumberFormatOptions): string;
 
 // @public
 function formatTime(value: Date, locale: string, options?: DateFormatOptions): string;
+
+// @public
+function fromCalendarDay(value: CalendarDay): Date;
 
 // @public
 function getOverlayDepth(): number;
@@ -236,14 +497,26 @@ declare namespace i18n {
         isNumberDraft,
         DateFormatOptions,
         NumberFormatOptions,
-        WeekdayIndex,
+        WeekdayIndex_2 as WeekdayIndex,
         NumberSymbols,
         NumberDraftRules
     }
 }
 
 // @public
+function initialFocusTarget(container: HTMLElement): HTMLElement | null;
+
+// @public
+function isDayDisabled(value: CalendarDay, bounds: DayBounds): boolean;
+
+// @public
 function isNumberDraft(text: string, locale: string, rules?: NumberDraftRules): boolean;
+
+// @public (undocumented)
+function isSameDay(a: CalendarDay | null | undefined, b: CalendarDay | null | undefined): boolean;
+
+// @public
+function jumpSegment(value: TimeValue | null, segment: TimeSegment, edge: "start" | "end", config: TimeConfig): TimeValue;
 
 declare namespace listbox {
     export {
@@ -301,6 +574,11 @@ interface MenuOptions {
     positionSub?: (item: HTMLElement, sub: HTMLElement) => () => void;
     trigger?: HTMLElement | null;
 }
+// @public
+function monthLabel(value: CalendarDay, locale: string): string;
+
+// @public
+function nextFocusDay(from: CalendarDay, key: string, shift: boolean, context: FocusContext): CalendarDay | null;
 
 // @public (undocumented)
 interface NumberDraftRules {
@@ -399,7 +677,19 @@ interface OverlayLayerOptions {
 }
 
 // @public
+function parseIsoDay(text: string): CalendarDay | null;
+
+// @public
+function parseIsoTime(text: string): TimeValue | null;
+
+// @public
 function parseNumber(text: string, locale: string): number | null;
+
+// @public
+function periodLabels(locale: string): Record<DayPeriod, string>;
+
+// @public (undocumented)
+function periodOf(value: TimeValue): DayPeriod;
 
 declare namespace pinInput {
     export {
@@ -563,6 +853,9 @@ interface RadioGroupOptions {
 // @public
 function resolvePortalContainer(target?: PortalTarget): HTMLElement;
 
+// @public (undocumented)
+function setPeriod(value: TimeValue, period: DayPeriod): TimeValue;
+
 declare namespace slider {
     export {
         createSlider,
@@ -611,6 +904,12 @@ interface SliderOptions extends Partial<SliderConfig> {
 
 // @public
 type SliderOrientation = "horizontal" | "vertical";
+
+// @public (undocumented)
+function startOfWeek(value: CalendarDay, firstDay: WeekdayIndex): CalendarDay;
+
+// @public
+function stepSegment(value: TimeValue | null, segment: TimeSegment, direction: 1 | -1, config: TimeConfig, large?: boolean): TimeValue;
 
 declare namespace switch {
     export {
@@ -667,6 +966,67 @@ interface TabsOptions {
     value?: string | null;
 }
 
+declare namespace time {
+    export {
+        toTimeValue,
+        formatIsoTime,
+        parseIsoTime,
+        compareTimes,
+        clampTime,
+        periodOf,
+        setPeriod,
+        displayHour,
+        usesHour12,
+        stepSegment,
+        jumpSegment,
+        typeDigit,
+        timeLabels,
+        periodLabels,
+        TimeValue,
+        TimeSegment,
+        DayPeriod,
+        TimeConfig,
+        TypedSegment,
+        TimeLabels
+    }
+}
+
+// @public (undocumented)
+interface TimeConfig {
+    hour12: boolean;
+    // (undocumented)
+    max?: TimeValue | null;
+    // (undocumented)
+    min?: TimeValue | null;
+    minuteStep: number;
+}
+
+// @public (undocumented)
+interface TimeLabels {
+    empty: string;
+    // (undocumented)
+    hour: string;
+    // (undocumented)
+    minute: string;
+    // (undocumented)
+    period: string;
+    time: string;
+}
+
+// @public
+function timeLabels(locale: string): TimeLabels;
+
+// @public (undocumented)
+type TimeSegment = "hour" | "minute" | "period";
+
+// @public
+interface TimeValue {
+    // (undocumented)
+    hour: number;
+    // (undocumented)
+    minute: number;
+}
+
 declare namespace toast {
     export {
         createToastTimer,
@@ -692,6 +1052,9 @@ interface ToastTimerOptions {
     element: HTMLElement;
     onExpire?: () => void;
 }
+
+// @public
+function toCalendarDay(date: Date): CalendarDay;
 
 declare namespace toggleGroup {
     export {
@@ -749,8 +1112,49 @@ interface TooltipOptions {
     trigger: HTMLElement;
 }
 
+// @public (undocumented)
+function toTimeValue(date: Date): TimeValue;
+
+// @public
+function trapTabKey(event: {
+    key: string;
+    shiftKey: boolean;
+    preventDefault: () => void;
+}, container: HTMLElement): boolean;
+
+// @public
+function typeDigit(value: TimeValue | null, buffer: string, segment: TimeSegment, key: string, config: TimeConfig): TypedSegment;
+
+// @public (undocumented)
+interface TypedSegment {
+    buffer: string;
+    done: boolean;
+    // (undocumented)
+    value: TimeValue;
+}
+
+// @public
+function usesHour12(locale: string): boolean;
+
 // @public
 type WeekdayIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+// @public
+type WeekdayIndex_2 = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+// @public (undocumented)
+interface WeekdayName {
+    // (undocumented)
+    long: string;
+    // (undocumented)
+    short: string;
+}
+
+// @public
+function weekdayNames(locale: string, firstDay: WeekdayIndex): WeekdayName[];
+
+// @public (undocumented)
+function weekdayOf(value: CalendarDay): WeekdayIndex;
 
 // (No @packageDocumentation comment for this package)
 

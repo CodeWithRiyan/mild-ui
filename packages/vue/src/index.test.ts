@@ -52,6 +52,11 @@ const COMPONENT_EXPORTS = [
   "Select",
   "Skeleton",
   "Slider",
+  "Calendar",
+  "DatePicker",
+  "DateRangePicker",
+  "DateTimePicker",
+  "TimePicker",
   "Spinner",
   "Stack",
   "Stat",
@@ -77,7 +82,13 @@ const COMPONENT_EXPORTS = [
 const PROVIDER_EXPORTS = ["ThemeProvider", "ColorModeScript", "getColorModeScript"] as const;
 
 // Composables
-const COMPOSABLE_EXPORTS = ["useTheme", "useColorMode", "useMachine", "useId"] as const;
+const COMPOSABLE_EXPORTS = [
+  "useTheme",
+  "useColorMode",
+  "useMachine",
+  "useId",
+  "useCalendar",
+] as const;
 
 // Compound / supporting component parts that are part of the public API too.
 const COMPOUND_EXPORTS = [
@@ -190,6 +201,9 @@ const UTILITY_EXPORTS = [
   "checkboxLabelVariants",
   "radioVariants",
   "radioLabelVariants",
+  "calendarVariants",
+  "datePickerTriggerVariants",
+  "timePickerVariants",
   "sliderVariants",
   "sliderPercent",
   "ratingVariants",

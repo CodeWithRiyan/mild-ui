@@ -137,8 +137,13 @@
     "Toggle": 1700,
     "ToggleGroup": 3550,
     "ToggleGroupItem": 3550,
-    "Tooltip": 2300
+    "Tooltip": 2300,
+    "Calendar": 5950,
+    "DatePicker": 16700,
+    "DateRangePicker": 15650,
+    "DateTimePicker": 19400,
+    "TimePicker": 3600
   },
-  "full": 50176,
-  "css": 36864
+  "full": 60416,
+  "css": 37888
 }

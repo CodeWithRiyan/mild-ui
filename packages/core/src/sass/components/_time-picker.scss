@@ -1,0 +1,73 @@
+/// Time picker styling
+/// @group components
+///
+/// DOM contract (rendered by TimePicker):
+///   .mild-time-picker[role=group]            --sm/md/lg, --error, --disabled
+///     .mild-time-picker__segment[role=spinbutton]   hour, minute, AM/PM; data-empty when unset
+///     input[type=hidden]
+
+@use "../mixins/component-base" as base;
+
+.mild-time-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mild-space-0-5);
+  height: var(--mild-space-10);
+  padding: 0 var(--mild-space-2);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  background-color: var(--mild-background);
+  color: var(--mild-foreground);
+  font-size: var(--mild-font-size-sm);
+  font-variant-numeric: tabular-nums;
+
+  &:focus-within {
+    border-color: var(--mild-color-accent);
+  }
+
+  &--sm {
+    height: var(--mild-space-8);
+    font-size: var(--mild-font-size-xs);
+  }
+
+  &--lg {
+    height: var(--mild-space-12);
+    font-size: var(--mild-font-size-base);
+  }
+
+  &--error {
+    border-color: var(--mild-tone-danger-500);
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--mild-muted);
+  }
+}
+
+.mild-time-picker__segment {
+  @include base.focus-ring;
+  padding: var(--mild-space-0-5) var(--mild-space-1);
+  border-radius: var(--mild-radius-sm);
+  cursor: text;
+  caret-color: transparent;
+
+  &:focus {
+    background-color: var(--mild-color-accent);
+    color: var(--mild-color-accent-foreground);
+  }
+
+  &[data-empty] {
+    color: var(--mild-muted-foreground);
+  }
+
+  &[data-empty]:focus {
+    color: var(--mild-color-accent-foreground);
+  }
+
+  .mild-time-picker--disabled & {
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}

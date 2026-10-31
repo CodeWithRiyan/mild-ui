@@ -8,6 +8,7 @@ export * from "./input";
 export * from "./input-password";
 export * from "./label";
 export * from "./layout";
+export * from "./calendar";
 export * from "./map";
 export * from "./progress";
 export * from "./radio";

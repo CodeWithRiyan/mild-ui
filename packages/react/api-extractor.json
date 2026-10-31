@@ -1,5 +1,8 @@
 {
   "projectFolder": ".",
   "extends": "../../api-extractor.base.json",
+  // Resolve @mild-ui/primitives to its built declarations. The dev tsconfig maps it to source for
+  // tests, and API Extractor refuses .ts input.
+  "compiler": { "tsconfigFilePath": "<projectFolder>/tsconfig.build.json", "skipLibCheck": true },
   "mainEntryPointFilePath": "<projectFolder>/dist/index.d.mts"
 }

@@ -116,3 +116,17 @@ export const ArrowDownIcon = icon("ArrowDownIcon", () => [
 export const StarIcon = icon("StarIcon", () => [
   h("path", { d: "m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z" }),
 ]);
+
+export const ChevronLeftIcon = icon("ChevronLeftIcon", () => [h("path", { d: "m15 18-6-6 6-6" })]);
+
+export const ChevronRightIcon = icon("ChevronRightIcon", () => [h("path", { d: "m9 18 6-6-6-6" })]);
+
+export const CalendarIcon = icon("CalendarIcon", () => [
+  h("rect", { x: 3, y: 4, width: 18, height: 18, rx: 2 }),
+  h("path", { d: "M16 2v4M8 2v4M3 10h18" }),
+]);
+
+export const ClockIcon = icon("ClockIcon", () => [
+  h("circle", { cx: 12, cy: 12, r: 10 }),
+  h("path", { d: "M12 6v6l4 2" }),
+]);

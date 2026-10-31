@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import * as MildUI from "./index";
 
-// 59 components
+// 64 components
 const COMPONENT_EXPORTS = [
   "Accordion",
   "Alert",
@@ -52,6 +52,11 @@ const COMPONENT_EXPORTS = [
   "Stack",
   "Stat",
   "Slider",
+  "Calendar",
+  "DatePicker",
+  "DateRangePicker",
+  "DateTimePicker",
+  "TimePicker",
   "RangeSlider",
   "Rating",
   "NumberInput",
@@ -77,7 +82,13 @@ const COMPONENT_EXPORTS = [
 const PROVIDER_EXPORTS = ["ThemeProvider", "ColorModeScript", "getColorModeScript"] as const;
 
 // Hooks
-const HOOK_EXPORTS = ["useTheme", "useColorMode", "useMachine", "useHydrated"] as const;
+const HOOK_EXPORTS = [
+  "useTheme",
+  "useColorMode",
+  "useMachine",
+  "useHydrated",
+  "useCalendar",
+] as const;
 
 // Compound / supporting component parts that are part of the public API too.
 const COMPOUND_EXPORTS = [
@@ -219,6 +230,9 @@ const UTILITY_EXPORTS = [
   "selectTriggerVariants",
   "selectContentVariants",
   "selectItemVariants",
+  "calendarVariants",
+  "datePickerTriggerVariants",
+  "timePickerVariants",
   "sliderVariants",
   "sliderPercent",
   "ratingVariants",

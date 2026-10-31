@@ -18,7 +18,9 @@
     "tabs": 1050,
     "toast": 650,
     "toggle-group": 1100,
-    "tooltip": 750
+    "tooltip": 750,
+    "calendar": 3500,
+    "time": 1700
   },
   "full": 15360
 }

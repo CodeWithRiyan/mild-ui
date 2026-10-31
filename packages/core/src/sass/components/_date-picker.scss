@@ -1,0 +1,157 @@
+/// Date picker styling (DatePicker, DateRangePicker, DateTimePicker)
+/// @group components
+///
+/// DOM contract:
+///   .mild-date-picker                       wrapper, positioning context for the clear button
+///     button.mild-date-picker__trigger      opens the dialog; --sm/md/lg, --open, --error, --disabled
+///       .mild-date-picker__value | __placeholder
+///       .mild-date-picker__icon
+///     button.mild-date-picker__clear
+///     input[type=hidden]
+///   .mild-date-picker__panel[role=dialog]   rendered in a portal and positioned by the positioner
+///     .mild-calendar
+///     .mild-date-picker__time               date and time only: time field and the Done button
+
+@use "../mixins/component-base" as base;
+
+.mild-date-picker {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.mild-date-picker__trigger {
+  @include base.component-base;
+  @include base.focus-ring;
+  @include base.interactive-transitions;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mild-space-2);
+  width: 100%;
+  height: var(--mild-space-10);
+  padding: 0 var(--mild-space-3);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  background-color: var(--mild-background);
+  color: var(--mild-foreground);
+  font-size: var(--mild-font-size-sm);
+  text-align: start;
+
+  &:hover:not(:disabled) {
+    border-color: var(--mild-color-accent-soft);
+  }
+
+  &--sm {
+    height: var(--mild-space-8);
+    padding: 0 var(--mild-space-2);
+    font-size: var(--mild-font-size-xs);
+  }
+
+  &--lg {
+    height: var(--mild-space-12);
+    padding: 0 var(--mild-space-4);
+    font-size: var(--mild-font-size-base);
+  }
+
+  &--open {
+    border-color: var(--mild-color-accent);
+  }
+
+  &--error {
+    border-color: var(--mild-tone-danger-500);
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--mild-muted);
+  }
+}
+
+.mild-date-picker__value,
+.mild-date-picker__placeholder {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mild-date-picker__placeholder {
+  color: var(--mild-muted-foreground);
+}
+
+.mild-date-picker__icon {
+  display: inline-flex;
+  color: var(--mild-muted-foreground);
+
+  svg {
+    width: var(--mild-space-4);
+    height: var(--mild-space-4);
+  }
+}
+
+// The clear button sits over the trigger's icon, so the trigger keeps its click target.
+.mild-date-picker__clear {
+  @include base.component-base;
+  @include base.focus-ring;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--mild-space-9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mild-space-6);
+  margin-block: auto;
+  height: var(--mild-space-6);
+  padding: 0;
+  border-radius: var(--mild-radius-sm);
+  color: var(--mild-muted-foreground);
+
+  &:hover {
+    background-color: var(--mild-muted);
+    color: var(--mild-foreground);
+  }
+
+  svg {
+    width: var(--mild-space-3-5);
+    height: var(--mild-space-3-5);
+  }
+}
+
+.mild-date-picker__panel {
+  // Parked at the origin until the positioner places it, so it never extends the page.
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--mild-z-dropdown);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-lg);
+  background-color: var(--mild-background);
+  box-shadow: var(--mild-shadow-lg);
+}
+
+.mild-date-picker__time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mild-space-3);
+  padding: var(--mild-space-3);
+  border-top: var(--mild-border-width) solid var(--mild-border);
+}
+
+.mild-date-picker__done {
+  @include base.component-base;
+  @include base.focus-ring;
+  padding: var(--mild-space-1-5) var(--mild-space-3);
+  border-radius: var(--mild-radius-md);
+  background-color: var(--mild-color-accent);
+  color: var(--mild-color-accent-foreground);
+  font-size: var(--mild-font-size-sm);
+  font-weight: var(--mild-font-weight-medium);
+  transition: var(--mild-transition-colors);
+
+  &:hover {
+    background-color: var(--mild-color-accent-hover);
+  }
+}

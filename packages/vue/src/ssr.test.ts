@@ -106,6 +106,11 @@ import {
   Radio,
   Select,
   Switch,
+  Calendar,
+  DatePicker,
+  DateRangePicker,
+  DateTimePicker,
+  TimePicker,
   Slider,
   RangeSlider,
   Rating,
@@ -175,6 +180,37 @@ describe("server rendering", () => {
       "Switch",
       () => render(Switch, { id: "s", label: "Wi-Fi", defaultChecked: true }),
       ['role="switch"', 'aria-checked="true"'],
+    ],
+    [
+      "Calendar",
+      () => render(Calendar, { defaultValue: new Date(2024, 2, 9), today: new Date(2024, 2, 13) }),
+      ['role="grid"', "March 2024", 'data-selected=""', 'aria-current="date"'],
+    ],
+    [
+      "DatePicker",
+      () =>
+        render(DatePicker, { ariaLabel: "Date", defaultValue: new Date(2024, 2, 9), name: "date" }),
+      ['aria-haspopup="dialog"', "March 9, 2024", 'value="2024-03-09"'],
+    ],
+    [
+      "DateRangePicker",
+      () =>
+        render(DateRangePicker, {
+          ariaLabel: "Range",
+          defaultValue: { start: new Date(2024, 2, 9), end: new Date(2024, 2, 15) },
+        }),
+      ['aria-haspopup="dialog"', "March 9, 2024 \u2013 March 15, 2024"],
+    ],
+    [
+      "DateTimePicker",
+      () =>
+        render(DateTimePicker, { ariaLabel: "When", defaultValue: new Date(2024, 2, 9, 14, 30) }),
+      ['aria-haspopup="dialog"', "Mar 9, 2024, 2:30 PM"],
+    ],
+    [
+      "TimePicker",
+      () => render(TimePicker, { ariaLabel: "Time", defaultValue: "14:30", name: "time" }),
+      ['role="spinbutton"', 'aria-valuenow="2"', 'value="14:30"'],
     ],
     [
       "Slider",

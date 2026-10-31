@@ -55,6 +55,7 @@ describe("primitive isolation", () => {
     expect([...primitives].sort()).toEqual(
       [
         "accordion.ts",
+        "calendar.ts",
         "checkbox.ts",
         "dialog.ts",
         "field.ts",
@@ -70,6 +71,7 @@ describe("primitive isolation", () => {
         "slider.ts",
         "switch.ts",
         "tabs.ts",
+        "time.ts",
         "toast.ts",
         "toggle-group.ts",
         "tooltip.ts",

@@ -1,7 +1,7 @@
 {
   "name": "@mild-ui/primitives",
   "version": "1.2.0",
-  "description": "Framework-agnostic, accessible UI primitives for mild-ui: checkbox, radio group, switch, listbox, toggle group, tabs, accordion, dialog, tooltip, toast timer, portal and overlay stack, popover and menu behaviour, field, anchored positioner and Intl formatting helpers",
+  "description": "Framework-agnostic, accessible UI primitives for mild-ui: checkbox, radio group, switch, listbox, toggle group, tabs, accordion, dialog, tooltip, toast timer, field, slider, number input, PIN input, calendar, time, anchored positioner and Intl formatting helpers",
   "keywords": [
     "accessibility",
     "a11y",
@@ -96,6 +96,14 @@
       "types": "./dist/i18n.d.ts",
       "default": "./dist/i18n.js"
     },
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "default": "./dist/calendar.js"
+    },
+    "./time": {
+      "types": "./dist/time.d.ts",
+      "default": "./dist/time.js"
+    },
     "./slider": {
       "types": "./dist/slider.d.ts",
       "default": "./dist/slider.js"
@@ -118,7 +126,7 @@
     "test:coverage": "vitest run --coverage",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test:tz": "TZ=UTC vitest run src/i18n.test.ts && TZ=Asia/Jakarta vitest run src/i18n.test.ts",
+    "test:tz": "TZ=UTC vitest run src/i18n.test.ts src/calendar src/time.test.ts && TZ=Asia/Jakarta vitest run src/i18n.test.ts src/calendar src/time.test.ts",
     "bench": "vitest bench --run --outputJson bench-results.json"
   },
   "devDependencies": {

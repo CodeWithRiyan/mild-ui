@@ -88,6 +88,18 @@ const catalogue: Record<string, React.ReactElement> = {
     </UI.ButtonGroup>
   ),
   Toggle: <UI.Toggle defaultPressed>toggle</UI.Toggle>,
+  Calendar: <UI.Calendar defaultValue={new Date(2024, 2, 9)} today={new Date(2024, 2, 13)} />,
+  DatePicker: <UI.DatePicker aria-label="date" defaultValue={new Date(2024, 2, 9)} name="date" />,
+  DateRangePicker: (
+    <UI.DateRangePicker
+      aria-label="range"
+      defaultValue={{ start: new Date(2024, 2, 9), end: new Date(2024, 2, 15) }}
+    />
+  ),
+  DateTimePicker: (
+    <UI.DateTimePicker aria-label="when" defaultValue={new Date(2024, 2, 9, 14, 30)} />
+  ),
+  TimePicker: <UI.TimePicker aria-label="time" defaultValue="14:30" name="time" />,
   Slider: <UI.Slider aria-label="slider" defaultValue={30} name="slider" />,
   RangeSlider: <UI.RangeSlider aria-label="range" defaultValue={[20, 60]} />,
   Rating: <UI.Rating aria-label="rating" defaultValue={3} name="rating" />,

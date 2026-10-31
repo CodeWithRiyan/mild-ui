@@ -1,4 +1,5 @@
 export * as accordion from "../dist/accordion.js";
+export * as calendar from "../dist/calendar.js";
 export * as checkbox from "../dist/checkbox.js";
 export * as dialog from "../dist/dialog.js";
 export * as field from "../dist/field.js";
@@ -14,6 +15,7 @@ export * as radioGroup from "../dist/radio-group.js";
 export * as slider from "../dist/slider.js";
 export * as switch from "../dist/switch.js";
 export * as tabs from "../dist/tabs.js";
+export * as time from "../dist/time.js";
 export * as toast from "../dist/toast.js";
 export * as toggleGroup from "../dist/toggle-group.js";
 export * as tooltip from "../dist/tooltip.js";

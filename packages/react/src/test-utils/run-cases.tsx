@@ -58,6 +58,12 @@ interface RunCasesOptions {
    * items), so components that need an accessible name or required children supply them here.
    */
   axeFactory?: ElementFactory;
+  /**
+   * Time limit in ms for one theme's axe run over all cases. Defaults to the test runner's own.
+   * Raise it for components that render a large tree per case (a 42-button month grid), where
+   * axe's rule evaluation, not the component, dominates.
+   */
+  axeTimeout?: number;
 }
 
 /**
@@ -109,7 +115,7 @@ export function runComponentCases(
           root.removeAttribute(RESOLVED_ATTRIBUTE);
         }
       },
-      AXE_TEST_TIMEOUT_MS,
+      options.axeTimeout ?? AXE_TEST_TIMEOUT_MS,
     );
   });
 }
