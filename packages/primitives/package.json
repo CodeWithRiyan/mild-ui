@@ -1,7 +1,7 @@
 {
   "name": "@mild-ui/primitives",
   "version": "1.2.0",
-  "description": "Framework-agnostic, accessible UI primitives for mild-ui: checkbox, radio group, switch, listbox, toggle group, tabs, accordion, dialog, tooltip, toast timer and field",
+  "description": "Framework-agnostic, accessible UI primitives for mild-ui: checkbox, radio group, switch, listbox, toggle group, tabs, accordion, dialog, tooltip, toast timer, field, anchored positioner and Intl formatting helpers",
   "keywords": [
     "accessibility",
     "a11y",
@@ -28,6 +28,9 @@
   "files": [
     "dist/"
   ],
+  "dependencies": {
+    "@floating-ui/dom": "^1.7.4"
+  },
   "exports": {
     "./checkbox": {
       "types": "./dist/checkbox.d.ts",
@@ -73,6 +76,14 @@
       "types": "./dist/toast.d.ts",
       "default": "./dist/toast.js"
     },
+    "./positioner": {
+      "types": "./dist/positioner.d.ts",
+      "default": "./dist/positioner.js"
+    },
+    "./i18n": {
+      "types": "./dist/i18n.d.ts",
+      "default": "./dist/i18n.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -82,7 +93,9 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint src",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:tz": "TZ=UTC vitest run src/i18n.test.ts && TZ=Asia/Jakarta vitest run src/i18n.test.ts",
+    "bench": "vitest bench --run --outputJson bench-results.json"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

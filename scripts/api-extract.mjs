@@ -2,10 +2,14 @@
 // scripts/api-extract.mjs
 //
 // Public API lock. Runs API Extractor on the built declarations of each package listed below and
-// compares the result with the committed report in packages/<name>/etc/<name>.api.md.
+// compares the result with the committed report in packages/<name>/etc/<name>.public.api.md.
 //
 //   pnpm api:check    # fails (exit 1) when a public export or signature differs from the report
 //   pnpm api:update   # rewrites the reports after an intentional API change; commit them
+//
+// The reports use API Extractor's "public" variant: a declaration tagged `@beta` in TSDoc is left
+// out of the lock, so a beta component (DataTable, DateRangePicker, SortableList) can still change
+// shape between minors. Everything untagged or `@public` is locked and the report may only grow.
 //
 // Run after `pnpm --filter "./packages/*" build`.
 //
@@ -33,7 +37,7 @@ const failed = LOCKED_PACKAGES.filter((name) => {
 if (failed.length > 0) {
   console.error(
     `\napi-extract: public API of ${failed.join(", ")} differs from the committed report. ` +
-      "If the change is intentional, run pnpm api:update and commit packages/*/etc/*.api.md.",
+      "If the change is intentional, run pnpm api:update and commit packages/*/etc/*.public.api.md.",
   );
   process.exit(1);
 }

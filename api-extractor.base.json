@@ -3,6 +3,7 @@
   "compiler": { "skipLibCheck": true },
   "apiReport": {
     "enabled": true,
+    "reportVariants": ["public"],
     "reportFolder": "<projectFolder>/etc/",
     "reportTempFolder": "<projectFolder>/node_modules/.cache/api-extractor/"
   },

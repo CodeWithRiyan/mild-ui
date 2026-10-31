@@ -18,8 +18,20 @@ const srcDir = resolve(dirname(fileURLToPath(import.meta.url)));
 const packageDir = resolve(srcDir, "..");
 
 const primitives = readdirSync(srcDir)
-  .filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts"))
+  .filter(
+    (file) => file.endsWith(".ts") && !file.endsWith(".test.ts") && !file.endsWith(".bench.ts"),
+  )
   .sort();
+
+/**
+ * The only module allowed to import anything: the positioner leans on @floating-ui/dom (the
+ * single runtime dependency the library allows). It still may not import a sibling primitive.
+ */
+const ALLOWED_EXTERNALS: Readonly<Record<string, readonly string[]>> = {
+  "positioner.ts": ["@floating-ui/dom"],
+};
+
+const externalsFor = (entry: string): string[] => [...(ALLOWED_EXTERNALS[entry] ?? [])];
 
 /** Bundles one entry and returns every source file esbuild had to pull in. */
 async function bundleInputs(entry: string): Promise<string[]> {
@@ -29,6 +41,7 @@ async function bundleInputs(entry: string): Promise<string[]> {
     write: false,
     format: "esm",
     platform: "neutral",
+    external: externalsFor(entry),
     metafile: true,
     logLevel: "silent",
   });
@@ -38,13 +51,15 @@ async function bundleInputs(entry: string): Promise<string[]> {
 }
 
 describe("primitive isolation", () => {
-  it("ships the eleven documented primitives", () => {
+  it("ships the thirteen documented primitives", () => {
     expect(primitives).toEqual([
       "accordion.ts",
       "checkbox.ts",
       "dialog.ts",
       "field.ts",
+      "i18n.ts",
       "listbox.ts",
+      "positioner.ts",
       "radio-group.ts",
       "switch.ts",
       "tabs.ts",
@@ -60,7 +75,7 @@ describe("primitive isolation", () => {
     expect(inputs).toEqual([join("src", entry)]);
   });
 
-  it.each(primitives)("%s has no imports at all", async (entry) => {
+  it.each(primitives)("%s imports nothing but its allowed dependencies", async (entry) => {
     const result = await build({
       entryPoints: [join(srcDir, entry)],
       bundle: false,
@@ -71,7 +86,10 @@ describe("primitive isolation", () => {
     });
     const code = result.outputFiles[0].text;
 
-    expect(code).not.toMatch(/^\s*import\s/m);
+    const imported = [...code.matchAll(/^\s*import\s[^"']*["']([^"']+)["']/gm)].map(
+      (match) => match[1],
+    );
+    expect(imported).toEqual(externalsFor(entry));
     expect(code).not.toMatch(/\brequire\s*\(/);
   });
 });

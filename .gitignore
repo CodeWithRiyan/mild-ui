@@ -47,3 +47,4 @@ site/assets/mild-ui.min.css
 # Playwright output
 test-results
 playwright-report
+packages/primitives/bench-results.json

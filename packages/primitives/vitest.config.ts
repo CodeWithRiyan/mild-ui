@@ -6,10 +6,11 @@ export default defineConfig({
     // import React, Vue, or a testing library.
     environment: "jsdom",
     include: ["src/**/*.test.ts"],
+    benchmark: { include: ["src/**/*.bench.ts"] },
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],
-      exclude: ["src/**/*.test.ts"],
+      exclude: ["src/**/*.test.ts", "src/**/*.bench.ts"],
       reporter: ["text", "json-summary"],
       thresholds: {
         // Per primitive, not repo-wide, so one well-tested file can't hide a thin one.
