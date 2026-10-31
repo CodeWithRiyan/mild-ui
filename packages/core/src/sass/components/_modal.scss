@@ -10,11 +10,12 @@
 @use "../tokens/animation" as animation;
 @use "../tokens/breakpoints" as breakpoints;
 @use "../mixins/component-base" as base;
+@use "../mixins/motion";
 
 .mild-modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: var(--mild-z-modal);
   background-color: var(--mild-color-black-alpha-50);
   display: flex;
   align-items: center;
@@ -23,6 +24,7 @@
 
   // Animation
   animation: mild-fade-in var(--mild-duration-200) var(--mild-easing-out);
+  @include motion.reduced-motion;
 
   &--blur {
     backdrop-filter: blur(var(--mild-space-1));
@@ -50,6 +52,7 @@
 
   // Animation
   animation: mild-slide-in-from-bottom var(--mild-duration-200) var(--mild-easing-out);
+  @include motion.reduced-motion;
 
   &--xs {
     max-width: 20rem;
@@ -146,12 +149,12 @@
   margin-left: var(--mild-space-2);
 
   &:hover {
-    background-color: var(--mild-color-gray-100);
+    background-color: var(--mild-tone-neutral-100);
     color: var(--mild-foreground);
   }
 
   &:active {
-    background-color: var(--mild-color-gray-200);
+    background-color: var(--mild-tone-neutral-200);
   }
 
   svg {

@@ -1,0 +1,181 @@
+{
+  "tone": {
+    "$description": "Feedback and neutral palette roles that component styles consume, so components never name a hue. Each step aliases a primitive; the stylesheet re-resolves them inside every [data-theme] scope. Source: packages/core/src/sass/tokens/_tone.scss.",
+    "$type": "color",
+    "neutral": {
+      "50": {
+        "$value": "{color.gray.50}"
+      },
+      "100": {
+        "$value": "{color.gray.100}"
+      },
+      "200": {
+        "$value": "{color.gray.200}"
+      },
+      "300": {
+        "$value": "{color.gray.300}"
+      },
+      "400": {
+        "$value": "{color.gray.400}"
+      },
+      "500": {
+        "$value": "{color.gray.500}"
+      },
+      "600": {
+        "$value": "{color.gray.600}"
+      },
+      "700": {
+        "$value": "{color.gray.700}"
+      },
+      "800": {
+        "$value": "{color.gray.800}"
+      },
+      "900": {
+        "$value": "{color.gray.900}"
+      },
+      "950": {
+        "$value": "{color.gray.950}"
+      }
+    },
+    "danger": {
+      "50": {
+        "$value": "{color.red.50}"
+      },
+      "100": {
+        "$value": "{color.red.100}"
+      },
+      "200": {
+        "$value": "{color.red.200}"
+      },
+      "300": {
+        "$value": "{color.red.300}"
+      },
+      "400": {
+        "$value": "{color.red.400}"
+      },
+      "500": {
+        "$value": "{color.red.500}"
+      },
+      "600": {
+        "$value": "{color.red.600}"
+      },
+      "700": {
+        "$value": "{color.red.700}"
+      },
+      "800": {
+        "$value": "{color.red.800}"
+      },
+      "900": {
+        "$value": "{color.red.900}"
+      },
+      "950": {
+        "$value": "{color.red.950}"
+      }
+    },
+    "success": {
+      "50": {
+        "$value": "{color.green.50}"
+      },
+      "100": {
+        "$value": "{color.green.100}"
+      },
+      "200": {
+        "$value": "{color.green.200}"
+      },
+      "300": {
+        "$value": "{color.green.300}"
+      },
+      "400": {
+        "$value": "{color.green.400}"
+      },
+      "500": {
+        "$value": "{color.green.500}"
+      },
+      "600": {
+        "$value": "{color.green.600}"
+      },
+      "700": {
+        "$value": "{color.green.700}"
+      },
+      "800": {
+        "$value": "{color.green.800}"
+      },
+      "900": {
+        "$value": "{color.green.900}"
+      },
+      "950": {
+        "$value": "{color.green.950}"
+      }
+    },
+    "warning": {
+      "50": {
+        "$value": "{color.yellow.50}"
+      },
+      "100": {
+        "$value": "{color.yellow.100}"
+      },
+      "200": {
+        "$value": "{color.yellow.200}"
+      },
+      "300": {
+        "$value": "{color.yellow.300}"
+      },
+      "400": {
+        "$value": "{color.yellow.400}"
+      },
+      "500": {
+        "$value": "{color.yellow.500}"
+      },
+      "600": {
+        "$value": "{color.yellow.600}"
+      },
+      "700": {
+        "$value": "{color.yellow.700}"
+      },
+      "800": {
+        "$value": "{color.yellow.800}"
+      },
+      "900": {
+        "$value": "{color.yellow.900}"
+      },
+      "950": {
+        "$value": "{color.yellow.950}"
+      }
+    },
+    "info": {
+      "50": {
+        "$value": "{color.blue.50}"
+      },
+      "100": {
+        "$value": "{color.blue.100}"
+      },
+      "200": {
+        "$value": "{color.blue.200}"
+      },
+      "300": {
+        "$value": "{color.blue.300}"
+      },
+      "400": {
+        "$value": "{color.blue.400}"
+      },
+      "500": {
+        "$value": "{color.blue.500}"
+      },
+      "600": {
+        "$value": "{color.blue.600}"
+      },
+      "700": {
+        "$value": "{color.blue.700}"
+      },
+      "800": {
+        "$value": "{color.blue.800}"
+      },
+      "900": {
+        "$value": "{color.blue.900}"
+      },
+      "950": {
+        "$value": "{color.blue.950}"
+      }
+    }
+  }
+}

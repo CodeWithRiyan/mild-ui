@@ -1,0 +1,26 @@
+{
+  "z": {
+    "$description": "Stacking order. Source: packages/core/src/sass/tokens/_z-index.scss.",
+    "$type": "number",
+    "raised": {
+      "$value": 1,
+      "$description": "Lifts a focused or hovered item above its siblings, e.g. an attached button in a group."
+    },
+    "dropdown": {
+      "$value": 50,
+      "$description": "Listboxes and menus anchored to a trigger."
+    },
+    "modal": {
+      "$value": 50,
+      "$description": "Modal overlay and dialog."
+    },
+    "toast": {
+      "$value": 60,
+      "$description": "Toast region, above modals."
+    },
+    "tooltip": {
+      "$value": 70,
+      "$description": "Tooltips, above everything else."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+// packages/core/src/sass/tokens/_tone.scss
+/// Tone tokens: the component tier between the palette and component styles
+/// @group tokens
+///
+/// Components ask for a tone (danger, success, ...) and a step, never for a hue, so re-pointing a
+/// tone re-colors every component at once. Mirrors packages/tokens/src/components/tone.json.
+
+$mild-tones: (
+  "neutral": "gray",
+  "danger": "red",
+  "success": "green",
+  "warning": "yellow",
+  "info": "blue",
+) !default;
+
+$mild-tone-steps: (50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950) !default;
+
+/// Emits `--mild-tone-<tone>-<step>: var(--mild-color-<hue>-<step>)`. Include it on every
+/// theme scope (`:root, [data-theme]`) so the palette references resolve against the scope's own
+/// palette, e.g. the remapped grays of the dark theme.
+@mixin generate-tone-properties() {
+  @each $tone, $hue in $mild-tones {
+    @each $step in $mild-tone-steps {
+      --mild-tone-#{$tone}-#{$step}: var(--mild-color-#{$hue}-#{$step});
+    }
+  }
+}

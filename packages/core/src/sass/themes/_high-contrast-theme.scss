@@ -1,0 +1,38 @@
+// packages/core/src/sass/themes/_high-contrast-theme.scss
+/// High-contrast theme rules, shared by the main stylesheet and themes/high-contrast.scss
+/// @group themes
+///
+/// Mirrors packages/tokens/src/semantics/high-contrast.json (pure black on white, 21:1), which
+/// scripts/check-contrast.ts verifies at 4.5:1 for text and 3:1 for UI in this theme too.
+
+@use "sass:map";
+@use "../tokens/colors";
+
+/// Emit after the :root and dark rules: they have the same specificity, so source order decides.
+@mixin high-contrast-theme() {
+  [data-theme="high-contrast"] {
+    --mild-background: #ffffff;
+    --mild-foreground: #000000;
+    --mild-muted: var(--mild-color-gray-200);
+    --mild-muted-foreground: #000000;
+    --mild-border: #000000;
+    --mild-input: #000000;
+    --mild-ring: var(--mild-color-primary-900);
+
+    --mild-card: #ffffff;
+    --mild-card-foreground: #000000;
+    --mild-popover: #ffffff;
+    --mild-popover-foreground: #000000;
+
+    --mild-accent: var(--mild-color-gray-900);
+    --mild-accent-foreground: #ffffff;
+    --mild-destructive: var(--mild-color-red-700);
+    --mild-destructive-foreground: #ffffff;
+
+    // Back to the light grays even when the OS prefers dark: the dark media query remaps them on
+    // :root, and the values above assume the light scale.
+    @each $step, $value in map.get(colors.$mild-base-colors, "gray") {
+      --mild-color-gray-#{$step}: #{$value};
+    }
+  }
+}

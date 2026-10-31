@@ -2,6 +2,8 @@
 /// Skeleton component styling: a placeholder shape shown while content loads.
 /// @group components
 
+@use "../mixins/motion";
+
 .mild-skeleton {
   display: block;
   width: 100%;
@@ -37,6 +39,7 @@
 // Animations
 .mild-skeleton--pulse {
   animation: mild-skeleton-pulse 1.5s ease-in-out infinite;
+  @include motion.reduced-motion;
 }
 
 .mild-skeleton--wave {
@@ -55,6 +58,7 @@
       transparent
     );
     animation: mild-skeleton-wave 1.5s linear infinite;
+    @include motion.reduced-motion;
   }
 }
 
@@ -86,12 +90,5 @@
 @keyframes mild-skeleton-wave {
   100% {
     transform: translateX(100%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mild-skeleton--pulse,
-  .mild-skeleton--wave::after {
-    animation: none;
   }
 }

@@ -8,6 +8,7 @@
 @use "../tokens/radius" as radius;
 @use "../tokens/animation" as animation;
 @use "../mixins/component-base" as base;
+@use "../mixins/motion";
 
 .mild-alert {
   @include base.component-base;
@@ -42,47 +43,47 @@
   // Status colors for subtle variant
   &--subtle {
     &.mild-alert--info {
-      background-color: var(--mild-color-blue-50);
-      border-color: var(--mild-color-blue-200);
-      color: var(--mild-color-blue-800);
+      background-color: var(--mild-tone-info-50);
+      border-color: var(--mild-tone-info-200);
+      color: var(--mild-tone-info-800);
     }
 
     &.mild-alert--success {
-      background-color: var(--mild-color-green-50);
-      border-color: var(--mild-color-green-200);
-      color: var(--mild-color-green-800);
+      background-color: var(--mild-tone-success-50);
+      border-color: var(--mild-tone-success-200);
+      color: var(--mild-tone-success-800);
     }
 
     &.mild-alert--warning {
-      background-color: var(--mild-color-yellow-50);
-      border-color: var(--mild-color-yellow-200);
-      color: var(--mild-color-yellow-800);
+      background-color: var(--mild-tone-warning-50);
+      border-color: var(--mild-tone-warning-200);
+      color: var(--mild-tone-warning-800);
     }
 
     &.mild-alert--error {
-      background-color: var(--mild-color-red-50);
-      border-color: var(--mild-color-red-200);
-      color: var(--mild-color-red-800);
+      background-color: var(--mild-tone-danger-50);
+      border-color: var(--mild-tone-danger-200);
+      color: var(--mild-tone-danger-800);
     }
   }
 
   // Status colors for solid variant
   &--solid {
     &.mild-alert--info {
-      background-color: var(--mild-color-blue-500);
+      background-color: var(--mild-tone-info-500);
     }
 
     &.mild-alert--success {
-      background-color: var(--mild-color-green-500);
+      background-color: var(--mild-tone-success-500);
     }
 
     &.mild-alert--warning {
-      background-color: var(--mild-color-yellow-500);
-      color: var(--mild-color-yellow-900);
+      background-color: var(--mild-tone-warning-500);
+      color: var(--mild-tone-warning-900);
     }
 
     &.mild-alert--error {
-      background-color: var(--mild-color-red-500);
+      background-color: var(--mild-tone-danger-500);
     }
   }
 
@@ -92,40 +93,40 @@
     background-color: var(--mild-background);
 
     &.mild-alert--info {
-      border-left-color: var(--mild-color-blue-500);
+      border-left-color: var(--mild-tone-info-500);
     }
 
     &.mild-alert--success {
-      border-left-color: var(--mild-color-green-500);
+      border-left-color: var(--mild-tone-success-500);
     }
 
     &.mild-alert--warning {
-      border-left-color: var(--mild-color-yellow-500);
+      border-left-color: var(--mild-tone-warning-500);
     }
 
     &.mild-alert--error {
-      border-left-color: var(--mild-color-red-500);
+      border-left-color: var(--mild-tone-danger-500);
     }
   }
 
   &--top-accent {
     &.mild-alert--info {
-      border-top-color: var(--mild-color-blue-500);
+      border-top-color: var(--mild-tone-info-500);
       border-left-color: var(--mild-border);
     }
 
     &.mild-alert--success {
-      border-top-color: var(--mild-color-green-500);
+      border-top-color: var(--mild-tone-success-500);
       border-left-color: var(--mild-border);
     }
 
     &.mild-alert--warning {
-      border-top-color: var(--mild-color-yellow-500);
+      border-top-color: var(--mild-tone-warning-500);
       border-left-color: var(--mild-border);
     }
 
     &.mild-alert--error {
-      border-top-color: var(--mild-color-red-500);
+      border-top-color: var(--mild-tone-danger-500);
       border-left-color: var(--mild-border);
     }
   }
@@ -239,6 +240,7 @@
 .mild-alert-enter-active,
 .mild-alert-leave-active {
   transition: var(--mild-transition-all);
+  @include motion.reduced-motion;
 }
 
 .mild-alert-enter-from {

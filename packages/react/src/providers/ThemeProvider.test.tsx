@@ -272,3 +272,53 @@ describe("ColorModeScript", () => {
     expect(screen.getByTestId("mode")).toHaveTextContent("dark");
   });
 });
+
+describe("high-contrast mode", () => {
+  function HighContrastProbe() {
+    const theme = useTheme();
+    return (
+      <div>
+        <output data-testid="resolved">{theme.resolvedColorMode}</output>
+        <output data-testid="high-contrast">{String(theme.isHighContrast)}</output>
+        <output data-testid="dark">{String(theme.isDark)}</output>
+        <button onClick={() => theme.setColorMode("high-contrast")}>high-contrast</button>
+        <button onClick={theme.toggleColorMode}>toggle</button>
+      </div>
+    );
+  }
+
+  it("applies, persists and reports the high-contrast theme", () => {
+    render(
+      <ThemeProvider>
+        <HighContrastProbe />
+      </ThemeProvider>,
+    );
+    fireEvent.click(screen.getByText("high-contrast"));
+    expect(screen.getByTestId("resolved")).toHaveTextContent("high-contrast");
+    expect(screen.getByTestId("high-contrast")).toHaveTextContent("true");
+    expect(screen.getByTestId("dark")).toHaveTextContent("false");
+    expect(html()).toHaveAttribute("data-theme", "high-contrast");
+    expect(html()).toHaveAttribute("data-color-mode", "high-contrast");
+    expect(html().style.colorScheme).toBe("light");
+    expect(window.localStorage.getItem("mild-ui-color-mode")).toBe("high-contrast");
+  });
+
+  it("restores a stored high-contrast choice and leaves it with the toggle", () => {
+    window.localStorage.setItem("mild-ui-color-mode", "high-contrast");
+    render(
+      <ThemeProvider>
+        <HighContrastProbe />
+      </ThemeProvider>,
+    );
+    expect(html()).toHaveAttribute("data-theme", "high-contrast");
+    fireEvent.click(screen.getByText("toggle"));
+    expect(html()).toHaveAttribute("data-theme", "dark");
+  });
+
+  it("applies a stored high-contrast mode before React renders", () => {
+    window.localStorage.setItem("mild-ui-color-mode", "high-contrast");
+    new Function(getColorModeScript())();
+    expect(html()).toHaveAttribute("data-theme", "high-contrast");
+    expect(html().style.colorScheme).toBe("light");
+  });
+});

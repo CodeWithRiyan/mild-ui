@@ -1,0 +1,24 @@
+// packages/core/src/sass/mixins/_motion.scss
+/// Motion preference mixins
+/// @group mixins
+
+/// Calms the enclosing rule for people who ask for reduced motion. Include it inside every rule
+/// that animates or moves; a contract test in @mild-ui/react fails when an animated selector
+/// is missing it.
+///
+/// - `stop` removes the animation and any transition.
+/// - `slow` keeps a looping animation alive at a slow pace, for indicators whose movement is the
+///   message (spinners, indeterminate progress) and would otherwise look frozen or broken.
+///
+/// @param {String} $mode [stop] - `stop` or `slow`
+@mixin reduced-motion($mode: stop) {
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    @if $mode == slow {
+      animation-duration: 3s;
+    } @else {
+      animation: none;
+    }
+  }
+}

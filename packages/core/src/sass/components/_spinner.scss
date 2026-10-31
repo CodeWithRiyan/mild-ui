@@ -6,6 +6,7 @@
 @use "../tokens/spacing" as spacing;
 @use "../tokens/animation" as animation;
 @use "../mixins/layout" as layout;
+@use "../mixins/motion";
 
 .mild-spinner {
   display: inline-block;
@@ -57,10 +58,11 @@
 
 // Border spinner (default)
 .mild-spinner--border {
-  border: calc(var(--mild-border-width) * 2) solid var(--mild-color-gray-200);
+  border: calc(var(--mild-border-width) * 2) solid var(--mild-tone-neutral-200);
   border-top-color: var(--mild-color-accent);
   border-radius: 50%;
   animation: mild-spin var(--mild-duration-1000) linear infinite;
+  @include motion.reduced-motion(slow);
 
   &.mild-spinner--xs {
     border-width: var(--mild-border-width);
@@ -82,6 +84,7 @@
     border-radius: 50%;
     background-color: var(--mild-color-accent);
     animation: mild-dots var(--mild-duration-1000) ease-in-out infinite;
+    @include motion.reduced-motion(slow);
   }
 
   &::before {
@@ -97,6 +100,7 @@
     background-color: var(--mild-color-accent);
     border-radius: 50%;
     animation: mild-dots var(--mild-duration-1000) ease-in-out infinite;
+    @include motion.reduced-motion(slow);
     animation-delay: -0.25s;
   }
 }
@@ -106,6 +110,7 @@
   background-color: var(--mild-color-accent);
   border-radius: 50%;
   animation: mild-pulse var(--mild-duration-1000) ease-in-out infinite;
+  @include motion.reduced-motion(slow);
 }
 
 // Bars spinner
@@ -122,6 +127,7 @@
     background-color: var(--mild-color-accent);
     border-radius: var(--mild-radius-sm);
     animation: mild-bars var(--mild-duration-1000) ease-in-out infinite;
+    @include motion.reduced-motion(slow);
   }
 
   &::before {
@@ -141,6 +147,7 @@
       background-color: var(--mild-color-accent);
       border-radius: var(--mild-radius-sm);
       animation: mild-bars var(--mild-duration-1000) ease-in-out infinite;
+      @include motion.reduced-motion(slow);
       animation-delay: -0.2s;
       content: "";
     }

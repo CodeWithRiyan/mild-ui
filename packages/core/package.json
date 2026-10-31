@@ -39,6 +39,7 @@
     "./css/utilities/min": "./dist/mild-utilities.min.css",
     "./themes/light": "./dist/themes/light.css",
     "./themes/dark": "./dist/themes/dark.css",
+    "./themes/high-contrast": "./dist/themes/high-contrast.css",
     "./tokens": "./dist/tokens.json",
     "./scss": "./src/sass/index.scss",
     "./scss/utilities": "./src/sass/mild-utilities.scss",

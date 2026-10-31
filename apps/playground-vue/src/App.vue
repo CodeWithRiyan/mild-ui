@@ -84,7 +84,7 @@ function validate(values: SignUpValues): Errors {
   return errors;
 }
 
-const { resolvedColorMode, toggleColorMode, isDark } = useColorMode();
+const { resolvedColorMode, toggleColorMode, setColorMode, isDark, isHighContrast } = useColorMode();
 const errors = ref<Errors>({});
 const submitted = ref<SignUpValues | null>(null);
 const form = ref<HTMLFormElement | null>(null);
@@ -134,7 +134,19 @@ function setForm(instance: unknown): void {
         <Heading :level="1" weight="bold">mild-ui vue playground</Heading>
         <Box display="flex" align-items="center" gap="2">
           <Label for="color-mode">Dark mode</Label>
-          <Switch id="color-mode" :model-value="isDark" @change="toggleColorMode" />
+          <Switch
+            id="color-mode"
+            aria-label="Dark mode"
+            :model-value="isDark"
+            @change="toggleColorMode"
+          />
+          <Label for="high-contrast">High contrast</Label>
+          <Switch
+            id="high-contrast"
+            aria-label="High contrast"
+            :model-value="isHighContrast"
+            @change="setColorMode(isHighContrast ? 'light' : 'high-contrast')"
+          />
         </Box>
       </Box>
 

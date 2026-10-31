@@ -2,6 +2,8 @@
 /// Progress component styling: a linear progress bar (`role="progressbar"`).
 /// @group components
 
+@use "../mixins/motion";
+
 .mild-progress {
   --mild-progress-color: var(--mild-color-accent);
 
@@ -19,6 +21,7 @@
   background-color: var(--mild-progress-color);
   border-radius: inherit;
   transition: width var(--mild-duration-300) var(--mild-easing-out);
+  @include motion.reduced-motion;
 }
 
 // Sizes
@@ -40,16 +43,16 @@
   --mild-progress-color: var(--mild-color-accent);
 }
 .mild-progress--success {
-  --mild-progress-color: var(--mild-color-green-500);
+  --mild-progress-color: var(--mild-tone-success-500);
 }
 .mild-progress--warning {
-  --mild-progress-color: var(--mild-color-yellow-500);
+  --mild-progress-color: var(--mild-tone-warning-500);
 }
 .mild-progress--danger {
-  --mild-progress-color: var(--mild-color-red-500);
+  --mild-progress-color: var(--mild-tone-danger-500);
 }
 .mild-progress--info {
-  --mild-progress-color: var(--mild-color-blue-500);
+  --mild-progress-color: var(--mild-tone-info-500);
 }
 
 // Striped bar
@@ -69,6 +72,7 @@
 
 .mild-progress--animated .mild-progress__bar {
   animation: mild-progress-stripes var(--mild-duration-1000) linear infinite;
+  @include motion.reduced-motion(slow);
 }
 
 // Indeterminate: a bar that slides back and forth
@@ -76,6 +80,7 @@
   position: absolute;
   width: 40%;
   animation: mild-progress-indeterminate 1.5s ease-in-out infinite;
+  @include motion.reduced-motion(slow);
 }
 
 .mild-progress__label {
@@ -100,13 +105,6 @@
   }
   100% {
     left: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mild-progress--animated .mild-progress__bar,
-  .mild-progress--indeterminate .mild-progress__bar {
-    animation-duration: 3s;
   }
 }
 

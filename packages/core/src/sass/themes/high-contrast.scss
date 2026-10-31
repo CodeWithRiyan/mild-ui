@@ -1,0 +1,7 @@
+// packages/core/src/sass/themes/high-contrast.scss
+/// High-contrast theme configuration
+/// @group themes
+
+@use "high-contrast-theme" as theme;
+
+@include theme.high-contrast-theme();

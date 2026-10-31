@@ -4,7 +4,7 @@
 
 .mild-scroll-area {
   --mild-scrollbar-size: var(--mild-space-2);
-  --mild-scrollbar-thumb: var(--mild-color-gray-300);
+  --mild-scrollbar-thumb: var(--mild-tone-neutral-300);
   --mild-scrollbar-track: transparent;
 
   position: relative;
@@ -35,7 +35,7 @@
   }
 
   &::-webkit-scrollbar-thumb:hover {
-    background: var(--mild-color-gray-400);
+    background: var(--mild-tone-neutral-400);
   }
 }
 
@@ -74,7 +74,7 @@
 
   &:hover,
   &:focus-visible {
-    --mild-scrollbar-thumb: var(--mild-color-gray-300);
+    --mild-scrollbar-thumb: var(--mild-tone-neutral-300);
   }
 }
 
@@ -83,5 +83,22 @@
 
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+// Forced colors (Windows high contrast) replaces author colors with the system palette, so the
+// themed scrollbar thumb can vanish into the track. Give both explicit system colors and a border.
+@media (forced-colors: active) {
+  .mild-scroll-area {
+    scrollbar-color: auto;
+
+    &::-webkit-scrollbar-track {
+      background: Canvas;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: CanvasText;
+      border: var(--mild-border-width) solid Canvas;
+    }
   }
 }

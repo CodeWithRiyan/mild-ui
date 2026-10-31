@@ -2,6 +2,8 @@
 /// Tooltip component styling: an anchor wrapper and the positioned bubble.
 /// @group components
 
+@use "../mixins/motion";
+
 .mild-tooltip-anchor {
   position: relative;
   display: inline-block;
@@ -12,7 +14,7 @@
   --mild-tooltip-offset: var(--mild-space-2);
 
   position: absolute;
-  z-index: 70;
+  z-index: var(--mild-z-tooltip);
   max-width: 20rem;
   padding: var(--mild-space-1-5) var(--mild-space-2-5);
   font-size: var(--mild-font-size-xs);
@@ -25,6 +27,7 @@
   white-space: nowrap;
   pointer-events: none;
   animation: mild-fade-in var(--mild-duration-150) var(--mild-easing-out);
+  @include motion.reduced-motion;
 
   &[hidden] {
     display: none;
@@ -62,10 +65,4 @@
   top: 50%;
   left: calc(100% + var(--mild-tooltip-offset));
   transform: translateY(-50%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mild-tooltip {
-    animation: none;
-  }
 }

@@ -574,3 +574,104 @@ describe("core stylesheet vs React markup", () => {
     expect(css).not.toMatch(/--mild-space-3-5:\s*60%/);
   });
 });
+
+interface CssRule {
+  selector: string;
+  body: string;
+  /** The enclosing at-rule prelude (e.g. `@media (prefers-reduced-motion: reduce)`), if any. */
+  atRule: string | null;
+}
+
+/** Splits expanded CSS into style rules; @keyframes bodies are skipped, @media is flattened. */
+function parseRules(source: string): CssRule[] {
+  const rules: CssRule[] = [];
+  const walk = (text: string, atRule: string | null): void => {
+    let cursor = 0;
+    while (cursor < text.length) {
+      const open = text.indexOf("{", cursor);
+      if (open === -1) return;
+      let depth = 1;
+      let close = open + 1;
+      while (depth > 0 && close < text.length) {
+        if (text[close] === "{") depth += 1;
+        if (text[close] === "}") depth -= 1;
+        close += 1;
+      }
+      const prelude = text.slice(cursor, open).trim();
+      const body = text.slice(open + 1, close - 1);
+      if (prelude.startsWith("@keyframes")) {
+        // animation frames are not style rules
+      } else if (prelude.startsWith("@")) {
+        walk(body, prelude);
+      } else {
+        rules.push({ selector: prelude, body, atRule });
+      }
+      cursor = close;
+    }
+  };
+  walk(source.replace(/\/\*[\s\S]*?\*\//g, ""), null);
+  return rules;
+}
+
+const REDUCED_MOTION_QUERY = "@media (prefers-reduced-motion: reduce)";
+// Motion, as opposed to the color/shadow transitions every interactive state has.
+const ANIMATION_DECLARATION = /(?:^|[;\s])animation(?:-name)?:\s*(?!none\b|\s)[^;]+/;
+const MOTION_TRANSITION =
+  /transition:[^;]*(?:transition-(?:transform|all)|\bwidth\b|stroke-dashoffset)/;
+
+function selectorsOf(rules: CssRule[]): string[] {
+  return rules.flatMap((rule) => rule.selector.split(",").map((selector) => selector.trim()));
+}
+
+const rules = parseRules(css);
+
+describe("reduced motion", () => {
+  const reduced = new Set(
+    selectorsOf(rules.filter((rule) => rule.atRule === REDUCED_MOTION_QUERY)),
+  );
+  const animated = selectorsOf(
+    rules.filter(
+      (rule) =>
+        rule.atRule === null &&
+        (ANIMATION_DECLARATION.test(rule.body) || MOTION_TRANSITION.test(rule.body)),
+    ),
+  );
+
+  it("finds the animated selectors this guard is supposed to cover", () => {
+    expect(animated).toEqual(
+      expect.arrayContaining([".mild-spinner--border", ".mild-modal-overlay", ".mild-tabs-panel"]),
+    );
+  });
+
+  it("applies the reduced-motion mixin to every animated selector", () => {
+    const missing = [...new Set(animated)].filter((selector) => !reduced.has(selector));
+    expect(missing).toEqual([]);
+  });
+});
+
+describe("layering and themes", () => {
+  it("has no numeric z-index in the component layer", () => {
+    // The .mild-z-<n> utilities are the one place numeric z-index values are the point.
+    const numeric = rules.filter(
+      (rule) => !rule.selector.startsWith(".mild-z-") && /z-index:\s*\d/.test(rule.body),
+    );
+    expect(numeric.map((rule) => rule.selector)).toEqual([]);
+  });
+
+  it("defines the z-index tokens", () => {
+    for (const name of ["raised", "dropdown", "modal", "toast", "tooltip"]) {
+      expect(css).toMatch(new RegExp(`--mild-z-${name}:\\s*\\d+`));
+    }
+  });
+
+  it("ships the high-contrast theme", () => {
+    expect(css).toMatch(/\[data-theme=high-contrast\]\s*\{/);
+  });
+
+  it("gives the scroll area a forced-colors rule", () => {
+    const forced = rules.filter((rule) => rule.atRule === "@media (forced-colors: active)");
+    expect(selectorsOf(forced).some((selector) => selector.startsWith(".mild-scroll-area"))).toBe(
+      true,
+    );
+  });
+});

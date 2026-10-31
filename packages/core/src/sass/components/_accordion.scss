@@ -8,6 +8,7 @@
 @use "../tokens/radius" as radius;
 @use "../tokens/animation" as animation;
 @use "../mixins/component-base" as base;
+@use "../mixins/motion";
 
 .mild-accordion {
   display: flex;
@@ -199,6 +200,7 @@
   height: var(--mild-space-4);
   color: var(--mild-muted-foreground);
   transition: var(--mild-transition-transform);
+  @include motion.reduced-motion;
   flex-shrink: 0;
 
   &[data-state="open"] {
@@ -232,10 +234,12 @@
 
   &[data-state="closed"] {
     animation: mild-accordion-slide-up var(--mild-duration-200) var(--mild-easing-out);
+    @include motion.reduced-motion;
   }
 
   &[data-state="open"] {
     animation: mild-accordion-slide-down var(--mild-duration-200) var(--mild-easing-out);
+    @include motion.reduced-motion;
   }
 
   // Variant specific styles

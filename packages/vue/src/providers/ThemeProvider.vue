@@ -23,6 +23,7 @@ import {
   COLOR_MODE_ATTRIBUTE,
   DEFAULT_STORAGE_KEY,
   RESOLVED_ATTRIBUTE,
+  getColorScheme,
   isColorMode,
 } from "./color-mode";
 import { provideTheme, type ThemeContextValue } from "./context";
@@ -117,7 +118,7 @@ onMounted(() => {
     const root = document.documentElement;
     root.setAttribute(RESOLVED_ATTRIBUTE, resolvedColorMode.value);
     root.setAttribute(COLOR_MODE_ATTRIBUTE, colorMode.value);
-    root.style.colorScheme = resolvedColorMode.value;
+    root.style.colorScheme = getColorScheme(resolvedColorMode.value);
   });
 });
 
@@ -147,6 +148,7 @@ const context: ThemeContextValue = {
   toggleColorMode,
   isDark: computed(() => resolvedColorMode.value === "dark"),
   isLight: computed(() => resolvedColorMode.value === "light"),
+  isHighContrast: computed(() => resolvedColorMode.value === "high-contrast"),
   isSystem: computed(() => colorMode.value === "system"),
 };
 

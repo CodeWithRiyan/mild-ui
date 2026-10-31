@@ -30,7 +30,10 @@ describe("playground page", () => {
 
     // Label + Switch (theme toggle)
     expect(container.querySelector("label.mild-label")).toBeInTheDocument();
-    expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "false");
+    expect(screen.getByRole("switch", { name: "Dark mode" })).toHaveAttribute(
+      "aria-checked",
+      "false",
+    );
 
     // Inputs
     expect(container.querySelectorAll("input.mild-input").length).toBeGreaterThanOrEqual(3);
@@ -399,11 +402,24 @@ describe("playground page", () => {
 
   it("toggles color mode through the Switch", async () => {
     await renderPage();
-    const toggle = screen.getByRole("switch");
+    const toggle = screen.getByRole("switch", { name: "Dark mode" });
 
     await fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-checked", "true");
     expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+  });
+
+  it("switches to the high-contrast theme through its own Switch", async () => {
+    await renderPage();
+    const toggle = screen.getByRole("switch", { name: "High contrast" });
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+
+    await fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-checked", "true");
+    expect(document.documentElement).toHaveAttribute("data-theme", "high-contrast");
+
+    await fireEvent.click(toggle);
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
   });
 
   it("submits the form and shows the collected values", async () => {

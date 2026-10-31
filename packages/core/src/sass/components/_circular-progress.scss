@@ -2,6 +2,8 @@
 /// CircularProgress component styling: an SVG ring (`role="progressbar"`).
 /// @group components
 
+@use "../mixins/motion";
+
 .mild-circular-progress {
   --mild-circular-progress-size: var(--mild-space-12);
   --mild-circular-progress-color: var(--mild-color-accent);
@@ -32,6 +34,7 @@
   stroke: var(--mild-circular-progress-color);
   stroke-linecap: round;
   transition: stroke-dashoffset var(--mild-duration-300) var(--mild-easing-out);
+  @include motion.reduced-motion;
 }
 
 .mild-circular-progress__label {
@@ -64,21 +67,22 @@
   --mild-circular-progress-color: var(--mild-color-accent);
 }
 .mild-circular-progress--success {
-  --mild-circular-progress-color: var(--mild-color-green-500);
+  --mild-circular-progress-color: var(--mild-tone-success-500);
 }
 .mild-circular-progress--warning {
-  --mild-circular-progress-color: var(--mild-color-yellow-500);
+  --mild-circular-progress-color: var(--mild-tone-warning-500);
 }
 .mild-circular-progress--danger {
-  --mild-circular-progress-color: var(--mild-color-red-500);
+  --mild-circular-progress-color: var(--mild-tone-danger-500);
 }
 .mild-circular-progress--info {
-  --mild-circular-progress-color: var(--mild-color-blue-500);
+  --mild-circular-progress-color: var(--mild-tone-info-500);
 }
 
 // Indeterminate: the arc spins
 .mild-circular-progress--indeterminate .mild-circular-progress__svg {
   animation: mild-spin var(--mild-duration-1000) linear infinite;
+  @include motion.reduced-motion(slow);
 }
 
 .mild-circular-progress--indeterminate .mild-circular-progress__bar {

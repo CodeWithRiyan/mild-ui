@@ -3,11 +3,12 @@
 /// @group components
 
 @use "../mixins/component-base" as base;
+@use "../mixins/motion";
 
 // The region: fixed, per placement, stacking its toasts
 .mild-toast-region {
   position: fixed;
-  z-index: 60;
+  z-index: var(--mild-z-toast);
   display: flex;
   flex-direction: column;
   gap: var(--mild-space-2);
@@ -75,20 +76,21 @@
   border-radius: var(--mild-radius-lg);
   box-shadow: var(--mild-shadow-lg);
   animation: mild-toast-in var(--mild-duration-200) var(--mild-easing-out);
+  @include motion.reduced-motion;
 }
 
 // Status colors (a colored edge + icon)
 .mild-toast--info {
-  border-left: calc(var(--mild-border-width) * 4) solid var(--mild-color-blue-500);
+  border-left: calc(var(--mild-border-width) * 4) solid var(--mild-tone-info-500);
 }
 .mild-toast--success {
-  border-left: calc(var(--mild-border-width) * 4) solid var(--mild-color-green-500);
+  border-left: calc(var(--mild-border-width) * 4) solid var(--mild-tone-success-500);
 }
 .mild-toast--warning {
-  border-left: calc(var(--mild-border-width) * 4) solid var(--mild-color-yellow-500);
+  border-left: calc(var(--mild-border-width) * 4) solid var(--mild-tone-warning-500);
 }
 .mild-toast--error {
-  border-left: calc(var(--mild-border-width) * 4) solid var(--mild-color-red-500);
+  border-left: calc(var(--mild-border-width) * 4) solid var(--mild-tone-danger-500);
 }
 
 .mild-toast__icon {
@@ -98,16 +100,16 @@
   margin-top: var(--mild-space-0-5);
 
   .mild-toast--info & {
-    color: var(--mild-color-blue-500);
+    color: var(--mild-tone-info-500);
   }
   .mild-toast--success & {
-    color: var(--mild-color-green-500);
+    color: var(--mild-tone-success-500);
   }
   .mild-toast--warning & {
-    color: var(--mild-color-yellow-600);
+    color: var(--mild-tone-warning-600);
   }
   .mild-toast--error & {
-    color: var(--mild-color-red-500);
+    color: var(--mild-tone-danger-500);
   }
 }
 
@@ -144,11 +146,5 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mild-toast {
-    animation: none;
   }
 }

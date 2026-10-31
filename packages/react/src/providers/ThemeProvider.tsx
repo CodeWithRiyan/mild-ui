@@ -22,11 +22,12 @@ import {
   COLOR_MODE_ATTRIBUTE,
   DEFAULT_STORAGE_KEY,
   RESOLVED_ATTRIBUTE,
+  getColorScheme,
   isColorMode,
 } from "./color-mode";
 
 export interface ColorModeContextValue {
-  /** The chosen mode: `"light"`, `"dark"` or `"system"`. */
+  /** The chosen mode: `"light"`, `"dark"`, `"high-contrast"` or `"system"`. */
   colorMode: ColorMode;
   /** The mode actually applied (`"system"` resolved against the OS preference). */
   resolvedColorMode: ResolvedColorMode;
@@ -37,6 +38,7 @@ export interface ColorModeContextValue {
   toggleColorMode: () => void;
   isDark: boolean;
   isLight: boolean;
+  isHighContrast: boolean;
   isSystem: boolean;
 }
 
@@ -139,7 +141,7 @@ export function ThemeProvider({
     const root = document.documentElement;
     root.setAttribute(RESOLVED_ATTRIBUTE, resolvedColorMode);
     root.setAttribute(COLOR_MODE_ATTRIBUTE, colorMode);
-    root.style.colorScheme = resolvedColorMode;
+    root.style.colorScheme = getColorScheme(resolvedColorMode);
   }, [resolvedColorMode, colorMode]);
 
   // Theme overrides become custom properties on <html>; the defaults already come from the
@@ -159,6 +161,7 @@ export function ThemeProvider({
       toggleColorMode,
       isDark: resolvedColorMode === "dark",
       isLight: resolvedColorMode === "light",
+      isHighContrast: resolvedColorMode === "high-contrast",
       isSystem: colorMode === "system",
     }),
     [theme, colorMode, resolvedColorMode, systemColorMode, setColorMode, toggleColorMode],

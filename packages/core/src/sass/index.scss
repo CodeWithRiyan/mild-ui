@@ -11,6 +11,8 @@
 @use "tokens/radius" as radius;
 @use "tokens/breakpoints" as breakpoints;
 @use "tokens/animation" as animation;
+@use "tokens/tone" as tone;
+@use "tokens/z-index" as z-index;
 @use "base/reset";
 @use "base/root";
 @use "mixins/component-base";
@@ -21,6 +23,7 @@
 @use "utilities/typography" as typography-utils;
 @use "utilities/colors" as colors-utils;
 @use "components/index" as components;
+@use "themes/high-contrast-theme" as high-contrast;
 
 // Base root styles with CSS custom properties
 :root {
@@ -33,6 +36,7 @@
   @include radius.generate-radius-properties();
   @include breakpoints.generate-breakpoint-properties();
   @include animation.generate-animation-properties();
+  @include z-index.generate-z-index-properties();
 
   // Additional system properties
   --mild-border-width: 1px;
@@ -69,6 +73,13 @@
   --mild-accent-foreground: var(--mild-color-gray-900);
   --mild-destructive: var(--mild-color-red-500);
   --mild-destructive-foreground: var(--mild-color-gray-50);
+}
+
+// Tone tokens resolve inside every theme scope so they follow that scope's palette (the dark
+// theme remaps the grays).
+:root,
+[data-theme] {
+  @include tone.generate-tone-properties();
 }
 
 // Dark theme override (will be generated as separate file)
@@ -146,3 +157,6 @@
   --mild-color-gray-900: #fafafa;
   --mild-color-gray-950: #ffffff;
 }
+
+// Opt-in high-contrast theme: <html data-theme="high-contrast">. After the dark rules on purpose.
+@include high-contrast.high-contrast-theme();

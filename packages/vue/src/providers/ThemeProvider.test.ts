@@ -368,3 +368,56 @@ describe("ColorModeScript", () => {
 itHasNoSeriousAxeViolations("ThemeProvider", () =>
   h(ThemeProvider, { defaultColorMode: "dark" }, () => h(Button, () => "Themed")),
 );
+
+describe("high-contrast mode", () => {
+  const HighContrastProbe = defineComponent({
+    setup() {
+      const theme = useTheme();
+      return () =>
+        h("div", [
+          h("span", { "data-testid": "resolved" }, theme.resolvedColorMode.value),
+          h(
+            "span",
+            { "data-testid": "flags" },
+            `${theme.isHighContrast.value}|${theme.isDark.value}`,
+          ),
+          h("button", { onClick: () => theme.setColorMode("high-contrast") }, "high-contrast"),
+          h("button", { onClick: theme.toggleColorMode }, "toggle"),
+        ]);
+    },
+  });
+
+  function renderHighContrast() {
+    return render(asComponent(() => h(ThemeProvider, {}, () => h(HighContrastProbe))));
+  }
+
+  it("applies, persists and reports the high-contrast theme", async () => {
+    renderHighContrast();
+    await nextTick();
+    await fireEvent.click(screen.getByText("high-contrast"));
+    await nextTick();
+    expect(screen.getByTestId("resolved")).toHaveTextContent("high-contrast");
+    expect(screen.getByTestId("flags")).toHaveTextContent("true|false");
+    expect(html()).toHaveAttribute("data-theme", "high-contrast");
+    expect(html()).toHaveAttribute("data-color-mode", "high-contrast");
+    expect(html().style.colorScheme).toBe("light");
+    expect(window.localStorage.getItem("mild-ui-color-mode")).toBe("high-contrast");
+  });
+
+  it("restores a stored high-contrast choice and leaves it with the toggle", async () => {
+    window.localStorage.setItem("mild-ui-color-mode", "high-contrast");
+    renderHighContrast();
+    await nextTick();
+    expect(html()).toHaveAttribute("data-theme", "high-contrast");
+    await fireEvent.click(screen.getByText("toggle"));
+    await nextTick();
+    expect(html()).toHaveAttribute("data-theme", "dark");
+  });
+
+  it("applies a stored high-contrast mode before Vue renders", () => {
+    window.localStorage.setItem("mild-ui-color-mode", "high-contrast");
+    new Function(getColorModeScript())();
+    expect(html()).toHaveAttribute("data-theme", "high-contrast");
+    expect(html().style.colorScheme).toBe("light");
+  });
+});

@@ -6,10 +6,10 @@
 
 $badge-colors: (
   "gray": (
-    solid-bg: var(--mild-color-gray-600),
-    subtle-bg: var(--mild-color-gray-100),
-    fg: var(--mild-color-gray-700),
-    border: var(--mild-color-gray-300),
+    solid-bg: var(--mild-tone-neutral-600),
+    subtle-bg: var(--mild-tone-neutral-100),
+    fg: var(--mild-tone-neutral-700),
+    border: var(--mild-tone-neutral-300),
   ),
   "primary": (
     solid-bg: var(--mild-color-accent),
@@ -18,28 +18,28 @@ $badge-colors: (
     border: var(--mild-color-accent),
   ),
   "success": (
-    solid-bg: var(--mild-color-green-600),
-    subtle-bg: var(--mild-color-green-50),
-    fg: var(--mild-color-green-700),
-    border: var(--mild-color-green-500),
+    solid-bg: var(--mild-tone-success-600),
+    subtle-bg: var(--mild-tone-success-50),
+    fg: var(--mild-tone-success-700),
+    border: var(--mild-tone-success-500),
   ),
   "warning": (
-    solid-bg: var(--mild-color-yellow-500),
-    subtle-bg: var(--mild-color-yellow-50),
-    fg: var(--mild-color-yellow-800),
-    border: var(--mild-color-yellow-500),
+    solid-bg: var(--mild-tone-warning-500),
+    subtle-bg: var(--mild-tone-warning-50),
+    fg: var(--mild-tone-warning-800),
+    border: var(--mild-tone-warning-500),
   ),
   "danger": (
-    solid-bg: var(--mild-color-red-600),
-    subtle-bg: var(--mild-color-red-50),
-    fg: var(--mild-color-red-700),
-    border: var(--mild-color-red-500),
+    solid-bg: var(--mild-tone-danger-600),
+    subtle-bg: var(--mild-tone-danger-50),
+    fg: var(--mild-tone-danger-700),
+    border: var(--mild-tone-danger-500),
   ),
   "info": (
-    solid-bg: var(--mild-color-blue-600),
-    subtle-bg: var(--mild-color-blue-50),
-    fg: var(--mild-color-blue-700),
-    border: var(--mild-color-blue-500),
+    solid-bg: var(--mild-tone-info-600),
+    subtle-bg: var(--mild-tone-info-50),
+    fg: var(--mild-tone-info-700),
+    border: var(--mild-tone-info-500),
   ),
 );
 
@@ -98,7 +98,7 @@ $badge-colors: (
 }
 
 .mild-badge--solid.mild-badge--warning {
-  color: var(--mild-color-yellow-900);
+  color: var(--mild-tone-warning-900);
 }
 
 // A leading status dot

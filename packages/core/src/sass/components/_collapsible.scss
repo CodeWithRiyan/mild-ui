@@ -3,6 +3,7 @@
 /// @group components
 
 @use "../mixins/component-base" as base;
+@use "../mixins/motion";
 
 .mild-collapsible {
   display: block;
@@ -41,6 +42,7 @@
   height: var(--mild-space-4);
   color: var(--mild-muted-foreground);
   transition: var(--mild-transition-transform);
+  @include motion.reduced-motion;
 
   .mild-collapsible-trigger[aria-expanded="true"] & {
     transform: rotate(180deg);
@@ -61,6 +63,7 @@
 
   &[data-state="open"] {
     animation: mild-collapsible-down var(--mild-duration-200) var(--mild-easing-out);
+    @include motion.reduced-motion;
   }
 }
 

@@ -20,6 +20,7 @@
 ///     .mild-data-table__empty                    the empty-state row's cell
 
 @use "../mixins/component-base" as base;
+@use "../mixins/motion";
 
 .mild-table-container {
   width: 100%;
@@ -56,7 +57,7 @@
   &--sticky-header .mild-table__header .mild-table__head {
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: var(--mild-z-raised);
     background-color: var(--mild-background);
   }
 
@@ -164,6 +165,7 @@
   flex-shrink: 0;
   opacity: 0.4;
   transition: var(--mild-transition-transform);
+  @include motion.reduced-motion;
 
   svg {
     width: var(--mild-space-3-5);

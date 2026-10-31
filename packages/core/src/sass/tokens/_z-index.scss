@@ -1,0 +1,19 @@
+// packages/core/src/sass/tokens/_z-index.scss
+/// Stacking order tokens
+/// @group tokens
+///
+/// Mirrors packages/tokens/src/primitives/z-index.json.
+
+$mild-z-indices: (
+  "raised": 1,
+  "dropdown": 50,
+  "modal": 50,
+  "toast": 60,
+  "tooltip": 70,
+) !default;
+
+@mixin generate-z-index-properties() {
+  @each $layer, $value in $mild-z-indices {
+    --mild-z-#{$layer}: #{$value};
+  }
+}

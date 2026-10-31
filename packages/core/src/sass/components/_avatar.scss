@@ -103,22 +103,22 @@ $avatar-sizes: (
   min-height: var(--mild-space-2);
   border: calc(var(--mild-border-width) * 2) solid var(--mild-background);
   border-radius: var(--mild-radius-full);
-  background-color: var(--mild-color-gray-400);
+  background-color: var(--mild-tone-neutral-400);
 
   &--online {
-    background-color: var(--mild-color-green-500);
+    background-color: var(--mild-tone-success-500);
   }
 
   &--offline {
-    background-color: var(--mild-color-gray-400);
+    background-color: var(--mild-tone-neutral-400);
   }
 
   &--busy {
-    background-color: var(--mild-color-red-500);
+    background-color: var(--mild-tone-danger-500);
   }
 
   &--away {
-    background-color: var(--mild-color-yellow-500);
+    background-color: var(--mild-tone-warning-500);
   }
 }
 

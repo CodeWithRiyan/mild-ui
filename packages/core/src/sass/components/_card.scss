@@ -8,6 +8,7 @@
 @use "../tokens/radius" as radius;
 @use "../tokens/elevation" as elevation;
 @use "../mixins/component-base" as base;
+@use "../mixins/motion";
 
 .mild-card {
   display: flex;
@@ -76,6 +77,7 @@
   &--interactive {
     cursor: pointer;
     transition: var(--mild-transition-all);
+    @include motion.reduced-motion;
 
     &:hover {
       box-shadow: var(--mild-shadow-md);

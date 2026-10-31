@@ -1,0 +1,397 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --mild-duration-75: 75ms;
+  --mild-duration-100: 100ms;
+  --mild-duration-150: 150ms;
+  --mild-duration-200: 200ms;
+  --mild-duration-300: 300ms;
+  --mild-duration-500: 500ms;
+  --mild-duration-700: 700ms;
+  --mild-duration-1000: 1000ms;
+  --mild-easing-linear: linear;
+  --mild-easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --mild-easing-out: cubic-bezier(0, 0, 0.2, 1);
+  --mild-easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --mild-breakpoint-xs: 0;
+  --mild-breakpoint-sm: 640px;
+  --mild-breakpoint-md: 768px;
+  --mild-breakpoint-lg: 1024px;
+  --mild-breakpoint-xl: 1280px;
+  --mild-breakpoint-2xl: 1536px;
+  --mild-color-blue-50: #f0f9ff;
+  --mild-color-blue-100: #e0f2fe;
+  --mild-color-blue-200: #bae6fd;
+  --mild-color-blue-300: #7dd3fc;
+  --mild-color-blue-400: #38bdf8;
+  --mild-color-blue-500: #0ea5e9;
+  --mild-color-blue-600: #0284c7;
+  --mild-color-blue-700: #0369a1;
+  --mild-color-blue-800: #075985;
+  --mild-color-blue-900: #0c4a6e;
+  --mild-color-blue-950: #082f49;
+  --mild-color-gray-50: #f9fafb;
+  --mild-color-gray-100: #f3f4f6;
+  --mild-color-gray-200: #e5e7eb;
+  --mild-color-gray-300: #d1d5db;
+  --mild-color-gray-400: #9ca3af;
+  --mild-color-gray-500: #6b7280;
+  --mild-color-gray-600: #4b5563;
+  --mild-color-gray-700: #374151;
+  --mild-color-gray-800: #1f2937;
+  --mild-color-gray-900: #111827;
+  --mild-color-gray-950: #030712;
+  --mild-color-red-50: #fef2f2;
+  --mild-color-red-100: #fee2e2;
+  --mild-color-red-200: #fecaca;
+  --mild-color-red-300: #fca5a5;
+  --mild-color-red-400: #f87171;
+  --mild-color-red-500: #ef4444;
+  --mild-color-red-600: #dc2626;
+  --mild-color-red-700: #b91c1c;
+  --mild-color-red-800: #991b1b;
+  --mild-color-red-900: #7f1d1d;
+  --mild-color-red-950: #450a0a;
+  --mild-color-green-50: #f0fdf4;
+  --mild-color-green-100: #dcfce7;
+  --mild-color-green-200: #bbf7d0;
+  --mild-color-green-300: #86efac;
+  --mild-color-green-400: #4ade80;
+  --mild-color-green-500: #22c55e;
+  --mild-color-green-600: #16a34a;
+  --mild-color-green-700: #15803d;
+  --mild-color-green-800: #166534;
+  --mild-color-green-900: #14532d;
+  --mild-color-green-950: #052e16;
+  --mild-color-yellow-50: #fefce8;
+  --mild-color-yellow-100: #fef9c3;
+  --mild-color-yellow-200: #fef08a;
+  --mild-color-yellow-300: #fde047;
+  --mild-color-yellow-400: #facc15;
+  --mild-color-yellow-500: #eab308;
+  --mild-color-yellow-600: #ca8a04;
+  --mild-color-yellow-700: #a16207;
+  --mild-color-yellow-800: #854d0e;
+  --mild-color-yellow-900: #713f12;
+  --mild-color-yellow-950: #422006;
+  --mild-color-white: #ffffff; /** Source: $mild-color-white. */
+  --mild-color-black: #000000; /** Source: $mild-color-black. */
+  --mild-color-black-alpha-0: rgba(0, 0, 0, 0);
+  --mild-color-black-alpha-10: rgba(0, 0, 0, 0.1);
+  --mild-color-black-alpha-20: rgba(0, 0, 0, 0.2);
+  --mild-color-black-alpha-30: rgba(0, 0, 0, 0.3);
+  --mild-color-black-alpha-40: rgba(0, 0, 0, 0.4);
+  --mild-color-black-alpha-50: rgba(0, 0, 0, 0.5);
+  --mild-color-black-alpha-60: rgba(0, 0, 0, 0.6);
+  --mild-color-black-alpha-70: rgba(0, 0, 0, 0.7);
+  --mild-color-black-alpha-80: rgba(0, 0, 0, 0.8);
+  --mild-color-black-alpha-90: rgba(0, 0, 0, 0.9);
+  --mild-color-white-alpha-0: rgba(255, 255, 255, 0);
+  --mild-color-white-alpha-10: rgba(255, 255, 255, 0.1);
+  --mild-color-white-alpha-20: rgba(255, 255, 255, 0.2);
+  --mild-color-white-alpha-30: rgba(255, 255, 255, 0.3);
+  --mild-color-white-alpha-40: rgba(255, 255, 255, 0.4);
+  --mild-color-white-alpha-50: rgba(255, 255, 255, 0.5);
+  --mild-color-white-alpha-60: rgba(255, 255, 255, 0.6);
+  --mild-color-white-alpha-70: rgba(255, 255, 255, 0.7);
+  --mild-color-white-alpha-80: rgba(255, 255, 255, 0.8);
+  --mild-color-white-alpha-90: rgba(255, 255, 255, 0.9);
+  --mild-dimension-full: 100%;
+  --mild-dimension-1-2: 50%;
+  --mild-dimension-1-3: 33.333333%;
+  --mild-dimension-2-3: 66.666667%;
+  --mild-dimension-1-4: 25%;
+  --mild-dimension-3-4: 75%;
+  --mild-dimension-1-5: 20%;
+  --mild-dimension-2-5: 40%;
+  --mild-dimension-3-5: 60%;
+  --mild-dimension-4-5: 80%;
+  --mild-dimension-1-6: 16.666667%;
+  --mild-dimension-5-6: 83.333333%;
+  --mild-dimension-1-7: 14.285714%;
+  --mild-dimension-2-7: 28.571429%;
+  --mild-dimension-3-7: 42.857143%;
+  --mild-dimension-4-7: 57.142857%;
+  --mild-dimension-5-7: 71.428571%;
+  --mild-dimension-6-7: 85.714286%;
+  --mild-dimension-1-8: 12.5%;
+  --mild-dimension-3-8: 37.5%;
+  --mild-dimension-5-8: 62.5%;
+  --mild-dimension-7-8: 87.5%;
+  --mild-dimension-1-9: 11.111111%;
+  --mild-dimension-2-9: 22.222222%;
+  --mild-dimension-4-9: 44.444444%;
+  --mild-dimension-5-9: 55.555556%;
+  --mild-dimension-7-9: 77.777778%;
+  --mild-dimension-8-9: 88.888889%;
+  --mild-dimension-1-10: 10%;
+  --mild-dimension-3-10: 30%;
+  --mild-dimension-7-10: 70%;
+  --mild-dimension-9-10: 90%;
+  --mild-dimension-1-11: 9.090909%;
+  --mild-dimension-2-11: 18.181818%;
+  --mild-dimension-3-11: 27.272727%;
+  --mild-dimension-4-11: 36.363636%;
+  --mild-dimension-5-11: 45.454545%;
+  --mild-dimension-6-11: 54.545455%;
+  --mild-dimension-7-11: 63.636364%;
+  --mild-dimension-8-11: 72.727273%;
+  --mild-dimension-9-11: 81.818182%;
+  --mild-dimension-10-11: 90.909091%;
+  --mild-dimension-1-12: 8.333333%;
+  --mild-dimension-5-12: 41.666667%;
+  --mild-dimension-7-12: 58.333333%;
+  --mild-dimension-11-12: 91.666667%;
+  --mild-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --mild-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  --mild-shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --mild-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --mild-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --mild-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --mild-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --mild-shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  --mild-shadow-none: none;
+  --mild-radius-none: 0px;
+  --mild-radius-sm: 0.125rem;
+  --mild-radius-base: 0.25rem;
+  --mild-radius-md: 0.375rem;
+  --mild-radius-lg: 0.5rem;
+  --mild-radius-xl: 0.75rem;
+  --mild-radius-2xl: 1rem;
+  --mild-radius-3xl: 1.5rem;
+  --mild-radius-full: 9999px;
+  --mild-space-base: 0.25rem; /** Base spacing unit (4px). Source: $mild-spacing-base. */
+  --mild-space-0: 0px;
+  --mild-space-1: 0.25rem;
+  --mild-space-2: 0.5rem;
+  --mild-space-3: 0.75rem;
+  --mild-space-4: 1rem;
+  --mild-space-5: 1.25rem;
+  --mild-space-6: 1.5rem;
+  --mild-space-7: 1.75rem;
+  --mild-space-8: 2rem;
+  --mild-space-9: 2.25rem;
+  --mild-space-10: 2.5rem;
+  --mild-space-11: 2.75rem;
+  --mild-space-12: 3rem;
+  --mild-space-14: 3.5rem;
+  --mild-space-16: 4rem;
+  --mild-space-20: 5rem;
+  --mild-space-24: 6rem;
+  --mild-space-28: 7rem;
+  --mild-space-32: 8rem;
+  --mild-space-36: 9rem;
+  --mild-space-40: 10rem;
+  --mild-space-44: 11rem;
+  --mild-space-48: 12rem;
+  --mild-space-52: 13rem;
+  --mild-space-56: 14rem;
+  --mild-space-60: 15rem;
+  --mild-space-64: 16rem;
+  --mild-space-72: 18rem;
+  --mild-space-80: 20rem;
+  --mild-space-96: 24rem;
+  --mild-space-px: 1px;
+  --mild-space-0-5: 0.125rem;
+  --mild-space-1-5: 0.375rem;
+  --mild-space-2-5: 0.625rem;
+  --mild-space-3-5: 0.875rem;
+  --mild-font-family-sans:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+  --mild-font-family-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --mild-font-family-mono:
+    "JetBrains Mono", "SF Mono", Monaco, Inconsolata, "Roboto Mono", source-code-pro, Menlo,
+    Consolas, "DejaVu Sans Mono", monospace;
+  --mild-font-size-xs: 0.75rem;
+  --mild-font-size-sm: 0.875rem;
+  --mild-font-size-base: 1rem;
+  --mild-font-size-lg: 1.125rem;
+  --mild-font-size-xl: 1.25rem;
+  --mild-font-size-2xl: 1.5rem;
+  --mild-font-size-3xl: 1.875rem;
+  --mild-font-size-4xl: 2.25rem;
+  --mild-font-size-5xl: 3rem;
+  --mild-font-size-6xl: 3.75rem;
+  --mild-font-size-7xl: 4.5rem;
+  --mild-font-size-8xl: 6rem;
+  --mild-font-size-9xl: 8rem;
+  --mild-font-weight-thin: 100;
+  --mild-font-weight-extralight: 200;
+  --mild-font-weight-light: 300;
+  --mild-font-weight-normal: 400;
+  --mild-font-weight-medium: 500;
+  --mild-font-weight-semibold: 600;
+  --mild-font-weight-bold: 700;
+  --mild-font-weight-extrabold: 800;
+  --mild-font-weight-black: 900;
+  --mild-line-height-none: 1;
+  --mild-line-height-tight: 1.25;
+  --mild-line-height-snug: 1.375;
+  --mild-line-height-normal: 1.5;
+  --mild-line-height-relaxed: 1.625;
+  --mild-line-height-loose: 2;
+  --mild-letter-spacing-tighter: -0.05em;
+  --mild-letter-spacing-tight: -0.025em;
+  --mild-letter-spacing-normal: 0em;
+  --mild-letter-spacing-wide: 0.025em;
+  --mild-letter-spacing-wider: 0.05em;
+  --mild-letter-spacing-widest: 0.1em;
+  --mild-z-raised: 1; /** Lifts a focused or hovered item above its siblings, e.g. an attached button in a group. */
+  --mild-z-dropdown: 50; /** Listboxes and menus anchored to a trigger. */
+  --mild-z-modal: 50; /** Modal overlay and dialog. */
+  --mild-z-toast: 60; /** Toast region, above modals. */
+  --mild-z-tooltip: 70; /** Tooltips, above everything else. */
+  --mild-transition-none: none;
+  --mild-color-primary-50: var(--mild-color-blue-50);
+  --mild-color-primary-100: var(--mild-color-blue-100);
+  --mild-color-primary-200: var(--mild-color-blue-200);
+  --mild-color-primary-300: var(--mild-color-blue-300);
+  --mild-color-primary-400: var(--mild-color-blue-400);
+  --mild-color-primary-500: var(--mild-color-blue-500);
+  --mild-color-primary-600: var(--mild-color-blue-600);
+  --mild-color-primary-700: var(--mild-color-blue-700);
+  --mild-color-primary-800: var(--mild-color-blue-800);
+  --mild-color-primary-900: var(--mild-color-blue-900);
+  --mild-color-primary-950: var(--mild-color-blue-950);
+  --mild-color-secondary-50: var(--mild-color-gray-50);
+  --mild-color-secondary-100: var(--mild-color-gray-100);
+  --mild-color-secondary-200: var(--mild-color-gray-200);
+  --mild-color-secondary-300: var(--mild-color-gray-300);
+  --mild-color-secondary-400: var(--mild-color-gray-400);
+  --mild-color-secondary-500: var(--mild-color-gray-500);
+  --mild-color-secondary-600: var(--mild-color-gray-600);
+  --mild-color-secondary-700: var(--mild-color-gray-700);
+  --mild-color-secondary-800: var(--mild-color-gray-800);
+  --mild-color-secondary-900: var(--mild-color-gray-900);
+  --mild-color-secondary-950: var(--mild-color-gray-950);
+  --mild-color-success-50: var(--mild-color-green-50);
+  --mild-color-success-100: var(--mild-color-green-100);
+  --mild-color-success-200: var(--mild-color-green-200);
+  --mild-color-success-300: var(--mild-color-green-300);
+  --mild-color-success-400: var(--mild-color-green-400);
+  --mild-color-success-500: var(--mild-color-green-500);
+  --mild-color-success-600: var(--mild-color-green-600);
+  --mild-color-success-700: var(--mild-color-green-700);
+  --mild-color-success-800: var(--mild-color-green-800);
+  --mild-color-success-900: var(--mild-color-green-900);
+  --mild-color-success-950: var(--mild-color-green-950);
+  --mild-color-warning-50: var(--mild-color-yellow-50);
+  --mild-color-warning-100: var(--mild-color-yellow-100);
+  --mild-color-warning-200: var(--mild-color-yellow-200);
+  --mild-color-warning-300: var(--mild-color-yellow-300);
+  --mild-color-warning-400: var(--mild-color-yellow-400);
+  --mild-color-warning-500: var(--mild-color-yellow-500);
+  --mild-color-warning-600: var(--mild-color-yellow-600);
+  --mild-color-warning-700: var(--mild-color-yellow-700);
+  --mild-color-warning-800: var(--mild-color-yellow-800);
+  --mild-color-warning-900: var(--mild-color-yellow-900);
+  --mild-color-warning-950: var(--mild-color-yellow-950);
+  --mild-color-danger-50: var(--mild-color-red-50);
+  --mild-color-danger-100: var(--mild-color-red-100);
+  --mild-color-danger-200: var(--mild-color-red-200);
+  --mild-color-danger-300: var(--mild-color-red-300);
+  --mild-color-danger-400: var(--mild-color-red-400);
+  --mild-color-danger-500: var(--mild-color-red-500);
+  --mild-color-danger-600: var(--mild-color-red-600);
+  --mild-color-danger-700: var(--mild-color-red-700);
+  --mild-color-danger-800: var(--mild-color-red-800);
+  --mild-color-danger-900: var(--mild-color-red-900);
+  --mild-color-danger-950: var(--mild-color-red-950);
+  --mild-color-error-50: var(--mild-color-red-50);
+  --mild-color-error-100: var(--mild-color-red-100);
+  --mild-color-error-200: var(--mild-color-red-200);
+  --mild-color-error-300: var(--mild-color-red-300);
+  --mild-color-error-400: var(--mild-color-red-400);
+  --mild-color-error-500: var(--mild-color-red-500);
+  --mild-color-error-600: var(--mild-color-red-600);
+  --mild-color-error-700: var(--mild-color-red-700);
+  --mild-color-error-800: var(--mild-color-red-800);
+  --mild-color-error-900: var(--mild-color-red-900);
+  --mild-color-error-950: var(--mild-color-red-950);
+  --mild-color-accent-foreground: var(
+    --mild-color-white
+  ); /** Text and icons on top of the accent. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-transition-all: all var(--mild-duration-150) var(--mild-easing-in-out);
+  --mild-transition-default: all var(--mild-duration-150) var(--mild-easing-in-out);
+  --mild-transition-colors: color var(--mild-duration-150) var(--mild-easing-in-out);
+  --mild-transition-opacity: opacity var(--mild-duration-150) var(--mild-easing-in-out);
+  --mild-transition-shadow: box-shadow var(--mild-duration-150) var(--mild-easing-in-out);
+  --mild-transition-transform: transform var(--mild-duration-150) var(--mild-easing-in-out);
+  --mild-tone-neutral-50: var(--mild-color-gray-50);
+  --mild-tone-neutral-100: var(--mild-color-gray-100);
+  --mild-tone-neutral-200: var(--mild-color-gray-200);
+  --mild-tone-neutral-300: var(--mild-color-gray-300);
+  --mild-tone-neutral-400: var(--mild-color-gray-400);
+  --mild-tone-neutral-500: var(--mild-color-gray-500);
+  --mild-tone-neutral-600: var(--mild-color-gray-600);
+  --mild-tone-neutral-700: var(--mild-color-gray-700);
+  --mild-tone-neutral-800: var(--mild-color-gray-800);
+  --mild-tone-neutral-900: var(--mild-color-gray-900);
+  --mild-tone-neutral-950: var(--mild-color-gray-950);
+  --mild-tone-danger-50: var(--mild-color-red-50);
+  --mild-tone-danger-100: var(--mild-color-red-100);
+  --mild-tone-danger-200: var(--mild-color-red-200);
+  --mild-tone-danger-300: var(--mild-color-red-300);
+  --mild-tone-danger-400: var(--mild-color-red-400);
+  --mild-tone-danger-500: var(--mild-color-red-500);
+  --mild-tone-danger-600: var(--mild-color-red-600);
+  --mild-tone-danger-700: var(--mild-color-red-700);
+  --mild-tone-danger-800: var(--mild-color-red-800);
+  --mild-tone-danger-900: var(--mild-color-red-900);
+  --mild-tone-danger-950: var(--mild-color-red-950);
+  --mild-tone-success-50: var(--mild-color-green-50);
+  --mild-tone-success-100: var(--mild-color-green-100);
+  --mild-tone-success-200: var(--mild-color-green-200);
+  --mild-tone-success-300: var(--mild-color-green-300);
+  --mild-tone-success-400: var(--mild-color-green-400);
+  --mild-tone-success-500: var(--mild-color-green-500);
+  --mild-tone-success-600: var(--mild-color-green-600);
+  --mild-tone-success-700: var(--mild-color-green-700);
+  --mild-tone-success-800: var(--mild-color-green-800);
+  --mild-tone-success-900: var(--mild-color-green-900);
+  --mild-tone-success-950: var(--mild-color-green-950);
+  --mild-tone-warning-50: var(--mild-color-yellow-50);
+  --mild-tone-warning-100: var(--mild-color-yellow-100);
+  --mild-tone-warning-200: var(--mild-color-yellow-200);
+  --mild-tone-warning-300: var(--mild-color-yellow-300);
+  --mild-tone-warning-400: var(--mild-color-yellow-400);
+  --mild-tone-warning-500: var(--mild-color-yellow-500);
+  --mild-tone-warning-600: var(--mild-color-yellow-600);
+  --mild-tone-warning-700: var(--mild-color-yellow-700);
+  --mild-tone-warning-800: var(--mild-color-yellow-800);
+  --mild-tone-warning-900: var(--mild-color-yellow-900);
+  --mild-tone-warning-950: var(--mild-color-yellow-950);
+  --mild-tone-info-50: var(--mild-color-blue-50);
+  --mild-tone-info-100: var(--mild-color-blue-100);
+  --mild-tone-info-200: var(--mild-color-blue-200);
+  --mild-tone-info-300: var(--mild-color-blue-300);
+  --mild-tone-info-400: var(--mild-color-blue-400);
+  --mild-tone-info-500: var(--mild-color-blue-500);
+  --mild-tone-info-600: var(--mild-color-blue-600);
+  --mild-tone-info-700: var(--mild-color-blue-700);
+  --mild-tone-info-800: var(--mild-color-blue-800);
+  --mild-tone-info-900: var(--mild-color-blue-900);
+  --mild-tone-info-950: var(--mild-color-blue-950);
+  --mild-color-accent: var(
+    --mild-color-primary-500
+  ); /** The brand color behind primary buttons, checked controls, focus rings and active tabs. Override this (and the shades below) to re-theme. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-hover: var(
+    --mild-color-primary-600
+  ); /** Accent on hover. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-active: var(
+    --mild-color-primary-700
+  ); /** Accent while pressed. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-soft: var(
+    --mild-color-primary-300
+  ); /** Accent-tinted borders, e.g. hover on a checkbox. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-subtle: var(
+    --mild-color-primary-50
+  ); /** Accent-tinted backgrounds, e.g. hover on a ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
+  --mild-color-accent-muted: var(
+    --mild-color-primary-100
+  ); /** Stronger accent-tinted backgrounds, e.g. a pressed ghost button. Source: the :root block of packages/core/src/sass/index.scss. */
+}

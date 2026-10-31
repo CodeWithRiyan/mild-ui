@@ -733,7 +733,8 @@ function LayoutShowcase(): React.ReactElement {
 }
 
 function Page(): React.ReactElement {
-  const { resolvedColorMode, toggleColorMode, isDark } = useColorMode();
+  const { resolvedColorMode, toggleColorMode, setColorMode, isDark, isHighContrast } =
+    useColorMode();
   const [errors, setErrors] = React.useState<Errors>({});
   const [submitted, setSubmitted] = React.useState<SignUpValues | null>(null);
   const formRef = React.useRef<HTMLFormElement>(null);
@@ -785,7 +786,19 @@ function Page(): React.ReactElement {
         </Heading>
         <Box display="flex" alignItems="center" gap="2">
           <Label htmlFor="color-mode">Dark mode</Label>
-          <Switch id="color-mode" checked={isDark} onCheckedChange={toggleColorMode} />
+          <Switch
+            id="color-mode"
+            aria-label="Dark mode"
+            checked={isDark}
+            onCheckedChange={toggleColorMode}
+          />
+          <Label htmlFor="high-contrast">High contrast</Label>
+          <Switch
+            id="high-contrast"
+            aria-label="High contrast"
+            checked={isHighContrast}
+            onCheckedChange={(on) => setColorMode(on ? "high-contrast" : "light")}
+          />
         </Box>
       </Box>
 

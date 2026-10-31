@@ -48,7 +48,7 @@ async function buildSass() {
     console.log("✅ Built minified utilities-only CSS");
 
     // Compile theme CSS files
-    const themes = ["light", "dark"];
+    const themes = ["light", "dark", "high-contrast"];
 
     for (const theme of themes) {
       const themeResult = sass.compile(`src/sass/themes/${theme}.scss`, {

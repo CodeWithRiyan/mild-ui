@@ -38,12 +38,14 @@
       "types": "./dist/tokens.ts",
       "default": "./dist/tokens.ts"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./components/*": "./src/components/*.json",
+    "./themes/*": "./dist/themes/*.css"
   },
   "scripts": {
-    "build": "style-dictionary build --config style-dictionary.config.mjs",
+    "build": "style-dictionary build --config style-dictionary.config.mjs && node scripts/build-themes.mjs",
     "clean": "rimraf dist",
-    "test": "tsx scripts/check-contrast.ts"
+    "test": "pnpm run build && tsx scripts/check-contrast.ts && tsx --test tests/buildOutput.test.ts"
   },
   "devDependencies": {
     "rimraf": "^5.0.10",

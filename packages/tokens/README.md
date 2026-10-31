@@ -105,7 +105,7 @@ import { tokens } from "@mild-ui/tokens/ts"; // dist/tokens.ts
 
 ## Themes and contrast
 
-`src/semantics/{light,dark,high-contrast}.json` each define the same 15 roles (`background`, `foreground`, `muted`, `muted-foreground`, `border`, `input`, `ring`, `card`, `card-foreground`, `popover`, `popover-foreground`, `accent`, `accent-foreground`, `destructive`, `destructive-foreground`). `light.json` and `dark.json` mirror `packages/core/src/sass/themes/{light,dark}.scss`; `high-contrast.json` is new. They are parallel, self-contained token sets, not merged with each other (they all define the same keys, e.g. `background`) or built by `style-dictionary.config.mjs` yet.
+`src/semantics/{light,dark,high-contrast}.json` each define the same 15 roles (`background`, `foreground`, `muted`, `muted-foreground`, `border`, `input`, `ring`, `card`, `card-foreground`, `popover`, `popover-foreground`, `accent`, `accent-foreground`, `destructive`, `destructive-foreground`). `light.json` and `dark.json` mirror `packages/core/src/sass/themes/{light,dark}.scss`; `high-contrast.json` is new. They are parallel, self-contained token sets: they define the same keys, so they are not merged into `dist/tokens.css`. `scripts/build-themes.mjs` builds each one into its own `dist/themes/<name>.css`, scoped to `[data-theme="<name>"]`.
 
 `scripts/check-contrast.ts` checks, in every theme, the pairs a UI actually renders text or a boundary on:
 

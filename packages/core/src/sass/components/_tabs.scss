@@ -8,6 +8,7 @@
 @use "../tokens/radius" as radius;
 @use "../tokens/animation" as animation;
 @use "../mixins/component-base" as base;
+@use "../mixins/motion";
 
 .mild-tabs {
   display: flex;
@@ -221,6 +222,7 @@
 // Tab panel animation
 .mild-tabs-panel {
   animation: mild-fade-in var(--mild-duration-200) var(--mild-easing-out);
+  @include motion.reduced-motion;
 
   &[hidden] {
     display: none;

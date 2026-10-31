@@ -70,7 +70,7 @@
 
   // Invalid (set by the field primitive while the form field has an error)
   &[aria-invalid="true"] {
-    border-color: var(--mild-color-red-500);
+    border-color: var(--mild-tone-danger-500);
   }
 
   &--sm {
@@ -84,7 +84,7 @@
   }
 
   &--error {
-    border-color: var(--mild-color-red-500);
+    border-color: var(--mild-tone-danger-500);
   }
 }
 

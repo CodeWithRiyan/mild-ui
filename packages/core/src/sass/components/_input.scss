@@ -46,11 +46,11 @@
   // Invalid/Error state
   &[aria-invalid="true"],
   &[data-invalid="true"] {
-    border-color: var(--mild-color-red-500);
+    border-color: var(--mild-tone-danger-500);
 
     &:focus {
-      border-color: var(--mild-color-red-500);
-      box-shadow: 0 0 0 var(--mild-border-width) var(--mild-color-red-500);
+      border-color: var(--mild-tone-danger-500);
+      box-shadow: 0 0 0 var(--mild-border-width) var(--mild-tone-danger-500);
     }
   }
 
