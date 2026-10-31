@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="./assets/site.css" />
     <!-- Anti-flicker: the same script @mild-ui/react and @mild-ui/vue generate for their apps. -->
     <!-- prettier-ignore -->
-    <script data-mild-color-mode-script>(function(){try{var k="mild-ui-color-mode",d="system";var m=localStorage.getItem(k);if(m!=="light"&&m!=="dark"&&m!=="system")m=d;var r=m==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;var e=document.documentElement;e.setAttribute("data-theme",r);e.setAttribute("data-color-mode",m);e.style.colorScheme=r;}catch(e){}})();</script>
+    <script data-mild-color-mode-script>(function(){try{var k="mild-ui-color-mode",d="system";var m=localStorage.getItem(k);if(m!=="light"&&m!=="dark"&&m!=="high-contrast"&&m!=="system")m=d;var r=m==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;var e=document.documentElement;e.setAttribute("data-theme",r);e.setAttribute("data-color-mode",m);e.style.colorScheme=r==="dark"?"dark":"light";}catch(e){}})();</script>
   </head>
   <body>
     <a class="site-skip" href="#main">Skip to content</a>

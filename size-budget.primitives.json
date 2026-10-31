@@ -1,0 +1,16 @@
+{
+  "components": {
+    "accordion": 950,
+    "checkbox": 550,
+    "dialog": 1100,
+    "field": 850,
+    "listbox": 1300,
+    "radio-group": 850,
+    "switch": 500,
+    "tabs": 1050,
+    "toast": 650,
+    "toggle-group": 1100,
+    "tooltip": 750
+  },
+  "full": 15360
+}

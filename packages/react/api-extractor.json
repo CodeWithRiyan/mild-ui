@@ -1,0 +1,5 @@
+{
+  "projectFolder": ".",
+  "extends": "../../api-extractor.base.json",
+  "mainEntryPointFilePath": "<projectFolder>/dist/index.d.mts"
+}

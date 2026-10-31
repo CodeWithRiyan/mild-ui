@@ -5,3 +5,4 @@ pnpm-lock.yaml
 *.min.css
 node_modules
 packages/tokens/tests/__snapshots__
+packages/*/etc/*.api.md
