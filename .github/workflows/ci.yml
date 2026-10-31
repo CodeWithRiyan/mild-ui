@@ -33,8 +33,29 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm check:storybooks
+      - name: Every component has a test file
+        run: node scripts/check-component-tests.mjs
+      - name: Script tests
+        run: node --test scripts/*.test.mjs
       - run: pnpm test
       - run: pnpm build
+
+  coverage:
+    name: Coverage (per-file thresholds)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: React coverage (80% lines and branches per file)
+        run: pnpm --filter @mild-ui/react test:coverage
+      - name: Vue coverage (90% per file)
+        run: pnpm --filter @mild-ui/vue test:coverage
 
   react-matrix:
     name: React ${{ matrix.react }}

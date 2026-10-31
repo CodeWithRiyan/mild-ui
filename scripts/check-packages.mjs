@@ -8,12 +8,21 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-// attw options per package: core ships CSS only, react is dual ESM/CJS, vue is ESM only.
+// attw options per package: core ships CSS only, tokens is ESM with one typed entry plus CSS/SCSS/JSON
+// files (attw only resolves the typed one), primitives and vue are ESM only, react is dual ESM/CJS.
 const packages = {
   core: ["--profile", "node16"],
+  tokens: ["--profile", "esm-only", "--exclude-entrypoints", "css", "tokens.css", "scss"],
+  primitives: ["--profile", "esm-only"],
   react: ["--exclude-entrypoints", "styles", "styles.css"],
   vue: ["--profile", "esm-only"],
 };
+
+// Packages that ship stylesheets and JSON only. A script or declaration file in their tarball is
+// a leftover from an older build in the git-ignored dist/ folder: attw then tries (and fails) to
+// resolve types for the CSS entry points, while a clean CI build passes.
+const styleOnlyPackages = new Set(["core"]);
+const scriptEntry = /\.(d\.[cm]?ts|[cm]?js|ts)$/;
 
 const requiredEntries = ["package/LICENSE", "package/README.md", "package/package.json"];
 const forbiddenEntry = /(\.(test|spec|stories)\.[cm]?[jt]sx?$)|(\/__tests__\/)/;
@@ -72,6 +81,13 @@ for (const [name, attwArgs] of Object.entries(packages)) {
     }
     for (const entry of entries.filter((entry) => forbiddenEntry.test(entry))) {
       fail(`tarball contains a test or story file: ${entry}`);
+    }
+    if (styleOnlyPackages.has(name)) {
+      for (const entry of entries.filter((entry) => scriptEntry.test(entry))) {
+        fail(
+          `stale build output in a style-only package: ${entry} (run \`pnpm --filter @mild-ui/${name} clean\` and rebuild)`,
+        );
+      }
     }
   } finally {
     rmSync(destination, { recursive: true, force: true });

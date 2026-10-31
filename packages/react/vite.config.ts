@@ -75,9 +75,23 @@ export default defineConfig({
       // Per-package coverage: only this package's sources count here; the shared
       // @mild-ui/test-cases package reports its own coverage from its own run.
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.stories.tsx", "src/test-setup.ts"],
+      // Tests, type-level tests and barrel files carry no behavior of their own.
+      exclude: [
+        "src/**/*.test.{ts,tsx}",
+        "src/**/*.test-d.{ts,tsx}",
+        "src/**/*.stories.tsx",
+        "src/**/index.ts",
+        "src/test-setup.ts",
+        "src/test-utils/**",
+      ],
       reportsDirectory: "./coverage",
-      reporter: ["text", "html", "lcov"],
+      reporter: ["text", "html", "lcov", "json-summary"],
+      thresholds: {
+        // Per file, not package-wide, so one well-tested component can't hide a thin one.
+        perFile: true,
+        lines: 80,
+        branches: 80,
+      },
     },
     alias: [
       // Tests run before any build, so resolve the primitives from source (see tsconfig paths).
