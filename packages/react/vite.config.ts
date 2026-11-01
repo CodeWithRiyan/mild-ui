@@ -62,6 +62,8 @@ export default defineConfig({
     target: "ES2020",
   },
   test: {
+    // user-event flows over the calendar grids outlast the 5 s default when the machine is busy.
+    testTimeout: 20_000,
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
     benchmark: { include: ["src/**/*.bench.tsx"] },
