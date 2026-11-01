@@ -199,14 +199,6 @@ export function ChevronLeftIcon(props: IconProps) {
   );
 }
 
-export function ChevronRightIcon(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  );
-}
-
 export function CalendarIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
