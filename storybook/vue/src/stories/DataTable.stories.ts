@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { Badge, DataTable, Text, type DataTableColumn, type DataTableSort } from "@mild-ui/vue";
+import {
+  Badge,
+  DataTable,
+  Text,
+  useDataTable,
+  type DataTableColumn,
+  type DataTableSort,
+} from "@mild-ui/vue";
 import { ref } from "vue";
 
 interface Invoice extends Record<string, unknown> {
@@ -35,7 +42,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Hand `DataTable` your `columns` and `rows` and get sorting (`aria-sort`, per the [WAI-ARIA APG sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)) and row selection (`aria-selected` plus a tri-state select-all checkbox). Sortable headers are buttons: Enter and Space sort. Keyboard tests: `DataTable/DataTable.test.ts`.",
+          "Hand `DataTable` your `columns` and `rows` and get sorting (`aria-sort`, per the [WAI-ARIA APG sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)) and row selection (`aria-selected` plus a tri-state select-all checkbox). Sortable headers are buttons: Enter and Space sort. Columns can be resized (`resizable`, a [window splitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/): drag or Arrow, Home, End) and rows windowed (`virtualized`), so 10,000 rows render in a few milliseconds. Sort changes are announced in a polite live region. This component is **beta**: its props may still change in a minor release. For other markup, build on the `useDataTable` composable (see the CustomView story). Keyboard tests: `DataTable/DataTable.features.test.ts`.",
       },
     },
   },
@@ -111,6 +118,103 @@ export const EmptyAndLoading: Story = {
       <div class="flex flex-col gap-6 w-[44rem]">
         <DataTable :columns="columns" :rows="[]" caption="No invoices" empty-message="No invoices yet" />
         <DataTable :columns="columns" :rows="rows" caption="Loading invoices" loading loading-message="Loading invoices" />
+      </div>
+    `,
+  }),
+};
+
+export const Resizable: Story = {
+  render: () => ({
+    components: { DataTable },
+    setup: () => ({
+      columns: columns.map((column) => ({ ...column, width: "10rem", minWidth: 80 })),
+      rows,
+    }),
+    template: '<DataTable :columns="columns" :rows="rows" caption="Invoices" resizable />',
+  }),
+};
+
+const manyRows: Invoice[] = Array.from({ length: 10_000 }, (_, index) => ({
+  id: `inv-${index}`,
+  customer: `Customer ${index}`,
+  status: (["Paid", "Pending", "Overdue"] as const)[index % 3],
+  amount: (index * 37) % 1000,
+  due: `2025-01-${String((index % 28) + 1).padStart(2, "0")}`,
+}));
+
+/** 10,000 rows: only the ones in view are in the DOM. Scroll, or focus the table and press End. */
+export const Virtualized: Story = {
+  render: () => ({
+    components: { DataTable },
+    setup: () => ({ columns, rows: manyRows }),
+    template: `
+      <div class="w-[44rem]">
+        <DataTable :columns="columns" :rows="rows" caption="10,000 invoices" virtualized :height="360" />
+      </div>
+    `,
+  }),
+};
+
+/** No rows. */
+export const Empty: Story = {
+  render: () => ({
+    components: { DataTable },
+    setup: () => ({ columns }),
+    template:
+      '<DataTable :columns="columns" :rows="[]" caption="Invoices" empty-message="No invoices yet" />',
+  }),
+};
+
+/** Rows are on their way: the table is marked busy. */
+export const Loading: Story = {
+  render: () => ({
+    components: { DataTable },
+    setup: () => ({ columns }),
+    template: '<DataTable :columns="columns" :rows="[]" caption="Invoices" loading />',
+  }),
+};
+
+/** Loading failed: an alert with a retry button. */
+export const Error: Story = {
+  render: () => ({
+    components: { DataTable },
+    setup: () => ({ columns, retry: () => undefined }),
+    template: `
+      <DataTable
+        :columns="columns"
+        :rows="[]"
+        caption="Invoices"
+        error
+        error-message="Could not load the invoices."
+        :on-retry="retry"
+      />
+    `,
+  }),
+};
+
+/** A list of cards written on `useDataTable` alone: sorting, selection and the announcement, no DataTable. */
+export const CustomView: Story = {
+  render: () => ({
+    setup() {
+      const table = useDataTable<Invoice>(() => ({ columns, rows }));
+      return { table };
+    },
+    template: `
+      <div class="flex flex-col gap-3 w-[28rem]">
+        <button type="button" @click="table.requestSort('amount')">Sort by amount</button>
+        <ul class="flex flex-col gap-2">
+          <li v-for="entry in table.entries.value" :key="entry.key">
+            <label>
+              <input
+                type="checkbox"
+                :checked="table.isSelected(entry.key)"
+                @change="table.toggleRow(entry.key, $event.target.checked)"
+              />
+              {{ entry.row.customer }}: \${{ entry.row.amount }}
+            </label>
+          </li>
+        </ul>
+        <p aria-live="polite">{{ table.announcement.value }}</p>
       </div>
     `,
   }),

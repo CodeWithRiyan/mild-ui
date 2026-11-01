@@ -60,6 +60,8 @@ export { statCases } from "./cases/stat.cases";
 export { switchCases } from "./cases/switch.cases";
 export { tableCases } from "./cases/table.cases";
 export { dataTableCases } from "./cases/data-table.cases";
+export { paginationCases } from "./cases/pagination.cases";
+export { virtualListCases } from "./cases/virtual-list.cases";
 export { tabsCases } from "./cases/tabs.cases";
 export { tagCases } from "./cases/tag.cases";
 export { textCases } from "./cases/text.cases";

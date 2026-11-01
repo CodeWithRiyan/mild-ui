@@ -21,6 +21,7 @@
 
 @use "../mixins/component-base" as base;
 @use "../mixins/motion";
+@use "../mixins/layout";
 
 .mild-table-container {
   width: 100%;
@@ -199,4 +200,65 @@
   padding: var(--mild-space-8) var(--mild-space-4);
   color: var(--mild-muted-foreground);
   text-align: center;
+}
+
+// Resizable columns: fixed layout so a header's width is the column's width.
+.mild-data-table--resizable .mild-table {
+  table-layout: fixed;
+}
+
+.mild-table__head--resizable {
+  position: relative;
+}
+
+.mild-data-table__resizer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: var(--mild-space-2);
+  cursor: col-resize;
+  touch-action: none;
+  border-inline-end: var(--mild-border-width) solid var(--mild-border);
+
+  &:hover,
+  &:focus-visible {
+    border-inline-end-color: var(--mild-ring);
+    background-color: var(--mild-accent);
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: inset calc(-1 * var(--mild-space-0-5)) 0 0 var(--mild-ring);
+  }
+}
+
+// Virtualized rows: the viewport scrolls, the table inside keeps its header stuck to the top.
+.mild-data-table__viewport {
+  overflow: auto;
+  border-radius: var(--mild-radius-md);
+
+  &:focus-visible {
+    @include base.focus-ring;
+  }
+}
+
+.mild-data-table__container {
+  overflow: visible;
+}
+
+.mild-data-table__spacer td {
+  padding: 0;
+  border: 0;
+}
+
+.mild-data-table__error {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mild-space-3);
+  color: var(--mild-tone-danger-700);
+}
+
+// Live region for sort announcements.
+.mild-data-table__live {
+  @include layout.visually-hidden;
 }

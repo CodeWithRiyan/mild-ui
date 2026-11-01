@@ -36,6 +36,12 @@ export interface DataTableColumn<Row> {
   sortValue?: (row: Row) => string | number | null | undefined;
   /** CSS width of the column. */
   width?: string;
+  /** Adds a drag and keyboard resize handle to this column's header (needs `resizable` on the table). */
+  resizable?: boolean;
+  /** Narrowest width in pixels when resized. Default `48`. */
+  minWidth?: number;
+  /** Widest width in pixels when resized. Default unlimited. */
+  maxWidth?: number;
 }
 
 export interface DataTableSort {
@@ -70,4 +76,82 @@ export interface DataTableCoreProps<Row> extends TableCoreProps {
   loading?: boolean;
   /** Default `"Loading..."`. */
   loadingMessage?: string;
+  /** Shows a handle on every column that does not set `resizable: false`. */
+  resizable?: boolean;
+  /** Controlled column widths in pixels, by column key. */
+  columnWidths?: Record<string, number>;
+  /** Initial column widths when uncontrolled. */
+  defaultColumnWidths?: Record<string, number>;
+  /** Accessible name of a resize handle. Default `"Resize <header> column"`. */
+  resizeLabel?: (header: string) => string;
+  /** Renders only the rows in view; needs a fixed `rowHeight`. Beta. */
+  virtualized?: boolean;
+  /** Row height in pixels when `virtualized`. Default `44`. */
+  rowHeight?: number;
+  /** Height in pixels of the scrolling region when `virtualized`. Default `400`. */
+  height?: number;
+  /** Rows rendered beyond each edge of the view when `virtualized`. Default `4`. */
+  overscan?: number;
+  /** Shows the error state instead of the rows. */
+  error?: boolean;
+  /** Default `"Something went wrong"`. */
+  errorMessage?: string;
+  /** Label of the retry button, shown when `onRetry` is given. Default `"Try again"`. */
+  retryLabel?: string;
+  /** Builds the live-region text that announces a sort change. */
+  sortAnnouncement?: (header: string, direction: TableSortDirection) => string;
+}
+
+/** One row with its original position and stable key. */
+export interface DataTableEntry<Row> {
+  row: Row;
+  /** Position in the `rows` you passed, before sorting. */
+  index: number;
+  key: string;
+}
+
+export interface UseDataTableOptions<Row> {
+  columns: DataTableColumn<Row>[];
+  rows: Row[];
+  rowKey?: string | ((row: Row, index: number) => string);
+  /** Controlled sort. */
+  sort?: DataTableSort | null;
+  defaultSort?: DataTableSort | null;
+  onSortChange?: (sort: DataTableSort) => void;
+  /** Controlled selection (row keys). */
+  selectedKeys?: string[];
+  defaultSelectedKeys?: string[];
+  onSelectionChange?: (keys: string[]) => void;
+  /** Controlled column widths in pixels. */
+  columnWidths?: Record<string, number>;
+  defaultColumnWidths?: Record<string, number>;
+  onColumnWidthsChange?: (widths: Record<string, number>) => void;
+  /** Text direction; flips the resize arrow keys. Default `"ltr"`. */
+  dir?: "ltr" | "rtl";
+  /** Builds the live-region text that announces a sort change. */
+  sortAnnouncement?: (header: string, direction: TableSortDirection) => string;
+}
+
+export interface UseDataTableResult<Row> {
+  sort: DataTableSort | null;
+  /** Rows in display order. */
+  entries: DataTableEntry<Row>[];
+  /** Keys of all rows, in the order you passed them. */
+  keys: string[];
+  /** Activates a column: ascending first, then the other way. */
+  requestSort: (key: string) => void;
+  selectedKeys: string[];
+  isSelected: (key: string) => boolean;
+  toggleRow: (key: string, checked: boolean) => void;
+  toggleAll: (checked: boolean) => void;
+  allSelected: boolean;
+  someSelected: boolean;
+  /** The width in pixels a resizable column renders at. */
+  columnWidth: (column: DataTableColumn<Row>) => number;
+  /** Sets a column's width, held inside its `minWidth` and `maxWidth`. */
+  resizeColumn: (column: DataTableColumn<Row>, width: number) => void;
+  /** Applies a splitter key (Arrow, Home, End). Returns whether the key was handled. */
+  resizeColumnByKey: (column: DataTableColumn<Row>, key: string) => boolean;
+  /** Text for a polite live region; changes when the sort does. */
+  announcement: string;
 }

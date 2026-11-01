@@ -57,6 +57,8 @@ const COMPONENT_EXPORTS = [
   "Stat",
   "Slider",
   "Calendar",
+  "Pagination",
+  "VirtualList",
   "DatePicker",
   "DateRangePicker",
   "DateTimePicker",
@@ -93,6 +95,7 @@ const HOOK_EXPORTS = [
   "useHydrated",
   "useCalendar",
   "useCombobox",
+  "useDataTable",
 ] as const;
 
 // Compound / supporting component parts that are part of the public API too.
@@ -244,6 +247,8 @@ const UTILITY_EXPORTS = [
   "selectContentVariants",
   "selectItemVariants",
   "calendarVariants",
+  "paginationVariants",
+  "virtualListVariants",
   "datePickerTriggerVariants",
   "timePickerVariants",
   "sliderVariants",

@@ -60,12 +60,14 @@ describe("primitive isolation", () => {
         "combobox.ts",
         "command-palette.ts",
         "copy.ts",
+        "data-table.ts",
         "dialog.ts",
         "field.ts",
         "i18n.ts",
         "listbox.ts",
         "menu.ts",
         "number-input.ts",
+        "pagination.ts",
         "pin-input.ts",
         "popover.ts",
         "portal.ts",
@@ -78,6 +80,7 @@ describe("primitive isolation", () => {
         "toast.ts",
         "toggle-group.ts",
         "tooltip.ts",
+        "virtual-list.ts",
       ].sort(),
     );
   });

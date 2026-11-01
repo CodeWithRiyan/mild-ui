@@ -20,3 +20,4 @@ export * from "./switch";
 export * from "./textarea";
 export * from "./theme";
 export { sortValueOf, compareSortValues, sortRows, nextSort } from "./table";
+export { paginationVariants, virtualListVariants } from "./pagination";

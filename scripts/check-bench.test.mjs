@@ -76,4 +76,18 @@ describe("cli", () => {
     const run = spawnSync(process.execPath, [script, results, baseline], { encoding: "utf8" });
     assert.match(run.stdout, /within 10% of the baseline/);
   });
+
+  it("merges several comma-separated reports", () => {
+    const { baseline } = files();
+    const first = join(sandbox, "first.json");
+    const second = join(sandbox, "second.json");
+    writeFileSync(first, JSON.stringify(report({ name: "one", mean: 5 })));
+    writeFileSync(second, JSON.stringify(report({ name: "two", mean: 9 })));
+    const run = spawnSync(process.execPath, [script, `${first},${second}`, baseline, "--update"]);
+    assert.equal(run.status, 0);
+    assert.deepEqual(JSON.parse(readFileSync(baseline, "utf8")), {
+      "src/a.bench.ts > group > one": 5,
+      "src/a.bench.ts > group > two": 9,
+    });
+  });
 });

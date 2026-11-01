@@ -85,6 +85,29 @@ export const dataTableCases: ComponentCases = {
       parts: [{ query: { role: "status" }, text: "Loading" }],
     },
     {
+      name: "an error replaces the rows with an alert",
+      props: { columns, rows, error: true, errorMessage: "Could not load" },
+      query: { role: "alert" },
+      expected: { classes: ["mild-data-table__error"], text: "Could not load" },
+    },
+    {
+      name: "resizable adds a vertical splitter to each header",
+      props: { columns, rows, resizable: true },
+      query: { role: "separator", name: "Resize Customer column" },
+      expected: {
+        classes: ["mild-data-table__resizer"],
+        attributes: { "aria-orientation": "vertical", "aria-valuenow": "160", tabindex: "0" },
+      },
+      parts: [{ query: { selector: ".mild-data-table--resizable" } }],
+    },
+    {
+      name: "virtualized rows sit in a labelled, focusable scrolling region",
+      props: { columns, rows, virtualized: true, height: 300, caption: "Invoices" },
+      query: { role: "region", name: "Invoices" },
+      expected: { classes: ["mild-data-table__viewport"], attributes: { tabindex: "0" } },
+      parts: [{ query: { role: "table" }, attributes: { "aria-rowcount": "4" } }],
+    },
+    {
       name: "table props pass through and className is merged on the table",
       props: {
         columns,

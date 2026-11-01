@@ -48,13 +48,20 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
     include: ["src/**/*.test.ts"],
+    benchmark: { include: ["src/**/*.bench.ts"] },
     coverage: {
       provider: "v8",
       // Per-package coverage: only this package's sources count here; the shared
       // @mild-ui/test-cases package reports its own coverage from its own run.
       include: ["src/**/*.{ts,vue}"],
       // Types carry no runtime code; the rest is measured per file.
-      exclude: ["src/**/*.test.ts", "src/test-setup.ts", "src/test-utils/**", "src/types/**"],
+      exclude: [
+        "src/**/*.test.ts",
+        "src/**/*.bench.ts",
+        "src/test-setup.ts",
+        "src/test-utils/**",
+        "src/types/**",
+      ],
       reportsDirectory: "./coverage",
       reporter: ["text", "html", "lcov", "json-summary"],
       thresholds: {

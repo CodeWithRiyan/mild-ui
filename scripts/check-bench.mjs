@@ -5,7 +5,9 @@
 // baseline and warns (GitHub annotation, exit 0) when a benchmark's mean got more than 10% slower.
 // Shared CI runners are noisy, so this warns instead of failing.
 //
-//   node scripts/check-bench.mjs <results.json> [baseline.json] [--update]
+//   node scripts/check-bench.mjs <results.json[,more.json]> [baseline.json] [--update]
+//
+// Several packages can each write a report: pass them comma-separated, they are merged.
 //
 // `--update` rewrites the baseline from the results; commit it after an intentional change.
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
@@ -47,7 +49,12 @@ function main(args) {
     console.error("usage: check-bench.mjs <results.json> [baseline.json] [--update]");
     process.exit(2);
   }
-  const current = flattenBenchResults(JSON.parse(readFileSync(resultsPath, "utf8")));
+  const current = Object.assign(
+    {},
+    ...resultsPath
+      .split(",")
+      .map((path) => flattenBenchResults(JSON.parse(readFileSync(path, "utf8")))),
+  );
   if (update) {
     writeFileSync(baselinePath, `${JSON.stringify(current, null, 2)}\n`);
     console.log(`check-bench: baseline written to ${baselinePath}.`);

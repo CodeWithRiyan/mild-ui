@@ -53,6 +53,8 @@ const COMPONENT_EXPORTS = [
   "Skeleton",
   "Slider",
   "Calendar",
+  "Pagination",
+  "VirtualList",
   "DatePicker",
   "DateRangePicker",
   "DateTimePicker",
@@ -93,6 +95,7 @@ const COMPOSABLE_EXPORTS = [
   "useId",
   "useCalendar",
   "useCombobox",
+  "useDataTable",
 ] as const;
 
 // Compound / supporting component parts that are part of the public API too.
@@ -215,6 +218,8 @@ const UTILITY_EXPORTS = [
   "radioVariants",
   "radioLabelVariants",
   "calendarVariants",
+  "paginationVariants",
+  "virtualListVariants",
   "datePickerTriggerVariants",
   "timePickerVariants",
   "sliderVariants",

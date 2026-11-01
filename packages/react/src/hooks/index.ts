@@ -7,3 +7,4 @@ export type { MachineFactory, MachineInstance, UseMachineResult } from "./useMac
 export { useCalendar } from "./useCalendar";
 export { useCombobox } from "./useCombobox";
 export type { UseComboboxResult, ComboboxStatus } from "./useCombobox";
+export { useDataTable } from "./useDataTable";

@@ -5,4 +5,7 @@ export type {
   DataTableSort,
   DataTableRow,
   DataTableUiClasses,
+  DataTableEntry,
+  UseDataTableOptions,
+  UseDataTableResult,
 } from "../../types/table";

@@ -88,6 +88,10 @@ const catalogue: Record<string, React.ReactElement> = {
     </UI.ButtonGroup>
   ),
   Toggle: <UI.Toggle defaultPressed>toggle</UI.Toggle>,
+  Pagination: <UI.Pagination pageCount={5} defaultPage={2} />,
+  VirtualList: (
+    <UI.VirtualList aria-label="rows" items={["a", "b", "c"]} renderItem={(item) => item} />
+  ),
   Calendar: <UI.Calendar defaultValue={new Date(2024, 2, 9)} today={new Date(2024, 2, 13)} />,
   DatePicker: <UI.DatePicker aria-label="date" defaultValue={new Date(2024, 2, 9)} name="date" />,
   DateRangePicker: (

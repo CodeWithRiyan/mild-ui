@@ -42,6 +42,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
+    "bench": "vitest bench --run --outputJson bench-results.json",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint src"
   },

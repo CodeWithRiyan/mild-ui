@@ -21,6 +21,8 @@ import {
   Badge,
   Box,
   Breadcrumb,
+  Pagination,
+  VirtualList,
   Card,
   CardBody,
   CardDescription,
@@ -635,6 +637,43 @@ describe("server rendering", () => {
         'aria-selected="true"',
         "Bob",
       ],
+    ],
+    [
+      "Pagination",
+      () => render(Pagination, { pageCount: 5, defaultPage: 2 }),
+      ['aria-label="Pagination"', 'aria-current="page"', "Page 2 of 5"],
+    ],
+    [
+      "VirtualList",
+      () => render(VirtualList, { items: ["a", "b", "c"], "aria-label": "rows" }),
+      ["mild-virtual-list", 'aria-posinset="1"', 'aria-setsize="3"'],
+    ],
+    [
+      "VirtualList states",
+      () =>
+        renderToString(
+          createSSRApp({
+            render: () => [
+              h(VirtualList, { items: [] }),
+              h(VirtualList, { items: ["a"], loading: true }),
+              h(VirtualList, { items: ["a"], error: true, onRetry: () => undefined }),
+              h(VirtualList, { items: ["a"], error: true }),
+              h(VirtualList, { items: ["a"] }, { item: ({ item }: { item: string }) => item }),
+            ],
+          }),
+        ),
+      ["No items", "Loading...", 'role="alert"', "Try again", "mild-virtual-list__item"],
+    ],
+    [
+      "DataTable virtualized",
+      () =>
+        render(DataTable, {
+          columns: [{ key: "n", header: "N" }],
+          rows: [{ id: "1", n: "Ada" }],
+          virtualized: true,
+          resizable: true,
+        }),
+      ["mild-data-table__viewport", 'aria-rowcount="2"', 'role="separator"'],
     ],
     [
       "DataTable empty and loading",

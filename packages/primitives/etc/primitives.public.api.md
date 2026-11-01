@@ -264,10 +264,22 @@ interface CheckboxOptions {
 type CheckboxState = boolean | "mixed";
 
 // @public
+function clampColumnWidth(width: number, range: WidthRange): number;
+
+// @public
 function clampDay(value: CalendarDay, min?: CalendarDay | null, max?: CalendarDay | null): CalendarDay;
+
+// @public
+function clampPage(page: number, pageCount: number): number;
 
 // @public (undocumented)
 function clampTime(value: TimeValue, min?: TimeValue | null, max?: TimeValue | null): TimeValue;
+
+// @public
+const COLUMN_RESIZE_STEP = 16;
+
+// @public
+function columnWidthRange(column: ResizableColumn): WidthRange;
 
 declare namespace combobox {
     export {
@@ -335,8 +347,14 @@ declare namespace commandPalette {
 // @public (undocumented)
 function compareDays(a: CalendarDay, b: CalendarDay): number;
 
+// @public
+function compareSortValues(a: unknown, b: unknown): number;
+
 // @public (undocumented)
 function compareTimes(a: TimeValue, b: TimeValue): number;
+
+// @public (undocumented)
+function computeVirtualWindow(input: VirtualWindowInput): VirtualWindow;
 
 // @public (undocumented)
 interface CopierInstance {
@@ -439,6 +457,29 @@ function createToggleGroup(options: ToggleGroupOptions): ToggleGroupInstance;
 // @public (undocumented)
 function createTooltip(options: TooltipOptions): TooltipInstance;
 
+declare namespace dataTable {
+    export {
+        compareSortValues,
+        sortRows,
+        nextSort,
+        describeSort,
+        toggleKey,
+        selectionState,
+        clampColumnWidth,
+        resizeKeyWidth,
+        columnWidthRange,
+        resolveColumnWidth,
+        COLUMN_RESIZE_STEP,
+        SortDirection,
+        SortState,
+        SortableColumn,
+        WidthRange,
+        DEFAULT_MIN_COLUMN_WIDTH,
+        DEFAULT_COLUMN_WIDTH,
+        ResizableColumn
+    }
+}
+
 // @public
 type DateFormatOptions = Intl.DateTimeFormatOptions;
 
@@ -463,6 +504,27 @@ type DayPeriod = "am" | "pm";
 
 // @public
 function daysInMonth(year: number, month: number): number;
+
+// @public (undocumented)
+const DEFAULT_BOUNDARIES = 1;
+
+// @public
+const DEFAULT_COLUMN_WIDTH = 160;
+
+// @public
+const DEFAULT_MIN_COLUMN_WIDTH = 48;
+
+// @public
+const DEFAULT_OVERSCAN = 4;
+
+// @public
+const DEFAULT_SIBLINGS = 1;
+
+// @public
+function describePage(page: number, pageCount: number): string;
+
+// @public
+function describeSort(header: string, direction: SortDirection): string;
 
 declare namespace dialog {
     export {
@@ -583,6 +645,12 @@ function fromCalendarDay(value: CalendarDay): Date;
 function getOverlayDepth(): number;
 
 // @public
+function getPageCount(total: number, pageSize: number): number;
+
+// @public
+function getPaginationItems(input: PaginationInput): PaginationItem[];
+
+// @public
 function groupCommands<T extends CommandItem>(commands: readonly T[]): CommandGroup<T>[];
 
 // @public (undocumented)
@@ -650,6 +718,13 @@ function isSameDay(a: CalendarDay | null | undefined, b: CalendarDay | null | un
 // @public
 function jumpSegment(value: TimeValue | null, segment: TimeSegment, edge: "start" | "end", config: TimeConfig): TimeValue;
 
+// Warning: (ae-forgotten-export) The symbol "ViewInput" needs to be exported by the entry point entry.d.ts
+//
+// @public
+function keyScrollOffset(key: string, view: ViewInput & {
+    count: number;
+}): number | null;
+
 declare namespace listbox {
     export {
         createListbox,
@@ -712,6 +787,9 @@ function monthLabel(value: CalendarDay, locale: string): string;
 
 // @public
 function nextFocusDay(from: CalendarDay, key: string, shift: boolean, context: FocusContext): CalendarDay | null;
+
+// @public
+function nextSort(current: SortState | null | undefined, key: string): SortState;
 
 // @public (undocumented)
 interface NumberDraftRules {
@@ -789,6 +867,9 @@ interface NumberSymbols {
 function numberSymbols(locale: string): NumberSymbols;
 
 // @public
+function offsetToReveal(index: number, view: ViewInput): number;
+
+// @public
 type OverlayDismissReason = "escape" | "outside" | "focus-outside";
 
 // @public (undocumented)
@@ -808,6 +889,39 @@ interface OverlayLayerOptions {
     ignore?: ReadonlyArray<HTMLElement | null | undefined>;
     onDismiss?: (reason: OverlayDismissReason) => void;
 }
+
+declare namespace pagination {
+    export {
+        getPageCount,
+        clampPage,
+        getPaginationItems,
+        describePage,
+        DEFAULT_SIBLINGS,
+        DEFAULT_BOUNDARIES,
+        PaginationItem,
+        PaginationInput
+    }
+}
+
+// @public (undocumented)
+interface PaginationInput {
+    boundaries?: number;
+    // (undocumented)
+    page: number;
+    // (undocumented)
+    pageCount: number;
+    siblings?: number;
+}
+
+// @public (undocumented)
+type PaginationItem = {
+    type: "page";
+    page: number;
+    current: boolean;
+} | {
+    type: "ellipsis";
+    key: "start" | "end";
+};
 
 // @public
 function parseIsoDay(text: string): CalendarDay | null;
@@ -983,8 +1097,29 @@ interface RadioGroupOptions {
     value?: string | null;
 }
 
+// @public (undocumented)
+interface ResizableColumn {
+    // (undocumented)
+    maxWidth?: number;
+    // (undocumented)
+    minWidth?: number;
+    width?: string;
+}
+
+// @public
+function resizeKeyWidth(key: string, current: number, range: WidthRange, dir: "ltr" | "rtl"): number | null;
+
+// @public
+function resolveColumnWidth(column: ResizableColumn, stored?: number): number;
+
 // @public
 function resolvePortalContainer(target?: PortalTarget): HTMLElement;
+
+// @public
+function selectionState(keys: readonly string[], selected: readonly string[]): {
+    all: boolean;
+    some: boolean;
+};
 
 // @public (undocumented)
 function setPeriod(value: TimeValue, period: DayPeriod): TimeValue;
@@ -1037,6 +1172,27 @@ interface SliderOptions extends Partial<SliderConfig> {
 
 // @public
 type SliderOrientation = "horizontal" | "vertical";
+
+// @public (undocumented)
+interface SortableColumn<Row> {
+    // (undocumented)
+    key: string;
+    sortValue?: (row: Row) => unknown;
+}
+
+// @public (undocumented)
+type SortDirection = "ascending" | "descending";
+
+// @public
+function sortRows<Row>(rows: Row[], columns: SortableColumn<Row>[], sort: SortState | null | undefined): Row[];
+
+// @public (undocumented)
+interface SortState {
+    // (undocumented)
+    direction: SortDirection;
+    // (undocumented)
+    key: string;
+}
 
 // @public (undocumented)
 function startOfWeek(value: CalendarDay, firstDay: WeekdayIndex): CalendarDay;
@@ -1216,6 +1372,9 @@ interface ToggleGroupOptions {
     value?: string[];
 }
 
+// @public
+function toggleKey(selected: readonly string[], key: string, checked: boolean): string[];
+
 declare namespace tooltip {
     export {
         createTooltip,
@@ -1269,6 +1428,38 @@ interface TypedSegment {
 // @public
 function usesHour12(locale: string): boolean;
 
+declare namespace virtualList {
+    export {
+        computeVirtualWindow,
+        offsetToReveal,
+        keyScrollOffset,
+        DEFAULT_OVERSCAN,
+        VirtualWindowInput,
+        VirtualWindow
+    }
+}
+
+// @public (undocumented)
+interface VirtualWindow {
+    after: number;
+    before: number;
+    end: number;
+    start: number;
+    total: number;
+}
+
+// @public (undocumented)
+interface VirtualWindowInput {
+    // (undocumented)
+    count: number;
+    itemSize: number;
+    // (undocumented)
+    overscan?: number;
+    // (undocumented)
+    scrollOffset: number;
+    viewportSize: number;
+}
+
 // @public
 type WeekdayIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -1288,6 +1479,14 @@ function weekdayNames(locale: string, firstDay: WeekdayIndex): WeekdayName[];
 
 // @public (undocumented)
 function weekdayOf(value: CalendarDay): WeekdayIndex;
+
+// @public (undocumented)
+interface WidthRange {
+    // (undocumented)
+    max?: number;
+    // (undocumented)
+    min: number;
+}
 
 // (No @packageDocumentation comment for this package)
 

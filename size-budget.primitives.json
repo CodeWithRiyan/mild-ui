@@ -23,7 +23,10 @@
     "toggle-group": 1100,
     "tooltip": 750,
     "calendar": 3500,
-    "time": 1700
+    "time": 1700,
+    "data-table": 1100,
+    "pagination": 700,
+    "virtual-list": 650
   },
   "full": 15360
 }

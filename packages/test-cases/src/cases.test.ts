@@ -60,6 +60,7 @@ const EXPECTED_COMPONENTS = [
   "Popover",
   "Portal",
   "NumberInput",
+  "Pagination",
   "PinInput",
   "Progress",
   "Radio",
@@ -84,6 +85,7 @@ const EXPECTED_COMPONENTS = [
   "Toggle",
   "ToggleGroup",
   "Tooltip",
+  "VirtualList",
 ];
 
 function hasAnyAssertion(c: RenderCase): boolean {

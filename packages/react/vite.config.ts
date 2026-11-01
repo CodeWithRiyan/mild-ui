@@ -64,6 +64,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
+    benchmark: { include: ["src/**/*.bench.tsx"] },
     // Type-level tests (`expectTypeOf`) live in *.test-d.tsx and are checked with tsc.
     typecheck: {
       enabled: true,
@@ -79,6 +80,7 @@ export default defineConfig({
       exclude: [
         "src/**/*.test.{ts,tsx}",
         "src/**/*.test-d.{ts,tsx}",
+        "src/**/*.bench.tsx",
         "src/**/*.stories.tsx",
         "src/**/index.ts",
         "src/test-setup.ts",

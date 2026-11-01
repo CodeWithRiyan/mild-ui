@@ -22,3 +22,6 @@ export * as time from "../dist/time.js";
 export * as toast from "../dist/toast.js";
 export * as toggleGroup from "../dist/toggle-group.js";
 export * as tooltip from "../dist/tooltip.js";
+export * as dataTable from "../dist/data-table.js";
+export * as pagination from "../dist/pagination.js";
+export * as virtualList from "../dist/virtual-list.js";

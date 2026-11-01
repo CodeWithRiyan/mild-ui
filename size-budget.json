@@ -43,7 +43,7 @@
     "Container": 1100,
     "ContextMenu": 12400,
     "CopyButton": 3050,
-    "DataTable": 5700,
+    "DataTable": 9300,
     "Dialog": 5650,
     "DialogBody": 5650,
     "DialogCloseButton": 5600,
@@ -153,8 +153,10 @@
     "DatePicker": 16700,
     "DateRangePicker": 15650,
     "DateTimePicker": 19400,
-    "TimePicker": 3600
+    "TimePicker": 3600,
+    "Pagination": 2500,
+    "VirtualList": 2250
   },
-  "full": 62464,
+  "full": 65536,
   "css": 37888
 }

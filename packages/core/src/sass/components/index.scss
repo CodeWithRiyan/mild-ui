@@ -67,6 +67,8 @@
 @use "accordion";
 @use "collapsible";
 @use "table";
+@use "pagination";
+@use "virtual-list";
 
 // Shared state modifiers (--full-width, --disabled, --loading, --error) for every component
 @each $component

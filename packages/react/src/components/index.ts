@@ -70,3 +70,5 @@ export * from "./Drawer";
 export * from "./CommandPalette";
 export * from "./Combobox";
 export * from "./CopyButton";
+export * from "./Pagination";
+export * from "./VirtualList";

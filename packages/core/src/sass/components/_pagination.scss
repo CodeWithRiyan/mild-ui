@@ -1,0 +1,106 @@
+// packages/core/src/sass/components/_pagination.scss
+/// Pagination component styling
+/// @group components
+///
+/// DOM contract:
+///   nav.mild-pagination                    --sm|--md|--lg; [aria-busy] while loading
+///     ul.mild-pagination__list
+///       li > button.mild-pagination__item  [aria-current="page"]; --step for previous and next
+///       li.mild-pagination__ellipsis       aria-hidden
+///     .mild-pagination__status             live region, visually hidden
+
+@use "sass:map";
+@use "../mixins/component-base" as base;
+@use "../mixins/layout";
+
+$pagination-sizes: (
+  "sm": (
+    "size": var(--mild-space-8),
+    "font": var(--mild-font-size-sm),
+  ),
+  "md": (
+    "size": var(--mild-space-10),
+    "font": var(--mild-font-size-sm),
+  ),
+  "lg": (
+    "size": var(--mild-space-12),
+    "font": var(--mild-font-size-md),
+  ),
+);
+
+.mild-pagination {
+  --mild-pagination-size: #{map.get(map.get($pagination-sizes, "md"), "size")};
+
+  font-size: map.get(map.get($pagination-sizes, "md"), "font");
+  color: var(--mild-foreground);
+
+  &[aria-busy="true"] {
+    opacity: 0.6;
+  }
+
+  @each $name, $spec in $pagination-sizes {
+    &--#{$name} {
+      --mild-pagination-size: #{map.get($spec, "size")};
+
+      font-size: map.get($spec, "font");
+    }
+  }
+}
+
+.mild-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mild-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mild-pagination__item {
+  @include base.component-base;
+  @include base.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mild-pagination-size);
+  height: var(--mild-pagination-size);
+  padding-inline: var(--mild-space-2);
+  border: var(--mild-border-width) solid transparent;
+  border-radius: var(--mild-radius-md);
+  background-color: transparent;
+  color: inherit;
+  transition: var(--mild-transition-colors);
+
+  &:hover:not(:disabled):not([aria-current="page"]) {
+    background-color: var(--mild-accent);
+  }
+
+  &[aria-current="page"] {
+    border-color: var(--mild-border);
+    background-color: var(--mild-muted);
+    font-weight: var(--mild-font-weight-semibold);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+.mild-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mild-pagination-size);
+  color: var(--mild-muted-foreground);
+}
+
+.mild-pagination__status {
+  @include layout.visually-hidden;
+}

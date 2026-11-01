@@ -9,8 +9,11 @@ import { CalendarInstance } from '@mild-ui/primitives/calendar';
 import { CalendarLabels } from '@mild-ui/primitives/calendar';
 import { CalendarState } from '@mild-ui/primitives/calendar';
 import { ClassValue } from 'clsx';
+import { compareSortValues } from '@mild-ui/primitives/data-table';
 import { default as default_2 } from 'react';
+import { nextSort } from '@mild-ui/primitives/data-table';
 import * as React_2 from 'react';
+import { sortRows } from '@mild-ui/primitives/data-table';
 import { WeekdayName } from '@mild-ui/primitives/calendar';
 
 // @public
@@ -1000,8 +1003,7 @@ export interface CommandPaletteProps extends CommandPaletteCoreProps {
     className?: string;
 }
 
-// @public
-export function compareSortValues(a: unknown, b: unknown): number;
+export { compareSortValues }
 
 // @public
 export const Container: PolymorphicComponent<"div", ContainerOwnProps>;
@@ -1088,21 +1090,17 @@ export function cva(base: string, options?: {
 // @public
 export function dataAttr(condition: boolean | undefined): string | undefined;
 
-// @public
-export const DataTable: <Row>(props: DataTableProps<Row> & {
-    onSortChange?: (sort: DataTableSort) => void;
-    onSelectionChange?: (keys: string[]) => void;
-    ref?: React_2.Ref<HTMLTableElement>;
-}) => React_2.ReactElement;
-
 // @public (undocumented)
 export interface DataTableColumn<Row> {
     // (undocumented)
     align?: TableAlign;
     header: string;
     key: string;
+    maxWidth?: number;
+    minWidth?: number;
     // (undocumented)
     numeric?: boolean;
+    resizable?: boolean;
     sortable?: boolean;
     sortValue?: (row: Row) => string | number | null | undefined;
     width?: string;
@@ -1113,11 +1111,21 @@ export interface DataTableCoreProps<Row> extends TableCoreProps {
     caption?: string;
     // (undocumented)
     columns: DataTableColumn<Row>[];
+    columnWidths?: Record<string, number>;
+    defaultColumnWidths?: Record<string, number>;
     defaultSelectedKeys?: string[];
     defaultSort?: DataTableSort | null;
     emptyMessage?: string;
+    error?: boolean;
+    errorMessage?: string;
+    height?: number;
     loading?: boolean;
     loadingMessage?: string;
+    overscan?: number;
+    resizable?: boolean;
+    resizeLabel?: (header: string) => string;
+    retryLabel?: string;
+    rowHeight?: number;
     rowKey?: string | ((row: Row, index: number) => string);
     // (undocumented)
     rows: Row[];
@@ -1126,11 +1134,27 @@ export interface DataTableCoreProps<Row> extends TableCoreProps {
     selectedKeys?: string[];
     selectionLabel?: (row: Row, index: number) => string;
     sort?: DataTableSort | null;
+    sortAnnouncement?: (header: string, direction: TableSortDirection) => string;
+    virtualized?: boolean;
+}
+
+// @public
+export interface DataTableEntry<Row> {
+    index: number;
+    // (undocumented)
+    key: string;
+    // (undocumented)
+    row: Row;
 }
 
 // @public (undocumented)
 export interface DataTableProps<Row> extends DataTableCoreProps<Row>, Omit<React_2.TableHTMLAttributes<HTMLTableElement>, "rows" | "summary"> {
-    renderCell?: (row: Row, column: DataTableCoreProps<Row>["columns"][number], index: number) => React_2.ReactNode;
+    dir?: "ltr" | "rtl";
+    emptyState?: React_2.ReactNode;
+    errorState?: React_2.ReactNode;
+    loadingState?: React_2.ReactNode;
+    onRetry?: () => void;
+    renderCell?: (row: Row, column: DataTableColumn<Row>, index: number) => React_2.ReactNode;
     ui?: {
         container?: string;
         row?: string;
@@ -2303,8 +2327,7 @@ export interface MenuSubProps extends Omit<DivProps, "children"> {
 // @public
 export function mergeThemes(...themes: Array<Partial<ThemeConfig>>): ThemeConfig;
 
-// @public
-export function nextSort(current: DataTableSort | null | undefined, key: string): DataTableSort;
+export { nextSort }
 
 // @public
 export const NumberInput: React_2.ForwardRefExoticComponent<NumberInputProps & React_2.RefAttributes<HTMLInputElement>>;
@@ -2361,6 +2384,41 @@ export function openStreetMapUrl(input: MapLocation): string;
 
 // @public (undocumented)
 export type OverflowValue = "visible" | "hidden" | "scroll" | "auto";
+
+// @public
+export const Pagination: React_2.ForwardRefExoticComponent<PaginationProps & React_2.RefAttributes<HTMLElement>>;
+
+// @public (undocumented)
+export interface PaginationProps extends Omit<React_2.HTMLAttributes<HTMLElement>, "onChange"> {
+    boundaries?: number;
+    defaultPage?: number;
+    disabled?: boolean;
+    getPageLabel?: (page: number) => string;
+    getStatusText?: (page: number, pageCount: number) => string;
+    hasNext?: boolean;
+    hasPrevious?: boolean;
+    label?: string;
+    loading?: boolean;
+    mode?: "page" | "cursor";
+    nextLabel?: string;
+    // (undocumented)
+    onNext?: () => void;
+    // (undocumented)
+    onPageChange?: (page: number) => void;
+    // (undocumented)
+    onPrevious?: () => void;
+    page?: number;
+    pageCount?: number;
+    previousLabel?: string;
+    siblings?: number;
+    // (undocumented)
+    size?: Size;
+}
+
+// Warning: (ae-forgotten-export) The symbol "PaginationVariantProps" needs to be exported by the entry point index.d.mts
+//
+// @public (undocumented)
+export function paginationVariants(props?: PaginationVariantProps): string;
 
 // @public
 export interface PickerBaseProps extends CalendarSharedOptions, Omit<React_2.HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange" | "placeholder" | "dir" | "children"> {
@@ -3094,8 +3152,7 @@ export interface SliderVariantProps {
 // @public (undocumented)
 export function sliderVariants(props?: SliderVariantProps): string;
 
-// @public
-export function sortRows<Row>(rows: Row[], columns: DataTableColumn<Row>[], sort: DataTableSort | null | undefined): Row[];
+export { sortRows }
 
 // @public
 export function sortValueOf<Row>(column: DataTableColumn<Row>, row: Row): unknown;
@@ -3914,6 +3971,61 @@ export interface UseComboboxResult {
 }
 
 // @public
+export function useDataTable<Row>(options: UseDataTableOptions<Row>): UseDataTableResult<Row>;
+
+// @public (undocumented)
+export interface UseDataTableOptions<Row> {
+    // (undocumented)
+    columns: DataTableColumn<Row>[];
+    columnWidths?: Record<string, number>;
+    // (undocumented)
+    defaultColumnWidths?: Record<string, number>;
+    // (undocumented)
+    defaultSelectedKeys?: string[];
+    // (undocumented)
+    defaultSort?: DataTableSort | null;
+    dir?: "ltr" | "rtl";
+    // (undocumented)
+    onColumnWidthsChange?: (widths: Record<string, number>) => void;
+    // (undocumented)
+    onSelectionChange?: (keys: string[]) => void;
+    // (undocumented)
+    onSortChange?: (sort: DataTableSort) => void;
+    // (undocumented)
+    rowKey?: string | ((row: Row, index: number) => string);
+    // (undocumented)
+    rows: Row[];
+    selectedKeys?: string[];
+    sort?: DataTableSort | null;
+    sortAnnouncement?: (header: string, direction: TableSortDirection) => string;
+}
+
+// @public (undocumented)
+export interface UseDataTableResult<Row> {
+    // (undocumented)
+    allSelected: boolean;
+    announcement: string;
+    columnWidth: (column: DataTableColumn<Row>) => number;
+    entries: DataTableEntry<Row>[];
+    // (undocumented)
+    isSelected: (key: string) => boolean;
+    keys: string[];
+    requestSort: (key: string) => void;
+    resizeColumn: (column: DataTableColumn<Row>, width: number) => void;
+    resizeColumnByKey: (column: DataTableColumn<Row>, key: string) => boolean;
+    // (undocumented)
+    selectedKeys: string[];
+    // (undocumented)
+    someSelected: boolean;
+    // (undocumented)
+    sort: DataTableSort | null;
+    // (undocumented)
+    toggleAll: (checked: boolean) => void;
+    // (undocumented)
+    toggleRow: (key: string, checked: boolean) => void;
+}
+
+// @public
 export function useFormField(part?: string): {
     id: string;
     name: string | undefined;
@@ -3948,6 +4060,37 @@ export function useToast(): ToastContextValue;
 
 // @public (undocumented)
 export type Variant = "solid" | "outline" | "ghost" | "link";
+
+// @public (undocumented)
+export const VirtualList: <Item>(props: VirtualListProps<Item> & {
+    ref?: React_2.Ref<HTMLDivElement>;
+}) => React_2.ReactElement;
+
+// @public (undocumented)
+export interface VirtualListProps<Item> extends Omit<React_2.HTMLAttributes<HTMLDivElement>, "children"> {
+    emptyMessage?: string;
+    emptyState?: React_2.ReactNode;
+    error?: boolean;
+    errorMessage?: string;
+    errorState?: React_2.ReactNode;
+    height?: number;
+    itemHeight?: number;
+    itemKey?: (item: Item, index: number) => string | number;
+    // (undocumented)
+    items: Item[];
+    loading?: boolean;
+    loadingMessage?: string;
+    loadingState?: React_2.ReactNode;
+    onRetry?: () => void;
+    overscan?: number;
+    renderItem: (item: Item, index: number) => React_2.ReactNode;
+    retryLabel?: string;
+}
+
+// Warning: (ae-forgotten-export) The symbol "VirtualListVariantProps" needs to be exported by the entry point index.d.mts
+//
+// @public (undocumented)
+export function virtualListVariants(props?: VirtualListVariantProps): string;
 
 export { WeekdayName }
 

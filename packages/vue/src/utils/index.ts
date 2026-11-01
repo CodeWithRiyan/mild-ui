@@ -42,3 +42,4 @@ export { sortValueOf, compareSortValues, sortRows, nextSort } from "./table";
 export { boundingBox, openStreetMapEmbedUrl, openStreetMapUrl } from "./map";
 export type { MapLocation } from "./map";
 export { calendarVariants, datePickerTriggerVariants, timePickerVariants } from "./calendar";
+export { paginationVariants, virtualListVariants } from "./pagination";

@@ -33,6 +33,11 @@ const cases: Record<string, Case> = {
   Button: { create: () => h(M.Button, CUSTOM, () => "Save"), expected: "button.mild-button" },
   Checkbox: { create: () => h(M.Checkbox, CUSTOM), expected: "[role=checkbox].mild-checkbox" },
   Switch: { create: () => h(M.Switch, CUSTOM), expected: "[role=switch].mild-switch" },
+  Pagination: { create: () => h(M.Pagination, CUSTOM), expected: "nav.mild-pagination" },
+  VirtualList: {
+    create: () => h(M.VirtualList, { ...CUSTOM, items: [] }),
+    expected: "div.mild-virtual-list",
+  },
   Calendar: { create: () => h(M.Calendar, CUSTOM), expected: "div.mild-calendar" },
   DatePicker: { create: () => h(M.DatePicker, CUSTOM), expected: "div.mild-date-picker" },
   DateRangePicker: { create: () => h(M.DateRangePicker, CUSTOM), expected: "div.mild-date-picker" },
