@@ -1,0 +1,196 @@
+// packages/core/src/sass/components/_color-picker.scss
+/// ColorPicker styling: a trigger showing the colour and a popup with three sliders, a hex field
+/// and preset swatches.
+/// @group components
+///
+/// The component sets two custom properties on the popup, both runtime data rather than design
+/// values: `--mild-color-picker-hue` (the current hue at full saturation and brightness) and
+/// `--mild-color-picker-spectrum` (the hue slider's gradient). Swatch and preview colours are set
+/// inline as `background-color`.
+
+@use "../mixins/component-base" as base;
+@use "../mixins/motion";
+
+.mild-color-picker {
+  position: relative;
+  display: inline-block;
+}
+
+.mild-color-picker__trigger {
+  @include base.component-base;
+  @include base.focus-ring;
+  @include base.interactive-transitions;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mild-space-2);
+  min-width: var(--mild-space-24);
+  height: var(--mild-space-10);
+  padding: 0 var(--mild-space-3);
+  font-size: var(--mild-font-size-sm);
+  color: var(--mild-foreground);
+  background-color: var(--mild-background);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+
+  &:hover:not(:disabled) {
+    border-color: var(--mild-color-accent-soft);
+  }
+
+  &--sm {
+    height: var(--mild-space-8);
+    padding: 0 var(--mild-space-2);
+    font-size: var(--mild-font-size-xs);
+  }
+
+  &--lg {
+    height: var(--mild-space-12);
+    padding: 0 var(--mild-space-4);
+    font-size: var(--mild-font-size-base);
+  }
+
+  &--open {
+    border-color: var(--mild-color-accent);
+  }
+
+  &--error {
+    border-color: var(--mild-tone-danger-500);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(--mild-muted);
+    opacity: 0.5;
+  }
+}
+
+.mild-color-picker__swatch {
+  flex-shrink: 0;
+  width: var(--mild-space-5);
+  height: var(--mild-space-5);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-sm);
+}
+
+.mild-color-picker__value {
+  font-family: var(--mild-font-family-mono);
+}
+
+.mild-color-picker__panel {
+  // Parked at the origin until the positioner places it, so it never extends the page.
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--mild-z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mild-space-3);
+  width: var(--mild-space-48);
+  padding: var(--mild-space-3);
+  color: var(--mild-foreground);
+  background-color: var(--mild-background);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-lg);
+  box-shadow: var(--mild-shadow-lg);
+  animation: mild-fade-in var(--mild-duration-150) var(--mild-easing-out);
+  @include motion.reduced-motion;
+}
+
+.mild-color-picker__preview {
+  height: var(--mild-space-10);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+}
+
+.mild-color-picker__channel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mild-space-1);
+}
+
+.mild-color-picker__channel-label {
+  font-size: var(--mild-font-size-xs);
+  font-weight: var(--mild-font-weight-medium);
+  color: var(--mild-muted-foreground);
+}
+
+.mild-color-picker__range {
+  @include base.focus-ring;
+  appearance: none;
+  width: 100%;
+  height: var(--mild-space-3);
+  margin: 0;
+  cursor: pointer;
+  background: var(--mild-tone-neutral-300);
+  border-radius: var(--mild-radius-full);
+
+  &--hue {
+    background: var(--mild-color-picker-spectrum);
+  }
+
+  &--saturation {
+    background: linear-gradient(to right, var(--mild-color-white), var(--mild-color-picker-hue));
+  }
+
+  &--brightness {
+    background: linear-gradient(to right, var(--mild-color-black), var(--mild-color-picker-hue));
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: var(--mild-space-5);
+    height: var(--mild-space-5);
+    cursor: grab;
+    background-color: var(--mild-color-white);
+    border: calc(var(--mild-border-width) * 2) solid var(--mild-color-accent);
+    border-radius: var(--mild-radius-full);
+    box-shadow: var(--mild-shadow-sm);
+  }
+
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--mild-space-5);
+    height: var(--mild-space-5);
+    cursor: grab;
+    background-color: var(--mild-color-white);
+    border: calc(var(--mild-border-width) * 2) solid var(--mild-color-accent);
+    border-radius: var(--mild-radius-full);
+    box-shadow: var(--mild-shadow-sm);
+  }
+}
+
+.mild-color-picker__hex {
+  @include base.focus-ring;
+  height: var(--mild-space-8);
+  padding: 0 var(--mild-space-2);
+  font-family: var(--mild-font-family-mono);
+  font-size: var(--mild-font-size-sm);
+  color: var(--mild-foreground);
+  background-color: var(--mild-background);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+
+  &[aria-invalid="true"] {
+    border-color: var(--mild-tone-danger-500);
+  }
+}
+
+.mild-color-picker__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mild-space-2);
+}
+
+.mild-color-picker__swatch-button {
+  @include base.component-base;
+  @include base.focus-ring;
+  width: var(--mild-space-6);
+  height: var(--mild-space-6);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-sm);
+
+  &[aria-pressed="true"] {
+    outline: calc(var(--mild-border-width) * 2) solid var(--mild-color-accent);
+    outline-offset: var(--mild-border-width);
+  }
+}

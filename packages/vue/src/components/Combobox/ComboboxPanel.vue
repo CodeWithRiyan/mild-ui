@@ -17,6 +17,8 @@ const props = defineProps<{
   listLabel?: string;
   options: readonly ComboboxOption[];
   selectedValue: string | null;
+  /** Selected values of a multi-select list; takes the place of `selectedValue`. */
+  selectedValues?: readonly string[];
   busy: boolean;
   /** Message shown below the options (empty, loading, error), or `null`. */
   message: string | null;
@@ -25,6 +27,9 @@ const props = defineProps<{
   setList: (element: HTMLElement | null) => void;
   notifyRendered: () => void;
 }>();
+
+const isSelected = (value: string): boolean =>
+  props.selectedValues ? props.selectedValues.includes(value) : value === props.selectedValue;
 
 const emit = defineEmits<{ (e: "dismiss"): void }>();
 const element = ref<HTMLDivElement | null>(null);
@@ -57,6 +62,7 @@ onUpdated(props.notifyRendered);
       role="listbox"
       :aria-label="listLabel"
       :aria-labelledby="listLabel ? undefined : labelledBy"
+      :aria-multiselectable="selectedValues ? true : undefined"
       :aria-busy="busy || undefined"
     >
       <div
@@ -64,12 +70,12 @@ onUpdated(props.notifyRendered);
         :key="option.value"
         role="option"
         :data-value="option.value"
-        :aria-selected="option.value === selectedValue"
+        :aria-selected="isSelected(option.value)"
         :aria-disabled="option.disabled || undefined"
         class="mild-combobox__option"
       >
         {{ option.label }}
-        <CheckIcon v-if="option.value === selectedValue" />
+        <CheckIcon v-if="isSelected(option.value)" />
       </div>
     </div>
     <div

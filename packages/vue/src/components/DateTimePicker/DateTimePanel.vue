@@ -43,7 +43,7 @@ function update(nextDay: Date | null, nextTime: string | null): void {
   const resolved = nextTime ?? (nextDay ? MIDNIGHT : null);
   day.value = nextDay;
   time.value = resolved;
-  if (nextDay) emit("commit", combine(nextDay, resolved ?? MIDNIGHT));
+  if (nextDay && resolved) emit("commit", combine(nextDay, resolved));
 }
 </script>
 

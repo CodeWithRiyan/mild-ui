@@ -1,0 +1,88 @@
+// packages/core/src/sass/components/_tags-input.scss
+/// TagsInput styling: removable tags (`.mild-tag`) followed by a borderless text input, inside one
+/// bordered field that behaves like a single input.
+/// @group components
+
+@use "../mixins/layout";
+@use "../mixins/motion";
+
+.mild-tags-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mild-space-1);
+  align-items: center;
+  width: 100%;
+  min-height: var(--mild-space-10);
+  padding: var(--mild-space-1) var(--mild-space-2);
+  cursor: text;
+  background-color: var(--mild-background);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  transition: var(--mild-transition-colors), var(--mild-transition-shadow);
+  @include motion.reduced-motion;
+
+  &:hover:not(&--disabled) {
+    border-color: var(--mild-color-accent-soft);
+  }
+
+  &:focus-within {
+    border-color: var(--mild-color-accent);
+    box-shadow: 0 0 0 var(--mild-border-width) var(--mild-color-accent);
+  }
+
+  &--invalid,
+  &--invalid:focus-within {
+    border-color: var(--mild-tone-danger-500);
+  }
+
+  &--invalid:focus-within {
+    box-shadow: 0 0 0 var(--mild-border-width) var(--mild-tone-danger-500);
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--mild-muted);
+  }
+
+  &--sm {
+    min-height: var(--mild-space-8);
+  }
+
+  &--lg {
+    min-height: var(--mild-space-12);
+  }
+
+  &__input {
+    flex: 1;
+    min-width: var(--mild-space-16);
+    height: var(--mild-space-7);
+    padding: 0 var(--mild-space-1);
+    font: inherit;
+    font-size: var(--mild-font-size-sm);
+    color: var(--mild-foreground);
+    background: none;
+    border: 0;
+    outline: none;
+
+    &::placeholder {
+      color: var(--mild-muted-foreground);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  &--sm &__input {
+    font-size: var(--mild-font-size-xs);
+  }
+
+  &--lg &__input {
+    font-size: var(--mild-font-size-base);
+  }
+
+  &__announcer {
+    @include layout.visually-hidden;
+  }
+}

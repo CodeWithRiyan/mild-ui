@@ -287,6 +287,22 @@ const cases: Record<string, Case> = {
     create: () => h(M.CommandPalette, { ...CUSTOM, commands: [], defaultOpen: true }),
     expected: "[data-dialog-overlay].mild-command-palette-overlay",
   },
+  MultiSelect: {
+    create: () => h(M.MultiSelect, { ...CUSTOM, options: items, "aria-label": "x" }),
+    expected: "div.mild-multi-select",
+  },
+  TagsInput: {
+    create: () => h(M.TagsInput, { ...CUSTOM, "aria-label": "x" }),
+    expected: "div.mild-tags-input",
+  },
+  ColorPicker: {
+    create: () => h(M.ColorPicker, { ...CUSTOM, "aria-label": "x" }),
+    expected: "div.mild-color-picker",
+  },
+  FileUpload: {
+    create: () => h(M.FileUpload, CUSTOM),
+    expected: "div.mild-file-upload",
+  },
   CopyButton: {
     create: () => h(M.CopyButton, { ...CUSTOM, value: "x" }),
     expected: "button.mild-copy-button",

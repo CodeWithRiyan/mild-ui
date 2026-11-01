@@ -69,6 +69,10 @@ import {
   CommandPalette,
   Combobox,
   CopyButton,
+  MultiSelect,
+  TagsInput,
+  ColorPicker,
+  FileUpload,
   HoverCard,
   Menu,
   ContextMenu,
@@ -767,6 +771,31 @@ describe("server rendering", () => {
       "Combobox",
       () => render(Combobox, { options: [{ value: "a", label: "Apple" }], "aria-label": "Fruit" }),
       ['aria-label="Toggle options"', 'aria-expanded="false"', "mild-combobox__toggle"],
+    ],
+    [
+      "MultiSelect",
+      () =>
+        render(MultiSelect, {
+          options: [{ value: "a", label: "Apple" }],
+          defaultValue: ["a"],
+          "aria-label": "Fruit",
+        }),
+      ["mild-multi-select__chips", "mild-tag__close", 'aria-expanded="false"'],
+    ],
+    [
+      "TagsInput",
+      () => render(TagsInput, { defaultValue: ["a"], "aria-label": "Tags" }),
+      ["mild-tags-input__input", "mild-tag__close", 'role="status"'],
+    ],
+    [
+      "ColorPicker",
+      () => render(ColorPicker, { defaultValue: "#336699", "aria-label": "Colour" }),
+      ["mild-color-picker__trigger", "#336699", 'aria-haspopup="dialog"'],
+    ],
+    [
+      "FileUpload",
+      () => render(FileUpload, { defaultItems: [{ id: "1", name: "a.png", size: 10 }] }),
+      ["mild-file-upload__dropzone", "a.png", "Choose files"],
     ],
     ["CopyButton", () => render(CopyButton, { value: "x" }), ["mild-copy-button", 'role="status"']],
     [

@@ -36,7 +36,7 @@ export interface UseComboboxResult {
   refreshList: () => void;
 }
 
-function useKnownOptions(options: readonly ComboboxOption[]): Map<string, ComboboxOption> {
+export function useKnownOptions(options: readonly ComboboxOption[]): Map<string, ComboboxOption> {
   // Remembers every option seen, so a selected option keeps its label after an async search
   // replaced the list.
   const known = React.useRef(new Map<string, ComboboxOption>());

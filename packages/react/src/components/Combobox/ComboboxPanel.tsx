@@ -13,6 +13,8 @@ export interface ComboboxPanelProps {
   listLabel?: string;
   options: readonly ComboboxOption[];
   selectedValue: string | null;
+  /** Selected values of a multi-select list; takes the place of `selectedValue`. */
+  selectedValues?: readonly string[];
   busy: boolean;
   /** Message shown below the options (empty, loading, error), or `null`. */
   message: string | null;
@@ -33,6 +35,7 @@ export function ComboboxPanel({
   listLabel,
   options,
   selectedValue,
+  selectedValues,
   busy,
   message,
   isError,
@@ -54,6 +57,8 @@ export function ComboboxPanel({
       }),
     { getReference, onDismiss },
   );
+  const isSelected = (value: string): boolean =>
+    selectedValues ? selectedValues.includes(value) : value === selectedValue;
   // Every render: the options may have changed, and the first render is when the list appears.
   useIsomorphicLayoutEffect(onRendered);
 
@@ -65,6 +70,7 @@ export function ComboboxPanel({
         role="listbox"
         aria-label={listLabel}
         aria-labelledby={listLabel ? undefined : labelledBy}
+        aria-multiselectable={selectedValues ? true : undefined}
         aria-busy={busy || undefined}
       >
         {options.map((option) => (
@@ -72,12 +78,12 @@ export function ComboboxPanel({
             key={option.value}
             role="option"
             data-value={option.value}
-            aria-selected={option.value === selectedValue}
+            aria-selected={isSelected(option.value)}
             aria-disabled={option.disabled || undefined}
             className="mild-combobox__option"
           >
             {option.label}
-            {option.value === selectedValue && <CheckIcon />}
+            {isSelected(option.value) && <CheckIcon />}
           </div>
         ))}
       </div>

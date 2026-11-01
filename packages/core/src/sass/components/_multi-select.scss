@@ -1,0 +1,120 @@
+// packages/core/src/sass/components/_multi-select.scss
+/// MultiSelect styling: a field of chips plus a text input and a toggle button. The floating list
+/// is the Combobox's (`.mild-combobox__list`, `__option`, `__status`).
+/// @group components
+
+@use "../mixins/motion";
+
+.mild-multi-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--mild-space-10);
+  background-color: var(--mild-background);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  transition: var(--mild-transition-colors), var(--mild-transition-shadow);
+  @include motion.reduced-motion;
+
+  &:hover:not(&--disabled) {
+    border-color: var(--mild-color-accent-soft);
+  }
+
+  &:focus-within {
+    border-color: var(--mild-color-accent);
+    box-shadow: 0 0 0 var(--mild-border-width) var(--mild-color-accent);
+  }
+
+  &--invalid,
+  &--invalid:focus-within {
+    border-color: var(--mild-tone-danger-500);
+  }
+
+  &--invalid:focus-within {
+    box-shadow: 0 0 0 var(--mild-border-width) var(--mild-tone-danger-500);
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--mild-muted);
+  }
+
+  &--sm {
+    min-height: var(--mild-space-8);
+  }
+
+  &--lg {
+    min-height: var(--mild-space-12);
+  }
+
+  &__chips {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--mild-space-1);
+    align-items: center;
+    min-width: 0;
+    padding: var(--mild-space-1) var(--mild-space-2);
+  }
+
+  &__input {
+    flex: 1;
+    min-width: var(--mild-space-16);
+    height: var(--mild-space-7);
+    padding: 0 var(--mild-space-1);
+    font: inherit;
+    font-size: var(--mild-font-size-sm);
+    color: var(--mild-foreground);
+    background: none;
+    border: 0;
+    outline: none;
+
+    &::placeholder {
+      color: var(--mild-muted-foreground);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  &--sm &__input {
+    font-size: var(--mild-font-size-xs);
+  }
+
+  &--lg &__input {
+    font-size: var(--mild-font-size-base);
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    align-self: stretch;
+    width: var(--mild-space-8);
+    padding: 0;
+    color: var(--mild-muted-foreground);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: var(--mild-radius-md);
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    svg {
+      width: var(--mild-space-4);
+      height: var(--mild-space-4);
+      transition: var(--mild-transition-transform);
+      @include motion.reduced-motion;
+    }
+
+    &[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+  }
+}

@@ -55,3 +55,7 @@ export * from "./combobox";
 export * from "./command-palette";
 export * from "./pagination";
 export * from "./virtual-list";
+export * from "./tags-input";
+export * from "./multi-select";
+export * from "./color-picker";
+export * from "./file-upload";

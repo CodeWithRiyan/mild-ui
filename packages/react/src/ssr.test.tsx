@@ -255,6 +255,16 @@ const catalogue: Record<string, React.ReactElement> = {
   CommandPalette: <UI.CommandPalette commands={[{ id: "a", label: "Alpha" }]} defaultOpen />,
   Combobox: <UI.Combobox aria-label="Fruit" options={[{ value: "a", label: "Apple" }]} />,
   CopyButton: <UI.CopyButton value="text" />,
+  MultiSelect: (
+    <UI.MultiSelect
+      aria-label="Fruit"
+      options={[{ value: "a", label: "Apple" }]}
+      defaultValue={["a"]}
+    />
+  ),
+  TagsInput: <UI.TagsInput aria-label="Tags" defaultValue={["a"]} />,
+  ColorPicker: <UI.ColorPicker aria-label="Colour" defaultValue="#336699" />,
+  FileUpload: <UI.FileUpload defaultItems={[{ id: "1", name: "a.png", size: 10 }]} />,
   Portal: (
     <UI.Portal>
       <i>layered</i>

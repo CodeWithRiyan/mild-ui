@@ -11,9 +11,12 @@ import { CalendarState } from '@mild-ui/primitives/calendar';
 import { ClassValue } from 'clsx';
 import { compareSortValues } from '@mild-ui/primitives/data-table';
 import { default as default_2 } from 'react';
+import { FileRejection } from '@mild-ui/primitives/file-upload';
+import { FileRejectionCode } from '@mild-ui/primitives/file-upload';
 import { nextSort } from '@mild-ui/primitives/data-table';
 import * as React_2 from 'react';
 import { sortRows } from '@mild-ui/primitives/data-table';
+import { TokenRejection } from '@mild-ui/primitives/tags';
 import { WeekdayName } from '@mild-ui/primitives/calendar';
 
 // @public
@@ -874,6 +877,45 @@ export interface ColorModeScriptProps extends ColorModeScriptOptions {
 // @public
 export type ColorName = "blue" | "gray" | "red" | "green" | "yellow" | "primary" | "secondary" | "success" | "warning" | "danger" | "error";
 
+// @public
+export const ColorPicker: React_2.ForwardRefExoticComponent<ColorPickerProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface ColorPickerCoreProps {
+    container?: PortalContainer;
+    // (undocumented)
+    defaultOpen?: boolean;
+    defaultValue?: string;
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    invalid?: boolean;
+    labels?: Partial<ColorPickerLabels>;
+    name?: string;
+    // (undocumented)
+    onOpenChange?: (open: boolean) => void;
+    onValueChange?: (value: string) => void;
+    open?: boolean;
+    // (undocumented)
+    size?: Size;
+    swatches?: string[];
+    value?: string;
+}
+
+// @public (undocumented)
+export interface ColorPickerLabels {
+    brightness: string;
+    dialog: string;
+    hex: string;
+    hue: string;
+    saturation: string;
+    swatches: string;
+}
+
+// @public (undocumented)
+export interface ColorPickerProps extends ColorPickerCoreProps, Omit<React_2.HTMLAttributes<HTMLDivElement>, keyof ColorPickerCoreProps | "children" | "defaultValue"> {
+}
+
 // @public (undocumented)
 export type ColorScheme = "primary" | "secondary" | "success" | "warning" | "error" | "info";
 
@@ -1443,6 +1485,84 @@ export interface FieldChildProps {
     // (undocumented)
     required?: boolean;
 }
+
+export { FileRejectionCode }
+
+// @public
+export const FileUpload: React_2.ForwardRefExoticComponent<FileUploadProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface FileUploadCoreProps {
+    accept?: string;
+    defaultItems?: FileUploadItem[];
+    // (undocumented)
+    disabled?: boolean;
+    error?: string;
+    // (undocumented)
+    id?: string;
+    // (undocumented)
+    invalid?: boolean;
+    items?: FileUploadItem[];
+    labels?: Partial<FileUploadLabels>;
+    locale?: string;
+    maxFiles?: number;
+    maxSize?: number;
+    multiple?: boolean;
+    name?: string;
+    onFilesAccepted?: (files: File[], items: FileUploadItem[]) => void;
+    onFilesRejected?: (rejections: FileUploadRejection[]) => void;
+    onItemsChange?: (items: FileUploadItem[]) => void;
+    onRemove?: (item: FileUploadItem) => void;
+    // (undocumented)
+    required?: boolean;
+    // (undocumented)
+    size?: Size;
+}
+
+// @public
+export interface FileUploadItem {
+    error?: string;
+    file?: File;
+    // (undocumented)
+    id: string;
+    // (undocumented)
+    name: string;
+    progress?: number;
+    size: number;
+    status?: FileUploadStatus;
+    // (undocumented)
+    type?: string;
+}
+
+// @public (undocumented)
+export interface FileUploadLabels {
+    browse: string;
+    done: string;
+    dropHint: string;
+    empty: string;
+    rejection: (rejection: FileUploadRejection, rule: FileUploadRule) => string;
+    remove: string;
+}
+
+// @public (undocumented)
+export interface FileUploadProps extends FileUploadCoreProps, Omit<React_2.HTMLAttributes<HTMLDivElement>, keyof FileUploadCoreProps | "children" | "onDrop"> {
+}
+
+// @public (undocumented)
+export type FileUploadRejection = FileRejection<File>;
+
+// @public (undocumented)
+export interface FileUploadRule {
+    // (undocumented)
+    accept?: string;
+    // (undocumented)
+    maxFiles?: number;
+    // (undocumented)
+    maxSize?: number;
+}
+
+// @public (undocumented)
+export type FileUploadStatus = "pending" | "uploading" | "done" | "error";
 
 // @public
 export type FirstDayOfWeek = 0 | 1 | 2 | 3 | 4 | 5 | 6;
@@ -2326,6 +2446,63 @@ export interface MenuSubProps extends Omit<DivProps, "children"> {
 
 // @public
 export function mergeThemes(...themes: Array<Partial<ThemeConfig>>): ThemeConfig;
+
+// @public
+export const MultiSelect: React_2.ForwardRefExoticComponent<MultiSelectProps & React_2.RefAttributes<HTMLInputElement>>;
+
+// @public (undocumented)
+export interface MultiSelectCoreProps extends MultiSelectStateProps {
+    container?: PortalContainer;
+    emptyMessage?: string;
+    errorMessage?: string;
+    formatResultCount?: (count: number) => string;
+    // (undocumented)
+    id?: string;
+    invalid?: boolean;
+    listLabel?: string;
+    loadingMessage?: string;
+    name?: string;
+    // (undocumented)
+    placeholder?: string;
+    removeLabel?: string;
+    // (undocumented)
+    required?: boolean;
+    // (undocumented)
+    size?: Size;
+    toggleLabel?: string;
+}
+
+// @public (undocumented)
+export type MultiSelectOption = ComboboxOption;
+
+// @public (undocumented)
+export interface MultiSelectProps extends MultiSelectCoreProps, Omit<React_2.InputHTMLAttributes<HTMLInputElement>, keyof MultiSelectCoreProps | "onChange" | "type" | "role" | "children" | "value"> {
+    className?: string;
+}
+
+// @public (undocumented)
+export interface MultiSelectStateProps {
+    closeOnSelect?: boolean;
+    // (undocumented)
+    defaultInputValue?: string;
+    // (undocumented)
+    defaultOpen?: boolean;
+    defaultValue?: string[];
+    // (undocumented)
+    disabled?: boolean;
+    error?: boolean;
+    filter?: ComboboxStateProps["filter"];
+    inputValue?: string;
+    loading?: boolean;
+    max?: number;
+    onInputChange?: (inputValue: string) => void;
+    // (undocumented)
+    onOpenChange?: (open: boolean) => void;
+    onValueChange?: (value: string[]) => void;
+    open?: boolean;
+    options: readonly MultiSelectOption[];
+    value?: string[];
+}
 
 export { nextSort }
 
@@ -3520,6 +3697,57 @@ export interface TagProps extends TagCoreProps, React_2.HTMLAttributes<HTMLSpanE
 }
 
 // @public
+export const TagsInput: React_2.ForwardRefExoticComponent<TagsInputProps & React_2.RefAttributes<HTMLInputElement>>;
+
+// @public (undocumented)
+export interface TagsInputCoreProps {
+    addOnBlur?: boolean;
+    allowDuplicates?: boolean;
+    defaultValue?: string[];
+    // (undocumented)
+    disabled?: boolean;
+    formatAnnouncement?: (event: TagsInputEvent) => string;
+    // (undocumented)
+    id?: string;
+    // (undocumented)
+    invalid?: boolean;
+    max?: number;
+    name?: string;
+    onTokenRejected?: (rejections: TokenRejection[]) => void;
+    onValueChange?: (value: string[]) => void;
+    // (undocumented)
+    placeholder?: string;
+    // (undocumented)
+    readOnly?: boolean;
+    removeLabel?: string;
+    // (undocumented)
+    required?: boolean;
+    separators?: string[];
+    // (undocumented)
+    size?: Size;
+    validate?: (token: string) => boolean;
+    value?: string[];
+}
+
+// @public
+export type TagsInputEvent = {
+    type: "added";
+    token: string;
+} | {
+    type: "removed";
+    token: string;
+} | {
+    type: "rejected";
+    token: string;
+    reason: TokenRejection["reason"];
+};
+
+// @public (undocumented)
+export interface TagsInputProps extends TagsInputCoreProps, Omit<React_2.InputHTMLAttributes<HTMLInputElement>, keyof TagsInputCoreProps | "onChange" | "type" | "children" | "size"> {
+    className?: string;
+}
+
+// @public
 const Text_2: PolymorphicComponent<"span", TextOwnProps>;
 export { Text_2 as Text }
 
@@ -3868,6 +4096,8 @@ export type ToggleSize = Exclude<Size, "xs" | "xl">;
 
 // @public (undocumented)
 export type ToggleVariant = "ghost" | "outline";
+
+export { TokenRejection }
 
 // @public
 export function Tooltip(input: TooltipProps): React_2.ReactElement;

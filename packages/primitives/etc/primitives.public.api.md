@@ -37,6 +37,24 @@ function addDays(value: CalendarDay, amount: number): CalendarDay;
 // @public
 function addMonths(value: CalendarDay, amount: number): CalendarDay;
 
+// @public
+function addTokens(values: readonly string[], incoming: readonly string[], options?: AddTokensOptions): AddTokensResult;
+
+// @public (undocumented)
+interface AddTokensOptions {
+    allowDuplicates?: boolean;
+    max?: number;
+    validate?: (token: string) => boolean;
+}
+
+// @public (undocumented)
+interface AddTokensResult {
+    // (undocumented)
+    rejected: TokenRejection[];
+    // (undocumented)
+    values: string[];
+}
+
 // @public (undocumented)
 function addYears(value: CalendarDay, amount: number): CalendarDay;
 
@@ -274,6 +292,20 @@ function clampPage(page: number, pageCount: number): number;
 
 // @public (undocumented)
 function clampTime(value: TimeValue, min?: TimeValue | null, max?: TimeValue | null): TimeValue;
+
+declare namespace color {
+    export {
+        parseHex,
+        rgbToHex,
+        normalizeHex,
+        rgbToHsv,
+        hsvToRgb,
+        hexToHsv,
+        hsvToHex,
+        Rgb,
+        Hsv
+    }
+}
 
 // @public
 const COLUMN_RESIZE_STEP = 16;
@@ -600,6 +632,56 @@ interface FieldOptions {
     label?: HTMLElement | null;
 }
 
+// @public
+interface FileLike {
+    // (undocumented)
+    name: string;
+    // (undocumented)
+    size: number;
+    // (undocumented)
+    type: string;
+}
+
+// @public (undocumented)
+interface FileRejection<T extends FileLike = FileLike> {
+    // (undocumented)
+    code: FileRejectionCode;
+    // (undocumented)
+    file: T;
+}
+
+// @public (undocumented)
+type FileRejectionCode = "type" | "size" | "count";
+
+// @public (undocumented)
+interface FileRule {
+    accept?: string;
+    maxFiles?: number;
+    maxSize?: number;
+    multiple?: boolean;
+}
+
+declare namespace fileUpload {
+    export {
+        matchesAccept,
+        validateFiles,
+        formatFileSize,
+        FileLike,
+        FileRule,
+        FileRejectionCode,
+        FileRejection,
+        FileValidation
+    }
+}
+
+// @public (undocumented)
+interface FileValidation<T extends FileLike = FileLike> {
+    // (undocumented)
+    accepted: T[];
+    // (undocumented)
+    rejected: FileRejection<T>[];
+}
+
 // @public (undocumented)
 interface FilterableOption {
     // (undocumented)
@@ -625,6 +707,9 @@ interface FocusContext {
 
 // @public
 function formatDate(value: Date, locale: string, options?: DateFormatOptions): string;
+
+// @public
+function formatFileSize(bytes: number, locale?: string): string;
 
 // @public (undocumented)
 function formatIsoDay(value: CalendarDay): string;
@@ -652,6 +737,9 @@ function getPaginationItems(input: PaginationInput): PaginationItem[];
 
 // @public
 function groupCommands<T extends CommandItem>(commands: readonly T[]): CommandGroup<T>[];
+
+// @public (undocumented)
+function hexToHsv(text: string): Hsv | null;
 
 // @public (undocumented)
 interface HotkeyInstance {
@@ -685,6 +773,22 @@ interface HoverIntentOptions {
     // (undocumented)
     trigger: HTMLElement;
 }
+
+// @public (undocumented)
+interface Hsv {
+    // (undocumented)
+    h: number;
+    // (undocumented)
+    s: number;
+    // (undocumented)
+    v: number;
+}
+
+// @public (undocumented)
+function hsvToHex(hsv: Hsv): string;
+
+// @public (undocumented)
+function hsvToRgb(input: Hsv): Rgb;
 
 declare namespace i18n {
     export {
@@ -755,6 +859,9 @@ interface ListboxOptions {
     value?: string | null;
 }
 
+// @public
+function matchesAccept(file: FileLike, accept: string | undefined): boolean;
+
 declare namespace menu {
     export {
         createMenu,
@@ -790,6 +897,9 @@ function nextFocusDay(from: CalendarDay, key: string, shift: boolean, context: F
 
 // @public
 function nextSort(current: SortState | null | undefined, key: string): SortState;
+
+// @public
+function normalizeHex(text: string): string | null;
 
 // @public (undocumented)
 interface NumberDraftRules {
@@ -922,6 +1032,9 @@ type PaginationItem = {
     type: "ellipsis";
     key: "start" | "end";
 };
+
+// @public
+function parseHex(text: string): Rgb | null;
 
 // @public
 function parseIsoDay(text: string): CalendarDay | null;
@@ -1097,6 +1210,12 @@ interface RadioGroupOptions {
     value?: string | null;
 }
 
+// @public
+function removeLastToken(values: readonly string[]): string[];
+
+// @public
+function removeTokenAt(values: readonly string[], index: number): string[];
+
 // @public (undocumented)
 interface ResizableColumn {
     // (undocumented)
@@ -1114,6 +1233,22 @@ function resolveColumnWidth(column: ResizableColumn, stored?: number): number;
 
 // @public
 function resolvePortalContainer(target?: PortalTarget): HTMLElement;
+
+// @public
+interface Rgb {
+    // (undocumented)
+    b: number;
+    // (undocumented)
+    g: number;
+    // (undocumented)
+    r: number;
+}
+
+// @public
+function rgbToHex(input: Rgb): string;
+
+// @public (undocumented)
+function rgbToHsv(input: Rgb): Hsv;
 
 // @public
 function selectionState(keys: readonly string[], selected: readonly string[]): {
@@ -1194,6 +1329,9 @@ interface SortState {
     key: string;
 }
 
+// @public
+function splitTokens(text: string, separators: readonly string[]): string[];
+
 // @public (undocumented)
 function startOfWeek(value: CalendarDay, firstDay: WeekdayIndex): CalendarDay;
 
@@ -1253,6 +1391,38 @@ interface TabsOptions {
     onChange?: (value: string) => void;
     orientation?: "horizontal" | "vertical";
     value?: string | null;
+}
+
+declare namespace tags {
+    export {
+        splitTokens,
+        addTokens,
+        removeLastToken,
+        removeTokenAt,
+        toggleToken,
+        tagsKeyAction,
+        TokenRejectionReason,
+        TokenRejection,
+        AddTokensOptions,
+        AddTokensResult,
+        TagsKeyAction,
+        TagsKeyContext
+    }
+}
+
+// @public (undocumented)
+type TagsKeyAction = "commit" | "remove-last" | "none";
+
+// @public
+function tagsKeyAction(input: TagsKeyContext, separators: readonly string[]): TagsKeyAction;
+
+// @public (undocumented)
+interface TagsKeyContext {
+    hasTokens: boolean;
+    isComposing?: boolean;
+    // (undocumented)
+    key: string;
+    text: string;
 }
 
 declare namespace time {
@@ -1375,6 +1545,20 @@ interface ToggleGroupOptions {
 // @public
 function toggleKey(selected: readonly string[], key: string, checked: boolean): string[];
 
+// @public
+function toggleToken(values: readonly string[], token: string, max?: number): string[];
+
+// @public (undocumented)
+interface TokenRejection {
+    // (undocumented)
+    reason: TokenRejectionReason;
+    // (undocumented)
+    token: string;
+}
+
+// @public
+type TokenRejectionReason = "duplicate" | "max" | "invalid";
+
 declare namespace tooltip {
     export {
         createTooltip,
@@ -1427,6 +1611,9 @@ interface TypedSegment {
 
 // @public
 function usesHour12(locale: string): boolean;
+
+// @public
+function validateFiles<T extends FileLike>(files: readonly T[], rule?: FileRule, existingCount?: number): FileValidation<T>;
 
 declare namespace virtualList {
     export {

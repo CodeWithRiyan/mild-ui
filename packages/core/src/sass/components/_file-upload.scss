@@ -1,0 +1,200 @@
+// packages/core/src/sass/components/_file-upload.scss
+/// FileUpload styling: a drop area with a browse button, rejection messages and a list of files
+/// with per-file progress.
+/// @group components
+///
+/// DOM contract:
+///   .mild-file-upload                   root; --sm/md/lg, --dragging, --disabled, --invalid
+///     .mild-file-upload__dropzone       drop target: hint, button, constraints
+///     .mild-file-upload__errors         role="alert" region of messages
+///     .mild-file-upload__empty | __list > __item (--pending/uploading/done/error)
+
+@use "../mixins/component-base" as base;
+@use "../mixins/motion";
+
+.mild-file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mild-space-3);
+  width: 100%;
+  font-size: var(--mild-font-size-sm);
+
+  &--sm {
+    font-size: var(--mild-font-size-xs);
+  }
+
+  &--lg {
+    font-size: var(--mild-font-size-base);
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.mild-file-upload__dropzone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mild-space-2);
+  align-items: center;
+  justify-content: center;
+  padding: var(--mild-space-6) var(--mild-space-4);
+  color: var(--mild-muted-foreground);
+  text-align: center;
+  background-color: var(--mild-background);
+  border: calc(var(--mild-border-width) * 2) dashed var(--mild-border);
+  border-radius: var(--mild-radius-lg);
+  transition: var(--mild-transition-colors);
+  @include motion.reduced-motion;
+
+  .mild-file-upload--dragging & {
+    background-color: var(--mild-color-accent-subtle);
+    border-color: var(--mild-color-accent);
+  }
+
+  .mild-file-upload--invalid & {
+    border-color: var(--mild-tone-danger-500);
+  }
+}
+
+.mild-file-upload__hint {
+  color: var(--mild-muted-foreground);
+}
+
+.mild-file-upload__constraints {
+  flex-basis: 100%;
+  font-size: var(--mild-font-size-xs);
+}
+
+.mild-file-upload__button {
+  @include base.component-base;
+  @include base.focus-ring;
+  @include base.interactive-transitions;
+  height: var(--mild-space-8);
+  padding: 0 var(--mild-space-3);
+  font-weight: var(--mild-font-weight-medium);
+  color: var(--mild-foreground);
+  background-color: var(--mild-background);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+
+  &:hover:not(:disabled) {
+    background-color: var(--mild-muted);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mild-file-upload__errors:empty {
+  display: none;
+}
+
+.mild-file-upload__error {
+  margin: 0;
+  color: var(--mild-tone-danger-600);
+}
+
+.mild-file-upload__empty {
+  margin: 0;
+  color: var(--mild-muted-foreground);
+  text-align: center;
+}
+
+.mild-file-upload__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mild-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mild-file-upload__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--mild-space-2);
+  align-items: center;
+  padding: var(--mild-space-2) var(--mild-space-3);
+  background-color: var(--mild-background);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+
+  &--error {
+    border-color: var(--mild-tone-danger-500);
+  }
+
+  // The progress bar spans the row under the file's details.
+  > .mild-progress-field {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.mild-file-upload__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mild-space-2);
+  align-items: baseline;
+  min-width: 0;
+}
+
+.mild-file-upload__name {
+  overflow: hidden;
+  font-weight: var(--mild-font-weight-medium);
+  color: var(--mild-foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mild-file-upload__size {
+  color: var(--mild-muted-foreground);
+}
+
+.mild-file-upload__status {
+  display: inline-flex;
+  gap: var(--mild-space-1);
+  align-items: center;
+
+  svg {
+    width: var(--mild-space-4);
+    height: var(--mild-space-4);
+  }
+
+  &--done {
+    color: var(--mild-tone-success-700);
+  }
+
+  &--error {
+    color: var(--mild-tone-danger-600);
+  }
+}
+
+.mild-file-upload__remove {
+  @include base.component-base;
+  @include base.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mild-space-6);
+  height: var(--mild-space-6);
+  padding: 0;
+  color: var(--mild-muted-foreground);
+  border-radius: var(--mild-radius-sm);
+
+  &:hover:not(:disabled) {
+    color: var(--mild-foreground);
+    background-color: var(--mild-muted);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: var(--mild-space-3-5);
+    height: var(--mild-space-3-5);
+  }
+}

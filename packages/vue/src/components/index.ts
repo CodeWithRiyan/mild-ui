@@ -73,3 +73,7 @@ export * from "./Combobox";
 export * from "./CopyButton";
 export * from "./Pagination";
 export * from "./VirtualList";
+export * from "./MultiSelect";
+export * from "./TagsInput";
+export * from "./ColorPicker";
+export * from "./FileUpload";
