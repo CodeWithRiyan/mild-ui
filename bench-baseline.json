@@ -1,11 +1,16 @@
 {
-  "src/data-table.bench.ts > data table at 10,000 rows > sortRows by name x 10,000": 51.39495419999996,
-  "src/data-table.bench.ts > data table at 10,000 rows > sortRows by age x 10,000": 3.8225350229007455,
-  "src/data-table.bench.ts > data table at 10,000 rows > computeVirtualWindow x 10,000 scroll positions": 0.18093052618273647,
-  "src/i18n.bench.ts > i18n at 10,000 items > formatDate x 10,000 (id-ID)": 21.234967999999974,
-  "src/i18n.bench.ts > i18n at 10,000 items > formatNumber x 10,000 (en-US)": 10.900717434782623,
-  "src/components/DataTable/DataTable.bench.tsx > DataTable and VirtualList at 10,000 rows > DataTable virtualized initial render, 10,000 rows": 12.839330268292676,
-  "src/components/DataTable/DataTable.bench.tsx > DataTable and VirtualList at 10,000 rows > VirtualList initial render, 10,000 items": 2.419712545893714,
-  "src/components/DataTable/DataTable.bench.ts > DataTable and VirtualList at 10,000 rows > DataTable virtualized initial render, 10,000 rows": 25.244518800000037,
-  "src/components/DataTable/DataTable.bench.ts > DataTable and VirtualList at 10,000 rows > VirtualList initial render, 10,000 items": 2.642254458333321
+  "src/data-table.bench.ts > data table at 10,000 rows > sortRows by name x 10,000": 31.144348058823525,
+  "src/data-table.bench.ts > data table at 10,000 rows > sortRows by age x 10,000": 2.5481247969543173,
+  "src/data-table.bench.ts > data table at 10,000 rows > computeVirtualWindow x 10,000 scroll positions": 0.15182704887674028,
+  "src/i18n.bench.ts > i18n at 10,000 items > formatDate x 10,000 (id-ID)": 14.054202472222222,
+  "src/i18n.bench.ts > i18n at 10,000 items > formatNumber x 10,000 (en-US)": 7.387242147058811,
+  "src/tree.bench.ts > tree at 10,000 rows > flattenTree, everything expanded": 0.5237241147028163,
+  "src/tree.bench.ts > tree at 10,000 rows > flattenTree, only the roots open": 0.08176742681929687,
+  "src/tree.bench.ts > tree at 10,000 rows > computeVirtualWindow x 10,000 scroll positions": 0.16118158459555396,
+  "src/components/DataTable/DataTable.bench.tsx > DataTable and VirtualList at 10,000 rows > DataTable virtualized initial render, 10,000 rows": 7.379045367647048,
+  "src/components/DataTable/DataTable.bench.tsx > DataTable and VirtualList at 10,000 rows > VirtualList initial render, 10,000 items": 1.315457540682416,
+  "src/components/TreeView/TreeView.bench.tsx > TreeView at 10,000 rows > TreeView virtualized initial render, 10,000 rows": 5.121277285714267,
+  "src/components/DataTable/DataTable.bench.ts > DataTable and VirtualList at 10,000 rows > DataTable virtualized initial render, 10,000 rows": 16.19098522580646,
+  "src/components/DataTable/DataTable.bench.ts > DataTable and VirtualList at 10,000 rows > VirtualList initial render, 10,000 items": 2.034564548780505,
+  "src/components/TreeView/TreeView.bench.ts > TreeView at 10,000 rows > TreeView virtualized initial render, 10,000 rows": 6.44958062820512
 }

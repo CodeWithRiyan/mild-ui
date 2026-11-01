@@ -112,6 +112,22 @@
       "types": "./dist/virtual-list.d.ts",
       "default": "./dist/virtual-list.js"
     },
+    "./stepper": {
+      "types": "./dist/stepper.d.ts",
+      "default": "./dist/stepper.js"
+    },
+    "./tree": {
+      "types": "./dist/tree.d.ts",
+      "default": "./dist/tree.js"
+    },
+    "./transfer-list": {
+      "types": "./dist/transfer-list.d.ts",
+      "default": "./dist/transfer-list.js"
+    },
+    "./carousel": {
+      "types": "./dist/carousel.d.ts",
+      "default": "./dist/carousel.js"
+    },
     "./time": {
       "types": "./dist/time.d.ts",
       "default": "./dist/time.js"

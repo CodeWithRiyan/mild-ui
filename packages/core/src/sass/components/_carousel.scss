@@ -1,0 +1,156 @@
+// packages/core/src/sass/components/_carousel.scss
+/// Carousel component styling
+/// @group components
+///
+/// DOM contract:
+///   section.mild-carousel                  --sm|--md|--lg; [aria-roledescription=carousel]; [aria-busy] while loading
+///     .mild-carousel__controls             pause, previous and next buttons
+///       button.mild-carousel__control
+///     .mild-carousel__viewport             [aria-live]
+///       .mild-carousel__slide              [hidden] unless current
+///     .mild-carousel__indicators           [role=tablist]
+///       button.mild-carousel__indicator    [role=tab] [aria-selected]
+///     .mild-carousel__message              empty and error text
+
+@use "sass:map";
+@use "../mixins/component-base" as base;
+@use "../mixins/motion";
+
+$carousel-sizes: (
+  "sm": (
+    "control": var(--mild-space-6),
+    "font": var(--mild-font-size-xs),
+  ),
+  "md": (
+    "control": var(--mild-space-8),
+    "font": var(--mild-font-size-sm),
+  ),
+  "lg": (
+    "control": var(--mild-space-10),
+    "font": var(--mild-font-size-base),
+  ),
+);
+
+.mild-carousel {
+  --mild-carousel-control: #{map.get(map.get($carousel-sizes, "md"), "control")};
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mild-space-3);
+  font-size: map.get(map.get($carousel-sizes, "md"), "font");
+  color: var(--mild-foreground);
+
+  &[aria-busy="true"] {
+    align-items: center;
+    justify-content: center;
+    padding: var(--mild-space-8);
+  }
+
+  @each $name, $spec in $carousel-sizes {
+    &--#{$name} {
+      --mild-carousel-control: #{map.get($spec, "control")};
+
+      font-size: map.get($spec, "font");
+    }
+  }
+}
+
+.mild-carousel__controls {
+  display: flex;
+  gap: var(--mild-space-2);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.mild-carousel__control {
+  @include base.component-base;
+  @include base.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mild-carousel-control);
+  height: var(--mild-carousel-control);
+  padding: 0;
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-full);
+  background-color: var(--mild-background);
+  color: inherit;
+  transition: var(--mild-transition-colors);
+  @include motion.reduced-motion;
+
+  &:hover:not(:disabled) {
+    background-color: var(--mild-accent);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+.mild-carousel__viewport {
+  overflow: hidden;
+  border-radius: var(--mild-radius-lg);
+}
+
+.mild-carousel__slide {
+  box-sizing: border-box;
+  animation: mild-fade-in var(--mild-duration-200) var(--mild-easing-out);
+  @include motion.reduced-motion;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.mild-carousel__indicators {
+  display: flex;
+  gap: var(--mild-space-2);
+  align-items: center;
+  justify-content: center;
+}
+
+.mild-carousel__indicator {
+  @include base.component-base;
+  @include base.focus-ring;
+  width: var(--mild-space-3);
+  height: var(--mild-space-3);
+  padding: 0;
+  border: var(--mild-border-width) solid var(--mild-color-accent);
+  border-radius: var(--mild-radius-full);
+  background-color: transparent;
+  transition: var(--mild-transition-colors);
+  @include motion.reduced-motion;
+
+  &[aria-selected="true"] {
+    background-color: var(--mild-color-accent);
+  }
+}
+
+.mild-carousel__message {
+  margin: 0;
+  color: var(--mild-muted-foreground);
+
+  &[role="alert"] {
+    display: flex;
+    gap: var(--mild-space-3);
+    align-items: center;
+    color: var(--mild-tone-danger-700);
+  }
+}
+
+.mild-carousel__retry {
+  @include base.component-base;
+  @include base.focus-ring;
+  padding: var(--mild-space-1) var(--mild-space-3);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  background-color: transparent;
+  color: var(--mild-foreground);
+}

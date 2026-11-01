@@ -92,6 +92,16 @@ const catalogue: Record<string, React.ReactElement> = {
   VirtualList: (
     <UI.VirtualList aria-label="rows" items={["a", "b", "c"]} renderItem={(item) => item} />
   ),
+  Stepper: <UI.Stepper steps={[{ label: "One" }, { label: "Two" }]} defaultStep={1} />,
+  TreeView: (
+    <UI.TreeView
+      label="Files"
+      nodes={[{ id: "a", label: "A", children: [{ id: "b", label: "B" }] }]}
+      defaultExpanded={["a"]}
+    />
+  ),
+  TransferList: <UI.TransferList items={[{ id: "a", label: "A" }]} defaultValue={["a"]} />,
+  Carousel: <UI.Carousel items={["One", "Two"]} autoplay />,
   Calendar: <UI.Calendar defaultValue={new Date(2024, 2, 9)} today={new Date(2024, 2, 13)} />,
   DatePicker: <UI.DatePicker aria-label="date" defaultValue={new Date(2024, 2, 9)} name="date" />,
   DateRangePicker: (

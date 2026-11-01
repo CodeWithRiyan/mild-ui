@@ -59,6 +59,23 @@ interface AddTokensResult {
 function addYears(value: CalendarDay, amount: number): CalendarDay;
 
 // @public
+function applyTreeAction(action: TreeAction, rows: readonly FlatTreeRow[], state: TreeState): TreeStateChange;
+
+// @public (undocumented)
+interface AutoplayState {
+    // (undocumented)
+    autoplay: boolean;
+    // (undocumented)
+    count: number;
+    focused?: boolean;
+    // (undocumented)
+    hovered?: boolean;
+    paused?: boolean;
+    // (undocumented)
+    reducedMotion?: boolean;
+}
+
+// @public
 function buildMonthGrid(year: number, month: number, firstDay: WeekdayIndex): CalendarDay[][];
 
 declare namespace calendar {
@@ -250,6 +267,23 @@ interface CalendarState {
     today: CalendarDay;
 }
 
+// @public (undocumented)
+function canNavigateTo(target: number, current: number, rules: NavigationRules): boolean;
+
+declare namespace carousel {
+    export {
+        clampIndex,
+        nextIndex,
+        previousIndex,
+        shouldAutoplay,
+        prefersReducedMotion,
+        indicatorTarget,
+        describeSlide,
+        DEFAULT_INTERVAL,
+        AutoplayState
+    }
+}
+
 declare namespace checkbox {
     export {
         createCheckbox,
@@ -288,7 +322,13 @@ function clampColumnWidth(width: number, range: WidthRange): number;
 function clampDay(value: CalendarDay, min?: CalendarDay | null, max?: CalendarDay | null): CalendarDay;
 
 // @public
+function clampIndex(index: number, count: number): number;
+
+// @public
 function clampPage(page: number, pageCount: number): number;
+
+// @public
+function clampStep(step: number, count: number): number;
 
 // @public (undocumented)
 function clampTime(value: TimeValue, min?: TimeValue | null, max?: TimeValue | null): TimeValue;
@@ -489,6 +529,11 @@ function createToggleGroup(options: ToggleGroupOptions): ToggleGroupInstance;
 // @public (undocumented)
 function createTooltip(options: TooltipOptions): TooltipInstance;
 
+// @public
+function createTypeahead(now?: () => number): {
+    push: (key: string) => string;
+};
+
 declare namespace dataTable {
     export {
         compareSortValues,
@@ -544,6 +589,9 @@ const DEFAULT_BOUNDARIES = 1;
 const DEFAULT_COLUMN_WIDTH = 160;
 
 // @public
+const DEFAULT_INTERVAL = 5000;
+
+// @public
 const DEFAULT_MIN_COLUMN_WIDTH = 48;
 
 // @public
@@ -556,7 +604,13 @@ const DEFAULT_SIBLINGS = 1;
 function describePage(page: number, pageCount: number): string;
 
 // @public
+function describeSlide(index: number, count: number): string;
+
+// @public
 function describeSort(header: string, direction: SortDirection): string;
+
+// @public
+function describeStep(index: number, count: number, label: string): string;
 
 declare namespace dialog {
     export {
@@ -692,10 +746,41 @@ interface FilterableOption {
 function filterCommands<T extends CommandItem>(commands: readonly T[], query: string): T[];
 
 // @public
+function filterItems<T extends TransferItem>(items: readonly T[], query: string): T[];
+
+// @public
 function filterOptions<T extends FilterableOption>(options: readonly T[], query: string): T[];
 
 // @public
+function findTypeaheadMatch(rows: readonly FlatTreeRow[], index: number, query: string): number;
+
+// @public
 function firstDayOfWeek(locale: string): WeekdayIndex_2;
+
+// @public
+function flattenTree<T extends TreeNodeLike>(nodes: readonly T[], expandedIds: readonly string[]): FlatTreeRow<T>[];
+
+// @public (undocumented)
+interface FlatTreeRow<T extends TreeNodeLike = TreeNodeLike> {
+    // (undocumented)
+    disabled: boolean;
+    // (undocumented)
+    expanded: boolean;
+    // (undocumented)
+    hasChildren: boolean;
+    // (undocumented)
+    id: string;
+    // (undocumented)
+    label: string;
+    level: number;
+    // (undocumented)
+    node: T;
+    // (undocumented)
+    parentId: string | null;
+    posInSet: number;
+    // (undocumented)
+    setSize: number;
+}
 
 // @public (undocumented)
 interface FocusContext {
@@ -734,6 +819,9 @@ function getPageCount(total: number, pageSize: number): number;
 
 // @public
 function getPaginationItems(input: PaginationInput): PaginationItem[];
+
+// @public (undocumented)
+function getStepStatus(index: number, current: number, errorSteps?: readonly number[]): StepStatus;
 
 // @public
 function groupCommands<T extends CommandItem>(commands: readonly T[]): CommandGroup<T>[];
@@ -808,6 +896,9 @@ declare namespace i18n {
 }
 
 // @public
+function indicatorTarget(key: string, index: number, count: number, rtl?: boolean): number | null;
+
+// @public
 function initialFocusTarget(container: HTMLElement): HTMLElement | null;
 
 // @public
@@ -818,6 +909,14 @@ function isNumberDraft(text: string, locale: string, rules?: NumberDraftRules): 
 
 // @public (undocumented)
 function isSameDay(a: CalendarDay | null | undefined, b: CalendarDay | null | undefined): boolean;
+
+// @public
+function isTypeaheadKey(event: {
+    key: string;
+    ctrlKey: boolean;
+    metaKey: boolean;
+    altKey: boolean;
+}): boolean;
 
 // @public
 function jumpSegment(value: TimeValue | null, segment: TimeSegment, edge: "start" | "end", config: TimeConfig): TimeValue;
@@ -893,7 +992,22 @@ interface MenuOptions {
 function monthLabel(value: CalendarDay, locale: string): string;
 
 // @public
+function moveIds(items: readonly TransferItem[], targetIds: readonly string[], ids: readonly string[], direction: TransferDirection): string[];
+
+// @public (undocumented)
+interface NavigationRules {
+    // (undocumented)
+    count: number;
+    // (undocumented)
+    disabledSteps?: readonly number[];
+    linear?: boolean;
+}
+
+// @public
 function nextFocusDay(from: CalendarDay, key: string, shift: boolean, context: FocusContext): CalendarDay | null;
+
+// @public (undocumented)
+function nextIndex(index: number, count: number, loop: boolean): number;
 
 // @public
 function nextSort(current: SortState | null | undefined, key: string): SortState;
@@ -1185,6 +1299,12 @@ interface PositionerResult {
 // @public (undocumented)
 type PositionerSide = "top" | "bottom" | "left" | "right";
 
+// @public
+function prefersReducedMotion(): boolean;
+
+// @public (undocumented)
+function previousIndex(index: number, count: number, loop: boolean): number;
+
 declare namespace radioGroup {
     export {
         createRadioGroup,
@@ -1251,6 +1371,9 @@ function rgbToHex(input: Rgb): string;
 function rgbToHsv(input: Rgb): Hsv;
 
 // @public
+function selectableIds(items: readonly TransferItem[]): string[];
+
+// @public
 function selectionState(keys: readonly string[], selected: readonly string[]): {
     all: boolean;
     some: boolean;
@@ -1258,6 +1381,12 @@ function selectionState(keys: readonly string[], selected: readonly string[]): {
 
 // @public (undocumented)
 function setPeriod(value: TimeValue, period: DayPeriod): TimeValue;
+
+// @public (undocumented)
+function shouldAutoplay(state: AutoplayState): boolean;
+
+// @public
+function siblingIds(rows: readonly FlatTreeRow[], id: string): string[];
 
 declare namespace slider {
     export {
@@ -1329,14 +1458,34 @@ interface SortState {
     key: string;
 }
 
+// @public (undocumented)
+function splitItems<T extends TransferItem>(items: readonly T[], targetIds: readonly string[]): {
+    source: T[];
+    target: T[];
+};
+
 // @public
 function splitTokens(text: string, separators: readonly string[]): string[];
 
 // @public (undocumented)
 function startOfWeek(value: CalendarDay, firstDay: WeekdayIndex): CalendarDay;
 
+declare namespace stepper {
+    export {
+        clampStep,
+        getStepStatus,
+        canNavigateTo,
+        describeStep,
+        StepStatus,
+        NavigationRules
+    }
+}
+
 // @public
 function stepSegment(value: TimeValue | null, segment: TimeSegment, direction: 1 | -1, config: TimeConfig, large?: boolean): TimeValue;
+
+// @public
+type StepStatus = "complete" | "current" | "upcoming" | "error";
 
 declare namespace switch {
     export {
@@ -1542,6 +1691,12 @@ interface ToggleGroupOptions {
     value?: string[];
 }
 
+// @public (undocumented)
+function toggleId(ids: readonly string[], id: string): string[];
+
+// @public (undocumented)
+function toggleId_2(selected: readonly string[], id: string): string[];
+
 // @public
 function toggleKey(selected: readonly string[], key: string, checked: boolean): string[];
 
@@ -1591,12 +1746,110 @@ interface TooltipOptions {
 // @public (undocumented)
 function toTimeValue(date: Date): TimeValue;
 
+// @public (undocumented)
+type TransferDirection = "toTarget" | "toSource";
+
+// @public
+interface TransferItem {
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    id: string;
+    // (undocumented)
+    label: string;
+}
+
+declare namespace transferList {
+    export {
+        splitItems,
+        selectableIds,
+        moveIds,
+        toggleId_2 as toggleId,
+        filterItems,
+        TransferItem,
+        TransferDirection
+    }
+}
+
 // @public
 function trapTabKey(event: {
     key: string;
     shiftKey: boolean;
     preventDefault: () => void;
 }, container: HTMLElement): boolean;
+
+declare namespace tree {
+    export {
+        flattenTree,
+        treeKeyAction,
+        siblingIds,
+        findTypeaheadMatch,
+        toggleId,
+        applyTreeAction,
+        createTypeahead,
+        isTypeaheadKey,
+        TreeNodeLike,
+        FlatTreeRow,
+        TreeAction,
+        TreeState,
+        TreeStateChange,
+        TYPEAHEAD_TIMEOUT
+    }
+}
+
+// @public (undocumented)
+type TreeAction = {
+    type: "focus";
+    index: number;
+} | {
+    type: "expand";
+    id: string;
+} | {
+    type: "collapse";
+    id: string;
+} | {
+    type: "select";
+    id: string;
+} | {
+    type: "expandSiblings";
+    id: string;
+};
+
+// @public
+function treeKeyAction(key: string, rows: readonly FlatTreeRow[], index: number): TreeAction | null;
+
+// @public
+interface TreeNodeLike {
+    // (undocumented)
+    children?: readonly TreeNodeLike[];
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    id: string;
+    // (undocumented)
+    label: string;
+}
+
+// @public (undocumented)
+interface TreeState {
+    // (undocumented)
+    expanded: readonly string[];
+    multiple: boolean;
+    // (undocumented)
+    selected: readonly string[];
+}
+
+// @public (undocumented)
+interface TreeStateChange {
+    // (undocumented)
+    expanded: string[];
+    focusId: string | null;
+    // (undocumented)
+    selected: string[];
+}
+
+// @public
+const TYPEAHEAD_TIMEOUT = 500;
 
 // @public
 function typeDigit(value: TimeValue | null, buffer: string, segment: TimeSegment, key: string, config: TimeConfig): TypedSegment;

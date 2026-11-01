@@ -56,6 +56,7 @@ describe("primitive isolation", () => {
       [
         "accordion.ts",
         "calendar.ts",
+        "carousel.ts",
         "checkbox.ts",
         "color.ts",
         "combobox.ts",
@@ -76,6 +77,7 @@ describe("primitive isolation", () => {
         "positioner.ts",
         "radio-group.ts",
         "slider.ts",
+        "stepper.ts",
         "switch.ts",
         "tabs.ts",
         "tags.ts",
@@ -83,6 +85,8 @@ describe("primitive isolation", () => {
         "toast.ts",
         "toggle-group.ts",
         "tooltip.ts",
+        "transfer-list.ts",
+        "tree.ts",
         "virtual-list.ts",
       ].sort(),
     );

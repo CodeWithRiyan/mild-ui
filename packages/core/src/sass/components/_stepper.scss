@@ -1,0 +1,220 @@
+// packages/core/src/sass/components/_stepper.scss
+/// Stepper component styling
+/// @group components
+///
+/// DOM contract:
+///   .mild-stepper                          --sm|--md|--lg, --horizontal|--vertical; [aria-busy] while loading
+///     ol.mild-stepper__list
+///       li.mild-stepper__step              --complete|--current|--upcoming|--error; [aria-current="step"]
+///         button|div.mild-stepper__trigger
+///           span.mild-stepper__indicator   number, check or error mark
+///           span.mild-stepper__text > .mild-stepper__label, .mild-stepper__description
+///           span.mild-stepper__step-status visually hidden status word
+///     .mild-stepper__status                live region, visually hidden
+///     .mild-stepper__message               empty and error text
+
+@use "sass:map";
+@use "../mixins/component-base" as base;
+@use "../mixins/layout";
+@use "../mixins/motion";
+
+$stepper-sizes: (
+  "sm": (
+    "indicator": var(--mild-space-6),
+    "font": var(--mild-font-size-xs),
+  ),
+  "md": (
+    "indicator": var(--mild-space-8),
+    "font": var(--mild-font-size-sm),
+  ),
+  "lg": (
+    "indicator": var(--mild-space-10),
+    "font": var(--mild-font-size-base),
+  ),
+);
+
+.mild-stepper {
+  --mild-stepper-indicator: #{map.get(map.get($stepper-sizes, "md"), "indicator")};
+
+  font-size: map.get(map.get($stepper-sizes, "md"), "font");
+  color: var(--mild-foreground);
+
+  &[aria-busy="true"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--mild-space-4);
+  }
+
+  @each $name, $spec in $stepper-sizes {
+    &--#{$name} {
+      --mild-stepper-indicator: #{map.get($spec, "indicator")};
+
+      font-size: map.get($spec, "font");
+    }
+  }
+}
+
+.mild-stepper__list {
+  display: flex;
+  gap: var(--mild-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .mild-stepper--vertical & {
+    flex-direction: column;
+  }
+}
+
+.mild-stepper__step {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+
+  // The line to the next step.
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(var(--mild-stepper-indicator) / 2);
+    inset-inline: calc(var(--mild-stepper-indicator) + var(--mild-space-2))
+      calc(var(--mild-space-2) * -1);
+    height: var(--mild-border-width);
+    background-color: var(--mild-border);
+
+    .mild-stepper--vertical & {
+      inset-block: calc(var(--mild-stepper-indicator) + var(--mild-space-1))
+        calc(var(--mild-space-2) * -1);
+      inset-inline: calc(var(--mild-stepper-indicator) / 2) auto;
+      width: var(--mild-border-width);
+      height: auto;
+    }
+  }
+
+  &--complete:not(:last-child)::after {
+    background-color: var(--mild-color-accent);
+  }
+
+  .mild-stepper--vertical & {
+    flex: none;
+    padding-block-end: var(--mild-space-6);
+  }
+}
+
+.mild-stepper__trigger {
+  display: flex;
+  gap: var(--mild-space-3);
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+button.mild-stepper__trigger {
+  @include base.component-base;
+  @include base.focus-ring;
+  border-radius: var(--mild-radius-md);
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) .mild-stepper__indicator {
+    border-color: var(--mild-color-accent);
+  }
+}
+
+.mild-stepper__indicator {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--mild-stepper-indicator);
+  height: var(--mild-stepper-indicator);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-full);
+  background-color: var(--mild-background);
+  color: var(--mild-muted-foreground);
+  font-weight: var(--mild-font-weight-semibold);
+  transition: var(--mild-transition-colors);
+  @include motion.reduced-motion;
+
+  svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  .mild-stepper__step--current & {
+    border-color: var(--mild-color-accent);
+    color: var(--mild-color-accent);
+  }
+
+  .mild-stepper__step--complete & {
+    border-color: var(--mild-color-accent);
+    background-color: var(--mild-color-accent);
+    color: var(--mild-color-accent-foreground);
+  }
+
+  .mild-stepper__step--error & {
+    border-color: var(--mild-tone-danger-500);
+    background-color: var(--mild-tone-danger-50);
+    color: var(--mild-tone-danger-700);
+  }
+}
+
+.mild-stepper__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-block-start: var(--mild-space-0-5);
+}
+
+.mild-stepper__label {
+  font-weight: var(--mild-font-weight-medium);
+
+  .mild-stepper__step--upcoming & {
+    color: var(--mild-muted-foreground);
+  }
+
+  .mild-stepper__step--error & {
+    color: var(--mild-tone-danger-700);
+  }
+}
+
+.mild-stepper__description {
+  color: var(--mild-muted-foreground);
+  font-size: var(--mild-font-size-xs);
+}
+
+.mild-stepper__step-status,
+.mild-stepper__status {
+  @include layout.visually-hidden;
+}
+
+.mild-stepper__message {
+  margin: 0;
+  color: var(--mild-muted-foreground);
+
+  &[role="alert"] {
+    display: flex;
+    gap: var(--mild-space-3);
+    align-items: center;
+    color: var(--mild-tone-danger-700);
+  }
+}
+
+.mild-stepper__retry {
+  @include base.component-base;
+  @include base.focus-ring;
+  padding: var(--mild-space-1) var(--mild-space-3);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  background-color: transparent;
+  color: var(--mild-foreground);
+}

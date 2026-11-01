@@ -74,6 +74,10 @@
 @use "table";
 @use "pagination";
 @use "virtual-list";
+@use "stepper";
+@use "tree-view";
+@use "transfer-list";
+@use "carousel";
 
 // Shared state modifiers (--full-width, --disabled, --loading, --error) for every component
 @each $component

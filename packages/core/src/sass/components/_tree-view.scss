@@ -1,0 +1,166 @@
+// packages/core/src/sass/components/_tree-view.scss
+/// TreeView component styling
+/// @group components
+///
+/// DOM contract:
+///   .mild-tree-view                        --sm|--md|--lg; --virtualized; [aria-busy] while loading
+///     [role=tree].mild-tree-view__tree     the scrolling region when virtualized
+///       div.mild-tree-view__rows           padded top and bottom for the rows not rendered
+///         [role=treeitem].mild-tree-view__item   [aria-level] [aria-expanded] [aria-selected]; --selected --disabled
+///           span.mild-tree-view__toggle    chevron of a parent row
+///           span.mild-tree-view__label
+///     .mild-tree-view__message             empty and error text
+///       .mild-tree-view__retry             retry button in the error state
+
+@use "sass:map";
+@use "../mixins/component-base" as base;
+@use "../mixins/motion";
+
+$tree-view-sizes: (
+  "sm": (
+    "row": var(--mild-space-6),
+    "font": var(--mild-font-size-xs),
+  ),
+  "md": (
+    "row": var(--mild-space-8),
+    "font": var(--mild-font-size-sm),
+  ),
+  "lg": (
+    "row": var(--mild-space-10),
+    "font": var(--mild-font-size-base),
+  ),
+);
+
+.mild-tree-view {
+  --mild-tree-view-row: #{map.get(map.get($tree-view-sizes, "md"), "row")};
+  --mild-tree-view-indent: var(--mild-space-4);
+
+  font-size: map.get(map.get($tree-view-sizes, "md"), "font");
+  color: var(--mild-foreground);
+
+  &[aria-busy="true"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--mild-space-4);
+  }
+
+  &--virtualized {
+    border: var(--mild-border-width) solid var(--mild-border);
+    border-radius: var(--mild-radius-md);
+    background-color: var(--mild-background);
+  }
+
+  @each $name, $spec in $tree-view-sizes {
+    &--#{$name} {
+      --mild-tree-view-row: #{map.get($spec, "row")};
+
+      font-size: map.get($spec, "font");
+    }
+  }
+}
+
+.mild-tree-view__tree {
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+
+  &:focus-visible {
+    @include base.focus-ring;
+  }
+}
+
+.mild-tree-view__item {
+  display: flex;
+  gap: var(--mild-space-1);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--mild-tree-view-row);
+  padding-inline-end: var(--mild-space-2);
+  // One indent step per level; the component sets --mild-tree-level.
+  padding-inline-start: calc(var(--mild-tree-level, 1) * var(--mild-tree-view-indent));
+  border-radius: var(--mild-radius-md);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  white-space: nowrap;
+  transition: var(--mild-transition-colors);
+  @include motion.reduced-motion;
+
+  &:hover:not([aria-disabled="true"]) {
+    background-color: var(--mild-accent);
+  }
+
+  &:focus-visible {
+    @include base.focus-ring;
+  }
+
+  &[aria-selected="true"] {
+    background-color: var(--mild-color-accent-subtle);
+    font-weight: var(--mild-font-weight-medium);
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.mild-tree-view--virtualized .mild-tree-view__item {
+  height: var(--mild-tree-view-row);
+  overflow: hidden;
+}
+
+.mild-tree-view__toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--mild-space-4);
+  height: var(--mild-space-4);
+  color: var(--mild-muted-foreground);
+  transition: var(--mild-transition-transform);
+  @include motion.reduced-motion;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  [aria-expanded="true"] > & {
+    transform: rotate(90deg);
+  }
+
+  [dir="rtl"] &,
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+}
+
+.mild-tree-view__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mild-tree-view__message {
+  display: flex;
+  gap: var(--mild-space-3);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--mild-muted-foreground);
+
+  &[role="alert"] {
+    color: var(--mild-tone-danger-700);
+  }
+}
+
+.mild-tree-view__retry {
+  @include base.component-base;
+  @include base.focus-ring;
+  padding: var(--mild-space-1) var(--mild-space-3);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  background-color: transparent;
+  color: var(--mild-foreground);
+}

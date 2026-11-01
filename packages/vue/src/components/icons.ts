@@ -140,3 +140,15 @@ export const SearchIcon = icon("SearchIcon", () => [
   h("circle", { cx: 11, cy: 11, r: 8 }),
   h("path", { d: "m21 21-4.3-4.3" }),
 ]);
+
+export const PlayIcon = icon("PlayIcon", () => [h("path", { d: "M6 4v16l14-8z" })]);
+
+export const PauseIcon = icon("PauseIcon", () => [h("path", { d: "M8 4v16M16 4v16" })]);
+
+export const ChevronsRightIcon = icon("ChevronsRightIcon", () => [
+  h("path", { d: "m6 17 5-5-5-5M13 17l5-5-5-5" }),
+]);
+
+export const ChevronsLeftIcon = icon("ChevronsLeftIcon", () => [
+  h("path", { d: "m18 17-5-5 5-5M11 17l-5-5 5-5" }),
+]);

@@ -1,0 +1,210 @@
+// packages/core/src/sass/components/_transfer-list.scss
+/// TransferList component styling
+/// @group components
+///
+/// DOM contract:
+///   [role=group].mild-transfer-list        --sm|--md|--lg; [aria-busy] while loading
+///     section.mild-transfer-list__panel    --source|--target
+///       .mild-transfer-list__header        title and "n selected" count
+///       input.mild-transfer-list__search
+///       ul[role=listbox].mild-transfer-list__list
+///         li[role=option].mild-transfer-list__option   [aria-selected] [aria-disabled]
+///     .mild-transfer-list__actions         the four move buttons
+///       button.mild-transfer-list__move
+///     .mild-transfer-list__status          live region, visually hidden
+///     .mild-transfer-list__message         empty and error text
+
+@use "sass:map";
+@use "../mixins/component-base" as base;
+@use "../mixins/layout";
+@use "../mixins/motion";
+
+$transfer-list-sizes: (
+  "sm": (
+    "height": calc(var(--mild-space-24) + var(--mild-space-16)),
+    "font": var(--mild-font-size-xs),
+  ),
+  "md": (
+    "height": calc(var(--mild-space-24) * 2),
+    "font": var(--mild-font-size-sm),
+  ),
+  "lg": (
+    "height": calc(var(--mild-space-24) * 3),
+    "font": var(--mild-font-size-base),
+  ),
+);
+
+.mild-transfer-list {
+  --mild-transfer-list-height: #{map.get(map.get($transfer-list-sizes, "md"), "height")};
+
+  display: flex;
+  gap: var(--mild-space-3);
+  align-items: stretch;
+  font-size: map.get(map.get($transfer-list-sizes, "md"), "font");
+  color: var(--mild-foreground);
+
+  &[aria-busy="true"] {
+    justify-content: center;
+    align-items: center;
+    min-height: var(--mild-transfer-list-height);
+  }
+
+  @each $name, $spec in $transfer-list-sizes {
+    &--#{$name} {
+      --mild-transfer-list-height: #{map.get($spec, "height")};
+
+      font-size: map.get($spec, "font");
+    }
+  }
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+  }
+}
+
+.mild-transfer-list__panel {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--mild-space-2);
+  min-width: 0;
+}
+
+.mild-transfer-list__header {
+  display: flex;
+  gap: var(--mild-space-2);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.mild-transfer-list__title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--mild-font-weight-semibold);
+}
+
+.mild-transfer-list__count {
+  color: var(--mild-muted-foreground);
+  font-size: var(--mild-font-size-xs);
+}
+
+.mild-transfer-list__search {
+  @include base.focus-ring;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--mild-space-1-5) var(--mild-space-3);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  background-color: var(--mild-background);
+  color: inherit;
+  font: inherit;
+}
+
+.mild-transfer-list__list {
+  box-sizing: border-box;
+  height: var(--mild-transfer-list-height);
+  margin: 0;
+  padding: var(--mild-space-1);
+  overflow: auto;
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  background-color: var(--mild-background);
+  list-style: none;
+}
+
+.mild-transfer-list__option {
+  display: flex;
+  align-items: center;
+  padding: var(--mild-space-1-5) var(--mild-space-2);
+  border-radius: var(--mild-radius-sm);
+  cursor: pointer;
+  outline: none;
+  transition: var(--mild-transition-colors);
+  @include motion.reduced-motion;
+
+  &:hover:not([aria-disabled="true"]) {
+    background-color: var(--mild-accent);
+  }
+
+  &:focus-visible {
+    @include base.focus-ring;
+  }
+
+  &[aria-selected="true"] {
+    background-color: var(--mild-color-accent-subtle);
+    font-weight: var(--mild-font-weight-medium);
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.mild-transfer-list__actions {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--mild-space-2);
+  align-self: center;
+
+  @media (max-width: 480px) {
+    flex-direction: row;
+  }
+}
+
+.mild-transfer-list__move {
+  @include base.component-base;
+  @include base.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mild-space-8);
+  height: var(--mild-space-8);
+  padding: 0;
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  background-color: transparent;
+  color: inherit;
+
+  &:hover:not(:disabled) {
+    background-color: var(--mild-accent);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+.mild-transfer-list__status {
+  @include layout.visually-hidden;
+}
+
+.mild-transfer-list__message {
+  margin: 0;
+  padding: var(--mild-space-2);
+  color: var(--mild-muted-foreground);
+
+  &[role="alert"] {
+    display: flex;
+    gap: var(--mild-space-3);
+    align-items: center;
+    color: var(--mild-tone-danger-700);
+  }
+}
+
+.mild-transfer-list__retry {
+  @include base.component-base;
+  @include base.focus-ring;
+  padding: var(--mild-space-1) var(--mild-space-3);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  background-color: transparent;
+  color: var(--mild-foreground);
+}

@@ -31,6 +31,7 @@
     "CardHeader": 2350,
     "CardMedia": 2350,
     "CardTitle": 2350,
+    "Carousel": 3900,
     "Checkbox": 3150,
     "CircularProgress": 1700,
     "CloseButton": 1950,
@@ -132,6 +133,7 @@
     "Stack": 1250,
     "Stat": 1500,
     "StatGroup": 1500,
+    "Stepper": 3450,
     "Switch": 3050,
     "Table": 2150,
     "TableBody": 2150,
@@ -159,8 +161,10 @@
     "ToggleGroup": 3550,
     "ToggleGroupItem": 3550,
     "Tooltip": 2300,
+    "TransferList": 4450,
+    "TreeView": 5100,
     "VirtualList": 2250
   },
-  "full": 71680,
-  "css": 37888
+  "full": 79872,
+  "css": 38912
 }

@@ -91,6 +91,10 @@ const EXPECTED_COMPONENTS = [
   "ToggleGroup",
   "Tooltip",
   "VirtualList",
+  "Stepper",
+  "TreeView",
+  "TransferList",
+  "Carousel",
 ];
 
 function hasAnyAssertion(c: RenderCase): boolean {

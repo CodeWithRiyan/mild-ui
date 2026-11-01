@@ -234,3 +234,35 @@ export function SearchIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function PlayIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M6 4v16l14-8z" />
+    </svg>
+  );
+}
+
+export function PauseIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M8 4v16M16 4v16" />
+    </svg>
+  );
+}
+
+export function ChevronsRightIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="m6 17 5-5-5-5M13 17l5-5-5-5" />
+    </svg>
+  );
+}
+
+export function ChevronsLeftIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="m18 17-5-5 5-5M11 17l-5-5 5-5" />
+    </svg>
+  );
+}

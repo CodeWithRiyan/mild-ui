@@ -43,3 +43,4 @@ export { boundingBox, openStreetMapEmbedUrl, openStreetMapUrl } from "./map";
 export type { MapLocation } from "./map";
 export { calendarVariants, datePickerTriggerVariants, timePickerVariants } from "./calendar";
 export { paginationVariants, virtualListVariants } from "./pagination";
+export * from "./data-interaction";

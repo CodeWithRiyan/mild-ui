@@ -38,6 +38,22 @@ const cases: Record<string, Case> = {
     create: () => h(M.VirtualList, { ...CUSTOM, items: [] }),
     expected: "div.mild-virtual-list",
   },
+  Stepper: {
+    create: () => h(M.Stepper, { ...CUSTOM, steps: [{ label: "One" }] }),
+    expected: "div.mild-stepper",
+  },
+  TreeView: {
+    create: () => h(M.TreeView, { ...CUSTOM, nodes: [] }),
+    expected: "div.mild-tree-view",
+  },
+  TransferList: {
+    create: () => h(M.TransferList, { ...CUSTOM, items: [] }),
+    expected: "div.mild-transfer-list",
+  },
+  Carousel: {
+    create: () => h(M.Carousel, { ...CUSTOM, items: [] }),
+    expected: "section.mild-carousel",
+  },
   Calendar: { create: () => h(M.Calendar, CUSTOM), expected: "div.mild-calendar" },
   DatePicker: { create: () => h(M.DatePicker, CUSTOM), expected: "div.mild-date-picker" },
   DateRangePicker: { create: () => h(M.DateRangePicker, CUSTOM), expected: "div.mild-date-picker" },

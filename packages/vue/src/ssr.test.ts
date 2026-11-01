@@ -23,6 +23,10 @@ import {
   Breadcrumb,
   Pagination,
   VirtualList,
+  Stepper,
+  TreeView,
+  TransferList,
+  Carousel,
   Card,
   CardBody,
   CardDescription,
@@ -651,6 +655,65 @@ describe("server rendering", () => {
       "VirtualList",
       () => render(VirtualList, { items: ["a", "b", "c"], "aria-label": "rows" }),
       ["mild-virtual-list", 'aria-posinset="1"', 'aria-setsize="3"'],
+    ],
+    [
+      "Stepper",
+      () => render(Stepper, { steps: [{ label: "One" }, { label: "Two" }], defaultStep: 1 }),
+      ['aria-label="Progress"', 'aria-current="step"', "Step 2 of 2: Two"],
+    ],
+    [
+      "TreeView",
+      () =>
+        render(TreeView, {
+          label: "Files",
+          nodes: [{ id: "a", label: "A", children: [{ id: "b", label: "B" }] }],
+          defaultExpanded: ["a"],
+        }),
+      ['role="tree"', 'aria-level="2"', 'aria-expanded="true"'],
+    ],
+    [
+      "TransferList",
+      () => render(TransferList, { items: [{ id: "a", label: "A" }], defaultValue: ["a"] }),
+      ['role="group"', 'role="listbox"', "Move all to Selected"],
+    ],
+    [
+      "Carousel",
+      () => render(Carousel, { items: ["One", "Two"], autoplay: true }),
+      ['aria-roledescription="carousel"', 'aria-live="polite"', "1 of 2"],
+    ],
+    [
+      "data component states",
+      () =>
+        renderToString(
+          createSSRApp({
+            render: () => [
+              h(Stepper, { steps: [] }),
+              h(TreeView, { nodes: [], loading: true }),
+              h(TransferList, {
+                items: [{ id: "a", label: "A" }],
+                error: true,
+                onRetry: () => undefined,
+              }),
+              h(Carousel, { items: ["a"], error: true }),
+              h(Carousel, { items: [] }, { empty: () => "Custom empty" }),
+              h(
+                Stepper,
+                { steps: [{ label: "A" }], loading: true },
+                { loading: () => "Custom wait" },
+              ),
+              h(TreeView, { nodes: [], error: true }, { error: () => "Custom error" }),
+            ],
+          }),
+        ),
+      [
+        "No steps",
+        "Loading...",
+        'role="alert"',
+        "Try again",
+        "Custom empty",
+        "Custom wait",
+        "Custom error",
+      ],
     ],
     [
       "VirtualList states",

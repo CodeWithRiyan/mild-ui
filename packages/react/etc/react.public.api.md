@@ -656,6 +656,40 @@ export type CardTitleProps<T extends React_2.ElementType = "h3"> = PolymorphicPr
 export type CardVariant = "default" | "outlined" | "elevated" | "filled";
 
 // @public
+export const Carousel: <Item>(props: CarouselProps<Item> & {
+    ref?: React_2.Ref<HTMLElement>;
+}) => React_2.ReactElement;
+
+// @public (undocumented)
+export interface CarouselProps<Item = unknown> extends Omit<React_2.HTMLAttributes<HTMLElement>, "children" | "onChange">, DataStateProps {
+    autoplay?: boolean;
+    defaultIndex?: number;
+    emptyMessage?: string;
+    getIndicatorLabel?: (index: number) => string;
+    index?: number;
+    indicatorsLabel?: string;
+    interval?: number;
+    // (undocumented)
+    items: Item[];
+    label?: string;
+    loop?: boolean;
+    nextLabel?: string;
+    // (undocumented)
+    onIndexChange?: (index: number) => void;
+    pauseLabel?: string;
+    playLabel?: string;
+    previousLabel?: string;
+    renderItem?: (item: Item, index: number) => React_2.ReactNode;
+    showControls?: boolean;
+    showIndicators?: boolean;
+    // (undocumented)
+    size?: "sm" | "md" | "lg";
+}
+
+// @public (undocumented)
+export function carouselVariants(props?: SizedVariantProps): string;
+
+// @public
 export const Checkbox: React_2.ForwardRefExoticComponent<CheckboxProps & React_2.RefAttributes<HTMLSpanElement>>;
 
 // @public (undocumented)
@@ -1131,6 +1165,19 @@ export function cva(base: string, options?: {
 
 // @public
 export function dataAttr(condition: boolean | undefined): string | undefined;
+
+// @public (undocumented)
+export interface DataStateProps {
+    emptyState?: React_2.ReactNode;
+    error?: boolean;
+    errorMessage?: string;
+    errorState?: React_2.ReactNode;
+    loading?: boolean;
+    loadingMessage?: string;
+    loadingState?: React_2.ReactNode;
+    onRetry?: () => void;
+    retryLabel?: string;
+}
 
 // @public (undocumented)
 export interface DataTableColumn<Row> {
@@ -3246,6 +3293,14 @@ export function shortAlignment(value: string): string;
 // @public (undocumented)
 export type Size = "xs" | "sm" | "md" | "lg" | "xl";
 
+// @public (undocumented)
+export interface SizedVariantProps {
+    // (undocumented)
+    className?: string;
+    // (undocumented)
+    size?: "sm" | "md" | "lg";
+}
+
 // @public
 export const Skeleton: React_2.ForwardRefExoticComponent<SkeletonProps & React_2.RefAttributes<HTMLDivElement>>;
 
@@ -3422,6 +3477,54 @@ export type StatSize = Exclude<Size, "xs" | "xl">;
 
 // @public (undocumented)
 export type StatTrend = "increase" | "decrease";
+
+// @public
+export const Stepper: React_2.ForwardRefExoticComponent<StepperProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface StepperProps extends Omit<React_2.HTMLAttributes<HTMLDivElement>, "children" | "onChange">, DataStateProps {
+    clickable?: boolean;
+    defaultStep?: number;
+    disabled?: boolean;
+    emptyMessage?: string;
+    getStatusText?: (status: StepperStatus) => string;
+    label?: string;
+    linear?: boolean;
+    // (undocumented)
+    onStepChange?: (step: number) => void;
+    orientation?: "horizontal" | "vertical";
+    // (undocumented)
+    size?: "sm" | "md" | "lg";
+    step?: number;
+    // (undocumented)
+    steps: StepperStep[];
+}
+
+// @public
+export type StepperStatus = "complete" | "current" | "upcoming" | "error";
+
+// @public (undocumented)
+export interface StepperStep {
+    description?: string;
+    disabled?: boolean;
+    error?: boolean;
+    id?: string;
+    // (undocumented)
+    label: string;
+}
+
+// @public (undocumented)
+export interface StepperVariantProps {
+    // (undocumented)
+    className?: string;
+    // (undocumented)
+    orientation?: "horizontal" | "vertical";
+    // (undocumented)
+    size?: "sm" | "md" | "lg";
+}
+
+// @public (undocumented)
+export function stepperVariants(props?: StepperVariantProps): string;
 
 // @public
 export const Switch: React_2.ForwardRefExoticComponent<SwitchProps & React_2.RefAttributes<HTMLSpanElement>>;
@@ -4128,6 +4231,94 @@ export interface TooltipProps extends TooltipCoreProps {
     className?: string;
     id?: string;
 }
+
+// @public
+export const TransferList: React_2.ForwardRefExoticComponent<TransferListProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface TransferListItem {
+    disabled?: boolean;
+    // (undocumented)
+    id: string;
+    // (undocumented)
+    label: string;
+}
+
+// @public (undocumented)
+export interface TransferListProps extends Omit<React_2.HTMLAttributes<HTMLDivElement>, "children" | "onChange" | "defaultValue">, DataStateProps {
+    defaultValue?: string[];
+    // (undocumented)
+    disabled?: boolean;
+    emptyMessage?: string;
+    getCountText?: (selected: number, total: number) => string;
+    getMoveAllLabel?: (title: string) => string;
+    getMovedText?: (count: number, title: string) => string;
+    getMoveLabel?: (title: string) => string;
+    getSearchLabel?: (title: string) => string;
+    items: TransferListItem[];
+    label?: string;
+    // (undocumented)
+    onChange?: (value: string[]) => void;
+    searchable?: boolean;
+    // (undocumented)
+    size?: "sm" | "md" | "lg";
+    sourceTitle?: string;
+    targetTitle?: string;
+    value?: string[];
+}
+
+// @public (undocumented)
+export function transferListVariants(props?: SizedVariantProps): string;
+
+// @public
+export const TreeView: React_2.ForwardRefExoticComponent<TreeViewProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface TreeViewNode {
+    // (undocumented)
+    children?: TreeViewNode[];
+    disabled?: boolean;
+    id: string;
+    // (undocumented)
+    label: string;
+}
+
+// @public (undocumented)
+export interface TreeViewProps extends Omit<React_2.HTMLAttributes<HTMLDivElement>, "children" | "onSelect" | "onChange">, DataStateProps {
+    defaultExpanded?: string[];
+    defaultSelected?: string[];
+    emptyMessage?: string;
+    expanded?: string[];
+    height?: number;
+    label?: string;
+    // (undocumented)
+    nodes: TreeViewNode[];
+    // (undocumented)
+    onExpandedChange?: (expanded: string[]) => void;
+    // (undocumented)
+    onSelectedChange?: (selected: string[]) => void;
+    overscan?: number;
+    renderNode?: (node: TreeViewNode) => React_2.ReactNode;
+    rowHeight?: number;
+    selected?: string[];
+    selectionMode?: "single" | "multiple";
+    // (undocumented)
+    size?: "sm" | "md" | "lg";
+    virtualized?: boolean;
+}
+
+// @public (undocumented)
+export interface TreeViewVariantProps {
+    // (undocumented)
+    className?: string;
+    // (undocumented)
+    size?: "sm" | "md" | "lg";
+    // (undocumented)
+    virtualized?: boolean;
+}
+
+// @public (undocumented)
+export function treeViewVariants(props?: TreeViewVariantProps): string;
 
 // @public
 export function useButtonGroup(): ButtonGroupContextValue;

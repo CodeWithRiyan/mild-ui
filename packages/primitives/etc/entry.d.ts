@@ -28,3 +28,7 @@ export * as tooltip from "../dist/tooltip.js";
 export * as dataTable from "../dist/data-table.js";
 export * as pagination from "../dist/pagination.js";
 export * as virtualList from "../dist/virtual-list.js";
+export * as stepper from "../dist/stepper.js";
+export * as tree from "../dist/tree.js";
+export * as transferList from "../dist/transfer-list.js";
+export * as carousel from "../dist/carousel.js";

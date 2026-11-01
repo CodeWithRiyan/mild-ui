@@ -2,6 +2,7 @@
   "components": {
     "accordion": 950,
     "calendar": 3500,
+    "carousel": 650,
     "checkbox": 550,
     "color": 800,
     "combobox": 1650,
@@ -22,6 +23,7 @@
     "positioner": 8650,
     "radio-group": 850,
     "slider": 1650,
+    "stepper": 450,
     "switch": 500,
     "tabs": 1050,
     "tags": 700,
@@ -29,6 +31,8 @@
     "toast": 650,
     "toggle-group": 1100,
     "tooltip": 750,
+    "transfer-list": 550,
+    "tree": 1350,
     "virtual-list": 650
   },
   "full": 15360
