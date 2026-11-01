@@ -20,6 +20,7 @@
 //   pnpm size:primitives         # primitives: check (included in `pnpm size` runs in CI)
 //   node scripts/size-budget.mjs --package vue --compare   # Vue next to the React budgets
 //   node scripts/size-budget.mjs --package map-react        # @mild-ui/map: also map-vue
+//   node scripts/size-budget.mjs --package chart-react      # @mild-ui/chart: also chart-vue
 //
 // Run after `pnpm --filter "./packages/*" build`.
 import { build } from "esbuild";
@@ -98,6 +99,28 @@ const TARGETS = {
     componentsDir: join(root, "packages", "map", "src", "vue"),
     sourceFile: /\.(tsx?|vue)$/,
   },
+  // @mild-ui/chart: same shape as map. It has no runtime dependency at all, so only the framework
+  // is external; the `mild-chart` stylesheet is the core partial, sliced in per component.
+  "chart-react": {
+    name: "@mild-ui/chart/react",
+    dir: join(root, "packages", "chart"),
+    entry: join(root, "packages", "chart", "dist", "react", "index.js"),
+    css: null,
+    external: ["react", "react-dom", "react/jsx-runtime"],
+    budgetFile: join(root, "size-budget.chart-react.json"),
+    componentsDir: join(root, "packages", "chart", "src", "react"),
+    sourceFile: /\.(tsx?|vue)$/,
+  },
+  "chart-vue": {
+    name: "@mild-ui/chart/vue",
+    dir: join(root, "packages", "chart"),
+    entry: join(root, "packages", "chart", "dist", "vue", "index.js"),
+    css: null,
+    external: ["vue"],
+    budgetFile: join(root, "size-budget.chart-vue.json"),
+    componentsDir: join(root, "packages", "chart", "src", "vue"),
+    sourceFile: /\.(tsx?|vue)$/,
+  },
   primitives: {
     name: "@mild-ui/primitives",
     dir: join(root, "packages", "primitives"),
@@ -113,7 +136,7 @@ const TARGETS = {
 const config = TARGETS[target];
 if (!config) {
   console.error(
-    `size-budget: unknown --package "${target}" (expected react, vue, map-react, map-vue or primitives).`,
+    `size-budget: unknown --package "${target}" (expected react, vue, map-react, map-vue, chart-react, chart-vue or primitives).`,
   );
   process.exit(1);
 }

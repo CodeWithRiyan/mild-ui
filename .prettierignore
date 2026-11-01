@@ -6,5 +6,6 @@ pnpm-lock.yaml
 node_modules
 packages/tokens/tests/__snapshots__
 packages/*/etc/*.api.md
+packages/chart/src/**/__snapshots__
 e2e/__screenshots__
 packages/react/codemods/__fixtures__

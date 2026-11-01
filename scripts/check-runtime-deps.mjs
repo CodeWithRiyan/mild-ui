@@ -5,7 +5,8 @@
 // runtime surface to @mild-ui/*, clsx and @floating-ui/dom is a product promise (no hidden
 // transitive weight), so adding a dependency must be a deliberate edit of ALLOWED_RUNTIME_DEPS.
 // Peer dependencies are limited to the frameworks, plus maplibre-gl for @mild-ui/map alone: the
-// map package keeps both frameworks optional so a React app never installs Vue and vice versa.
+// map and chart packages keep the frameworks optional so a React app never installs Vue and vice
+// versa.
 //
 //   node scripts/check-runtime-deps.mjs [repo-root]
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -17,6 +18,8 @@ const ALLOWED_SCOPE = "@mild-ui/";
 const RUNTIME_FIELDS = ["dependencies", "optionalDependencies"];
 const ALLOWED_PEER_DEPS = ["react", "react-dom", "vue"];
 const MAP_PACKAGE = "@mild-ui/map";
+const CHART_PACKAGE = "@mild-ui/chart";
+const OPTIONAL_FRAMEWORK_PACKAGES = [MAP_PACKAGE, CHART_PACKAGE];
 const MAP_PEER = "maplibre-gl";
 
 const isAllowed = (name) => name.startsWith(ALLOWED_SCOPE) || ALLOWED_RUNTIME_DEPS.includes(name);
@@ -41,12 +44,12 @@ export function findPeerProblems(manifest) {
       problems.push(`peer dependency "${name}" is not allowed`);
     }
   }
-  if (!isMap) return problems;
-  if (!peers.includes(MAP_PEER) || optional(MAP_PEER)) {
+  if (isMap && (!peers.includes(MAP_PEER) || optional(MAP_PEER))) {
     problems.push(`peer dependency "${MAP_PEER}" must be required in ${MAP_PACKAGE}`);
   }
+  if (!OPTIONAL_FRAMEWORK_PACKAGES.includes(manifest.name)) return problems;
   for (const name of peers.filter((peer) => ALLOWED_PEER_DEPS.includes(peer) && !optional(peer))) {
-    problems.push(`peer dependency "${name}" must be optional in ${MAP_PACKAGE}`);
+    problems.push(`peer dependency "${name}" must be optional in ${manifest.name}`);
   }
   return problems;
 }

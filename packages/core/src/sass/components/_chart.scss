@@ -1,0 +1,204 @@
+// packages/core/src/sass/components/_chart.scss
+/// Chart styling (@mild-ui/chart): the figure around an SVG line or bar chart, its legend, its
+/// data table equivalent and its loading, error and empty states. Series colors come from the
+/// tone tokens, so they follow the light and dark themes.
+/// @group components
+
+@use "../mixins/layout";
+
+.mild-chart {
+  // Four series, each told apart by hue AND by marker shape and line dash, never by color alone.
+  --mild-chart-series-1: var(--mild-tone-info-600);
+  --mild-chart-series-2: var(--mild-tone-success-600);
+  --mild-chart-series-3: var(--mild-tone-warning-600);
+  --mild-chart-series-4: var(--mild-tone-danger-600);
+  --mild-chart-color: var(--mild-chart-series-1);
+  --mild-chart-dash: none;
+  --mild-chart-stroke-width: calc(var(--mild-border-width) * 2);
+
+  display: block;
+  margin: 0;
+  font-family: var(--mild-font-family-sans);
+  color: var(--mild-foreground);
+
+  &__series--1 {
+    --mild-chart-color: var(--mild-chart-series-1);
+    --mild-chart-dash: none;
+  }
+
+  &__series--2 {
+    --mild-chart-color: var(--mild-chart-series-2);
+    --mild-chart-dash: var(--mild-space-2) var(--mild-space-1);
+  }
+
+  &__series--3 {
+    --mild-chart-color: var(--mild-chart-series-3);
+    --mild-chart-dash: var(--mild-space-1) var(--mild-space-1);
+  }
+
+  &__series--4 {
+    --mild-chart-color: var(--mild-chart-series-4);
+    --mild-chart-dash: var(--mild-space-3) var(--mild-space-1) var(--mild-space-1)
+      var(--mild-space-1);
+  }
+
+  &__title {
+    margin-bottom: var(--mild-space-2);
+    font-size: var(--mild-font-size-sm);
+    font-weight: var(--mild-font-weight-semibold);
+    line-height: var(--mild-line-height-tight);
+  }
+
+  &__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__grid line {
+    stroke: var(--mild-border);
+    stroke-width: var(--mild-border-width);
+  }
+
+  &__baseline {
+    stroke: var(--mild-muted-foreground);
+    stroke-width: var(--mild-border-width);
+  }
+
+  &__labels text {
+    font-size: var(--mild-font-size-xs);
+    fill: var(--mild-muted-foreground);
+  }
+
+  &__line {
+    fill: none;
+    stroke: var(--mild-chart-color);
+    stroke-width: var(--mild-chart-stroke-width);
+    stroke-dasharray: var(--mild-chart-dash);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__marker {
+    fill: var(--mild-chart-color);
+    stroke: var(--mild-background);
+    stroke-width: var(--mild-border-width);
+  }
+
+  &__bar {
+    fill: var(--mild-chart-color);
+  }
+
+  // Read by screen readers through aria-describedby; never shown.
+  &__description {
+    @include layout.visually-hidden;
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mild-space-1) var(--mild-space-4);
+    padding: 0;
+    margin: var(--mild-space-2) 0 0;
+    list-style: none;
+  }
+
+  &__legend-item {
+    display: inline-flex;
+    gap: var(--mild-space-1);
+    align-items: center;
+    font-size: var(--mild-font-size-sm);
+  }
+
+  &__swatch {
+    flex: none;
+    width: var(--mild-space-3);
+    height: var(--mild-space-3);
+    fill: var(--mild-chart-color);
+  }
+
+  &__toggle {
+    min-height: var(--mild-space-6);
+    padding: var(--mild-space-1) var(--mild-space-3);
+    margin-top: var(--mild-space-2);
+    font: inherit;
+    font-size: var(--mild-font-size-sm);
+    color: var(--mild-foreground);
+    cursor: pointer;
+    background-color: transparent;
+    border: var(--mild-border-width) solid var(--mild-border);
+    border-radius: var(--mild-radius-md);
+
+    &:hover {
+      background-color: var(--mild-accent);
+    }
+
+    &:focus-visible {
+      outline: var(--mild-outline-width) solid var(--mild-ring);
+      outline-offset: var(--mild-ring-offset-width);
+    }
+  }
+
+  &__table-wrap {
+    margin-top: var(--mild-space-2);
+    overflow-x: auto;
+
+    &:focus-visible {
+      outline: var(--mild-outline-width) solid var(--mild-ring);
+      outline-offset: var(--mild-ring-offset-width);
+    }
+
+    // Still in the page for assistive technology; only the sighted view is switched off.
+    &.is-hidden {
+      @include layout.visually-hidden;
+    }
+  }
+
+  &__table {
+    width: 100%;
+    font-size: var(--mild-font-size-sm);
+    border-collapse: collapse;
+
+    caption {
+      padding: var(--mild-space-1) 0;
+      font-weight: var(--mild-font-weight-semibold);
+      text-align: start;
+    }
+
+    th,
+    td {
+      padding: var(--mild-space-1) var(--mild-space-2);
+      border-bottom: var(--mild-border-width) solid var(--mild-border);
+    }
+
+    th {
+      font-weight: var(--mild-font-weight-semibold);
+      text-align: start;
+    }
+
+    td {
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+    }
+  }
+
+  // Same footprint as the drawing, so the page does not jump when the data arrives.
+  &__message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 2;
+    padding: var(--mild-space-4);
+    font-size: var(--mild-font-size-sm);
+    color: var(--mild-muted-foreground);
+    text-align: center;
+    background-color: var(--mild-muted);
+    border: var(--mild-border-width) dashed var(--mild-border);
+    border-radius: var(--mild-radius-lg);
+
+    &--error {
+      color: var(--mild-tone-danger-700);
+      border-color: var(--mild-tone-danger-600);
+    }
+  }
+}

@@ -9,7 +9,8 @@
       "@mild-ui/vue",
       "@mild-ui/tokens",
       "@mild-ui/primitives",
-      "@mild-ui/map"
+      "@mild-ui/map",
+      "@mild-ui/chart"
     ]
   ],
   "linked": [],

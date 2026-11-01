@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 // attw options per package: core ships CSS only, tokens is ESM with one typed entry plus CSS/SCSS/JSON
-// files (attw only resolves the typed one), primitives, vue and map are ESM only, react is dual
+// files (attw only resolves the typed one), primitives, vue, map and chart are ESM only, react is dual
 // ESM/CJS.
 const packages = {
   core: ["--profile", "node16"],
@@ -18,6 +18,7 @@ const packages = {
   react: ["--exclude-entrypoints", "styles", "styles.css"],
   vue: ["--profile", "esm-only"],
   map: ["--profile", "esm-only"],
+  chart: ["--profile", "esm-only"],
 };
 
 // Packages that ship stylesheets and JSON only. A script or declaration file in their tarball is

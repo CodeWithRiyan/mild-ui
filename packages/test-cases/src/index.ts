@@ -88,3 +88,5 @@ export { commandPaletteCases } from "./cases/command-palette.cases";
 export { comboboxCases } from "./cases/combobox.cases";
 export { copyButtonCases } from "./cases/copy-button.cases";
 export { mapViewCases } from "./cases/map-view.cases";
+export { lineChartCases } from "./cases/line-chart.cases";
+export { barChartCases } from "./cases/bar-chart.cases";

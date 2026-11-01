@@ -85,6 +85,31 @@ describe("findPeerProblems", () => {
     ]);
   });
 
+  it("keeps the chart package's framework peers optional", () => {
+    const chart = {
+      name: "@mild-ui/chart",
+      peerDependencies: { react: "^18", "react-dom": "^18", vue: "^3" },
+      peerDependenciesMeta: {
+        react: { optional: true },
+        "react-dom": { optional: true },
+        vue: { optional: true },
+      },
+    };
+    assert.deepEqual(findPeerProblems(chart), []);
+    assert.deepEqual(findPeerProblems({ ...chart, peerDependenciesMeta: {} }), [
+      'peer dependency "react" must be optional in @mild-ui/chart',
+      'peer dependency "react-dom" must be optional in @mild-ui/chart',
+      'peer dependency "vue" must be optional in @mild-ui/chart',
+    ]);
+  });
+
+  it("flags a chart package that asks for maplibre-gl", () => {
+    const chart = { name: "@mild-ui/chart", peerDependencies: { "maplibre-gl": "^5" } };
+    assert.deepEqual(findPeerProblems(chart), [
+      'peer dependency "maplibre-gl" is only allowed in @mild-ui/map',
+    ]);
+  });
+
   it("flags a map package that makes maplibre-gl optional or drops it", () => {
     const optional = mapManifest({
       peerDependenciesMeta: {

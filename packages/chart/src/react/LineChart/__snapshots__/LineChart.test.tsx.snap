@@ -1,0 +1,1069 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LineChart drawing > renders the same markup at phone width in the dark theme 1`] = `
+<figure
+  aria-busy="false"
+  class="mild-chart mild-chart--line"
+  data-status="ready"
+>
+  <figcaption
+    class="mild-chart__title"
+    id=":r7:-title"
+  >
+    Monthly results
+  </figcaption>
+  <svg
+    aria-describedby=":r7:-description"
+    aria-labelledby=":r7:-title"
+    class="mild-chart__svg mild-chart__svg--line"
+    focusable="false"
+    role="img"
+    viewBox="0 0 360 240"
+  >
+    <g
+      aria-hidden="true"
+      class="mild-chart__grid"
+    >
+      <line
+        x1="44"
+        x2="348"
+        y1="212"
+        y2="212"
+      />
+      <line
+        x1="44"
+        x2="348"
+        y1="145.33"
+        y2="145.33"
+      />
+      <line
+        x1="44"
+        x2="348"
+        y1="78.67"
+        y2="78.67"
+      />
+      <line
+        x1="44"
+        x2="348"
+        y1="12"
+        y2="12"
+      />
+    </g>
+    <g
+      aria-hidden="true"
+      class="mild-chart__labels mild-chart__labels--y"
+    >
+      <text
+        dy="0.32em"
+        text-anchor="end"
+        x="38"
+        y="212"
+      >
+        0
+      </text>
+      <text
+        dy="0.32em"
+        text-anchor="end"
+        x="38"
+        y="145.33"
+      >
+        10
+      </text>
+      <text
+        dy="0.32em"
+        text-anchor="end"
+        x="38"
+        y="78.67"
+      >
+        20
+      </text>
+      <text
+        dy="0.32em"
+        text-anchor="end"
+        x="38"
+        y="12"
+      >
+        30
+      </text>
+    </g>
+    <g
+      aria-hidden="true"
+      class="mild-chart__labels mild-chart__labels--x"
+    >
+      <text
+        text-anchor="middle"
+        x="74.4"
+        y="228"
+      >
+        Jan
+      </text>
+      <text
+        text-anchor="middle"
+        x="135.2"
+        y="228"
+      >
+        Feb
+      </text>
+      <text
+        text-anchor="middle"
+        x="196"
+        y="228"
+      >
+        Mar
+      </text>
+      <text
+        text-anchor="middle"
+        x="256.8"
+        y="228"
+      >
+        Apr
+      </text>
+      <text
+        text-anchor="middle"
+        x="317.6"
+        y="228"
+      >
+        May
+      </text>
+    </g>
+    <g
+      class="mild-chart__series mild-chart__series--1"
+    >
+      <path
+        class="mild-chart__line"
+        d="M74.4 132L135.2 92L196 112L256.8 52L317.6 12"
+      />
+      <path
+        class="mild-chart__marker"
+        d="M70.9 132a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+      >
+        <title>
+          Sales, Jan: 12
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M131.7 92a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+      >
+        <title>
+          Sales, Feb: 18
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M192.5 112a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+      >
+        <title>
+          Sales, Mar: 15
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M253.3 52a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+      >
+        <title>
+          Sales, Apr: 24
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M314.1 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+      >
+        <title>
+          Sales, May: 30
+        </title>
+      </path>
+    </g>
+    <g
+      class="mild-chart__series mild-chart__series--2"
+    >
+      <path
+        class="mild-chart__line"
+        d="M74.4 158.67L135.2 152"
+      />
+      <path
+        class="mild-chart__line"
+        d="M256.8 118.67L317.6 105.33"
+      />
+      <path
+        class="mild-chart__marker"
+        d="M70.9 155.17h7v7h-7Z"
+      >
+        <title>
+          Costs, Jan: 8
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M131.7 148.5h7v7h-7Z"
+      >
+        <title>
+          Costs, Feb: 9
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M253.3 115.17h7v7h-7Z"
+      >
+        <title>
+          Costs, Apr: 14
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M314.1 101.83h7v7h-7Z"
+      >
+        <title>
+          Costs, May: 16
+        </title>
+      </path>
+    </g>
+    <g
+      class="mild-chart__series mild-chart__series--3"
+    >
+      <path
+        class="mild-chart__line"
+        d="M74.4 185.33L135.2 152L196 172L256.8 145.33L317.6 118.67"
+      />
+      <path
+        class="mild-chart__marker"
+        d="M74.4 180.78L78.95 185.33L74.4 189.88000000000002L69.85000000000001 185.33Z"
+      >
+        <title>
+          Profit, Jan: 4
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M135.2 147.45L139.75 152L135.2 156.55L130.64999999999998 152Z"
+      >
+        <title>
+          Profit, Feb: 9
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M196 167.45L200.55 172L196 176.55L191.45 172Z"
+      >
+        <title>
+          Profit, Mar: 6
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M256.8 140.78L261.35 145.33L256.8 149.88000000000002L252.25 145.33Z"
+      >
+        <title>
+          Profit, Apr: 10
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M317.6 114.12L322.15000000000003 118.67L317.6 123.22L313.05 118.67Z"
+      >
+        <title>
+          Profit, May: 14
+        </title>
+      </path>
+    </g>
+    <g
+      class="mild-chart__series mild-chart__series--4"
+    >
+      <path
+        class="mild-chart__line"
+        d="M74.4 145.33L135.2 118.67L196 105.33L256.8 78.67L317.6 38.67"
+      />
+      <path
+        class="mild-chart__marker"
+        d="M74.4 141.13000000000002L78.60000000000001 148.83L70.2 148.83Z"
+      >
+        <title>
+          Forecast, Jan: 10
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M135.2 114.47L139.39999999999998 122.17L131 122.17Z"
+      >
+        <title>
+          Forecast, Feb: 14
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M196 101.13L200.2 108.83L191.8 108.83Z"
+      >
+        <title>
+          Forecast, Mar: 16
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M256.8 74.47L261 82.17L252.60000000000002 82.17Z"
+      >
+        <title>
+          Forecast, Apr: 20
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M317.6 34.47L321.8 42.17L313.40000000000003 42.17Z"
+      >
+        <title>
+          Forecast, May: 26
+        </title>
+      </path>
+    </g>
+  </svg>
+  <p
+    class="mild-chart__description"
+    id=":r7:-description"
+  >
+    Line chart with 4 series and 5 categories.
+  </p>
+  <ul
+    class="mild-chart__legend"
+  >
+    <li
+      class="mild-chart__legend-item mild-chart__series--1"
+    >
+      <svg
+        aria-hidden="true"
+        class="mild-chart__swatch"
+        focusable="false"
+        viewBox="-6 -6 12 12"
+      >
+        <path
+          d="M-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+        />
+      </svg>
+      Sales
+    </li>
+    <li
+      class="mild-chart__legend-item mild-chart__series--2"
+    >
+      <svg
+        aria-hidden="true"
+        class="mild-chart__swatch"
+        focusable="false"
+        viewBox="-6 -6 12 12"
+      >
+        <path
+          d="M-3.5 -3.5h7v7h-7Z"
+        />
+      </svg>
+      Costs
+    </li>
+    <li
+      class="mild-chart__legend-item mild-chart__series--3"
+    >
+      <svg
+        aria-hidden="true"
+        class="mild-chart__swatch"
+        focusable="false"
+        viewBox="-6 -6 12 12"
+      >
+        <path
+          d="M0 -4.55L4.55 0L0 4.55L-4.55 0Z"
+        />
+      </svg>
+      Profit
+    </li>
+    <li
+      class="mild-chart__legend-item mild-chart__series--4"
+    >
+      <svg
+        aria-hidden="true"
+        class="mild-chart__swatch"
+        focusable="false"
+        viewBox="-6 -6 12 12"
+      >
+        <path
+          d="M0 -4.2L4.2 3.5L-4.2 3.5Z"
+        />
+      </svg>
+      Forecast
+    </li>
+  </ul>
+  <button
+    aria-controls=":r7:-table"
+    aria-expanded="false"
+    class="mild-chart__toggle"
+    type="button"
+  >
+    Show data table
+  </button>
+  <div
+    class="mild-chart__table-wrap is-hidden"
+    id=":r7:-table"
+  >
+    <table
+      class="mild-chart__table"
+    >
+      <caption>
+        Monthly results
+      </caption>
+      <thead>
+        <tr>
+          <th
+            scope="col"
+          >
+            Category
+          </th>
+          <th
+            scope="col"
+          >
+            Sales
+          </th>
+          <th
+            scope="col"
+          >
+            Costs
+          </th>
+          <th
+            scope="col"
+          >
+            Profit
+          </th>
+          <th
+            scope="col"
+          >
+            Forecast
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th
+            scope="row"
+          >
+            Jan
+          </th>
+          <td>
+            12
+          </td>
+          <td>
+            8
+          </td>
+          <td>
+            4
+          </td>
+          <td>
+            10
+          </td>
+        </tr>
+        <tr>
+          <th
+            scope="row"
+          >
+            Feb
+          </th>
+          <td>
+            18
+          </td>
+          <td>
+            9
+          </td>
+          <td>
+            9
+          </td>
+          <td>
+            14
+          </td>
+        </tr>
+        <tr>
+          <th
+            scope="row"
+          >
+            Mar
+          </th>
+          <td>
+            15
+          </td>
+          <td>
+            —
+          </td>
+          <td>
+            6
+          </td>
+          <td>
+            16
+          </td>
+        </tr>
+        <tr>
+          <th
+            scope="row"
+          >
+            Apr
+          </th>
+          <td>
+            24
+          </td>
+          <td>
+            14
+          </td>
+          <td>
+            10
+          </td>
+          <td>
+            20
+          </td>
+        </tr>
+        <tr>
+          <th
+            scope="row"
+          >
+            May
+          </th>
+          <td>
+            30
+          </td>
+          <td>
+            16
+          </td>
+          <td>
+            14
+          </td>
+          <td>
+            26
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+`;
+
+exports[`LineChart drawing > renders the same markup at phone width in the light theme 1`] = `
+<figure
+  aria-busy="false"
+  class="mild-chart mild-chart--line"
+  data-status="ready"
+>
+  <figcaption
+    class="mild-chart__title"
+    id=":r6:-title"
+  >
+    Monthly results
+  </figcaption>
+  <svg
+    aria-describedby=":r6:-description"
+    aria-labelledby=":r6:-title"
+    class="mild-chart__svg mild-chart__svg--line"
+    focusable="false"
+    role="img"
+    viewBox="0 0 360 240"
+  >
+    <g
+      aria-hidden="true"
+      class="mild-chart__grid"
+    >
+      <line
+        x1="44"
+        x2="348"
+        y1="212"
+        y2="212"
+      />
+      <line
+        x1="44"
+        x2="348"
+        y1="145.33"
+        y2="145.33"
+      />
+      <line
+        x1="44"
+        x2="348"
+        y1="78.67"
+        y2="78.67"
+      />
+      <line
+        x1="44"
+        x2="348"
+        y1="12"
+        y2="12"
+      />
+    </g>
+    <g
+      aria-hidden="true"
+      class="mild-chart__labels mild-chart__labels--y"
+    >
+      <text
+        dy="0.32em"
+        text-anchor="end"
+        x="38"
+        y="212"
+      >
+        0
+      </text>
+      <text
+        dy="0.32em"
+        text-anchor="end"
+        x="38"
+        y="145.33"
+      >
+        10
+      </text>
+      <text
+        dy="0.32em"
+        text-anchor="end"
+        x="38"
+        y="78.67"
+      >
+        20
+      </text>
+      <text
+        dy="0.32em"
+        text-anchor="end"
+        x="38"
+        y="12"
+      >
+        30
+      </text>
+    </g>
+    <g
+      aria-hidden="true"
+      class="mild-chart__labels mild-chart__labels--x"
+    >
+      <text
+        text-anchor="middle"
+        x="74.4"
+        y="228"
+      >
+        Jan
+      </text>
+      <text
+        text-anchor="middle"
+        x="135.2"
+        y="228"
+      >
+        Feb
+      </text>
+      <text
+        text-anchor="middle"
+        x="196"
+        y="228"
+      >
+        Mar
+      </text>
+      <text
+        text-anchor="middle"
+        x="256.8"
+        y="228"
+      >
+        Apr
+      </text>
+      <text
+        text-anchor="middle"
+        x="317.6"
+        y="228"
+      >
+        May
+      </text>
+    </g>
+    <g
+      class="mild-chart__series mild-chart__series--1"
+    >
+      <path
+        class="mild-chart__line"
+        d="M74.4 132L135.2 92L196 112L256.8 52L317.6 12"
+      />
+      <path
+        class="mild-chart__marker"
+        d="M70.9 132a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+      >
+        <title>
+          Sales, Jan: 12
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M131.7 92a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+      >
+        <title>
+          Sales, Feb: 18
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M192.5 112a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+      >
+        <title>
+          Sales, Mar: 15
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M253.3 52a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+      >
+        <title>
+          Sales, Apr: 24
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M314.1 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+      >
+        <title>
+          Sales, May: 30
+        </title>
+      </path>
+    </g>
+    <g
+      class="mild-chart__series mild-chart__series--2"
+    >
+      <path
+        class="mild-chart__line"
+        d="M74.4 158.67L135.2 152"
+      />
+      <path
+        class="mild-chart__line"
+        d="M256.8 118.67L317.6 105.33"
+      />
+      <path
+        class="mild-chart__marker"
+        d="M70.9 155.17h7v7h-7Z"
+      >
+        <title>
+          Costs, Jan: 8
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M131.7 148.5h7v7h-7Z"
+      >
+        <title>
+          Costs, Feb: 9
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M253.3 115.17h7v7h-7Z"
+      >
+        <title>
+          Costs, Apr: 14
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M314.1 101.83h7v7h-7Z"
+      >
+        <title>
+          Costs, May: 16
+        </title>
+      </path>
+    </g>
+    <g
+      class="mild-chart__series mild-chart__series--3"
+    >
+      <path
+        class="mild-chart__line"
+        d="M74.4 185.33L135.2 152L196 172L256.8 145.33L317.6 118.67"
+      />
+      <path
+        class="mild-chart__marker"
+        d="M74.4 180.78L78.95 185.33L74.4 189.88000000000002L69.85000000000001 185.33Z"
+      >
+        <title>
+          Profit, Jan: 4
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M135.2 147.45L139.75 152L135.2 156.55L130.64999999999998 152Z"
+      >
+        <title>
+          Profit, Feb: 9
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M196 167.45L200.55 172L196 176.55L191.45 172Z"
+      >
+        <title>
+          Profit, Mar: 6
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M256.8 140.78L261.35 145.33L256.8 149.88000000000002L252.25 145.33Z"
+      >
+        <title>
+          Profit, Apr: 10
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M317.6 114.12L322.15000000000003 118.67L317.6 123.22L313.05 118.67Z"
+      >
+        <title>
+          Profit, May: 14
+        </title>
+      </path>
+    </g>
+    <g
+      class="mild-chart__series mild-chart__series--4"
+    >
+      <path
+        class="mild-chart__line"
+        d="M74.4 145.33L135.2 118.67L196 105.33L256.8 78.67L317.6 38.67"
+      />
+      <path
+        class="mild-chart__marker"
+        d="M74.4 141.13000000000002L78.60000000000001 148.83L70.2 148.83Z"
+      >
+        <title>
+          Forecast, Jan: 10
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M135.2 114.47L139.39999999999998 122.17L131 122.17Z"
+      >
+        <title>
+          Forecast, Feb: 14
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M196 101.13L200.2 108.83L191.8 108.83Z"
+      >
+        <title>
+          Forecast, Mar: 16
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M256.8 74.47L261 82.17L252.60000000000002 82.17Z"
+      >
+        <title>
+          Forecast, Apr: 20
+        </title>
+      </path>
+      <path
+        class="mild-chart__marker"
+        d="M317.6 34.47L321.8 42.17L313.40000000000003 42.17Z"
+      >
+        <title>
+          Forecast, May: 26
+        </title>
+      </path>
+    </g>
+  </svg>
+  <p
+    class="mild-chart__description"
+    id=":r6:-description"
+  >
+    Line chart with 4 series and 5 categories.
+  </p>
+  <ul
+    class="mild-chart__legend"
+  >
+    <li
+      class="mild-chart__legend-item mild-chart__series--1"
+    >
+      <svg
+        aria-hidden="true"
+        class="mild-chart__swatch"
+        focusable="false"
+        viewBox="-6 -6 12 12"
+      >
+        <path
+          d="M-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z"
+        />
+      </svg>
+      Sales
+    </li>
+    <li
+      class="mild-chart__legend-item mild-chart__series--2"
+    >
+      <svg
+        aria-hidden="true"
+        class="mild-chart__swatch"
+        focusable="false"
+        viewBox="-6 -6 12 12"
+      >
+        <path
+          d="M-3.5 -3.5h7v7h-7Z"
+        />
+      </svg>
+      Costs
+    </li>
+    <li
+      class="mild-chart__legend-item mild-chart__series--3"
+    >
+      <svg
+        aria-hidden="true"
+        class="mild-chart__swatch"
+        focusable="false"
+        viewBox="-6 -6 12 12"
+      >
+        <path
+          d="M0 -4.55L4.55 0L0 4.55L-4.55 0Z"
+        />
+      </svg>
+      Profit
+    </li>
+    <li
+      class="mild-chart__legend-item mild-chart__series--4"
+    >
+      <svg
+        aria-hidden="true"
+        class="mild-chart__swatch"
+        focusable="false"
+        viewBox="-6 -6 12 12"
+      >
+        <path
+          d="M0 -4.2L4.2 3.5L-4.2 3.5Z"
+        />
+      </svg>
+      Forecast
+    </li>
+  </ul>
+  <button
+    aria-controls=":r6:-table"
+    aria-expanded="false"
+    class="mild-chart__toggle"
+    type="button"
+  >
+    Show data table
+  </button>
+  <div
+    class="mild-chart__table-wrap is-hidden"
+    id=":r6:-table"
+  >
+    <table
+      class="mild-chart__table"
+    >
+      <caption>
+        Monthly results
+      </caption>
+      <thead>
+        <tr>
+          <th
+            scope="col"
+          >
+            Category
+          </th>
+          <th
+            scope="col"
+          >
+            Sales
+          </th>
+          <th
+            scope="col"
+          >
+            Costs
+          </th>
+          <th
+            scope="col"
+          >
+            Profit
+          </th>
+          <th
+            scope="col"
+          >
+            Forecast
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th
+            scope="row"
+          >
+            Jan
+          </th>
+          <td>
+            12
+          </td>
+          <td>
+            8
+          </td>
+          <td>
+            4
+          </td>
+          <td>
+            10
+          </td>
+        </tr>
+        <tr>
+          <th
+            scope="row"
+          >
+            Feb
+          </th>
+          <td>
+            18
+          </td>
+          <td>
+            9
+          </td>
+          <td>
+            9
+          </td>
+          <td>
+            14
+          </td>
+        </tr>
+        <tr>
+          <th
+            scope="row"
+          >
+            Mar
+          </th>
+          <td>
+            15
+          </td>
+          <td>
+            —
+          </td>
+          <td>
+            6
+          </td>
+          <td>
+            16
+          </td>
+        </tr>
+        <tr>
+          <th
+            scope="row"
+          >
+            Apr
+          </th>
+          <td>
+            24
+          </td>
+          <td>
+            14
+          </td>
+          <td>
+            10
+          </td>
+          <td>
+            20
+          </td>
+        </tr>
+        <tr>
+          <th
+            scope="row"
+          >
+            May
+          </th>
+          <td>
+            30
+          </td>
+          <td>
+            16
+          </td>
+          <td>
+            14
+          </td>
+          <td>
+            26
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+`;

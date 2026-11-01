@@ -14,6 +14,7 @@
     "typecheck": "vue-tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@mild-ui/chart": "workspace:*",
     "@mild-ui/core": "workspace:*",
     "@mild-ui/map": "workspace:*",
     "@mild-ui/vue": "workspace:*",

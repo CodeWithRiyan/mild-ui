@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
+    "@mild-ui/chart": "workspace:*",
     "@mild-ui/core": "workspace:*",
     "@mild-ui/map": "workspace:*",
     "@mild-ui/react": "workspace:*",
