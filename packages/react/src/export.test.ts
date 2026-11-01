@@ -92,12 +92,6 @@ const HOOK_EXPORTS = [
   "useMachine",
   "useHydrated",
   "useCalendar",
-] as const;
-const HOOK_EXPORTS = [
-  "useTheme",
-  "useColorMode",
-  "useMachine",
-  "useHydrated",
   "useCombobox",
 ] as const;
 

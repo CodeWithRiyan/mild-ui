@@ -92,12 +92,6 @@ const COMPOSABLE_EXPORTS = [
   "useMachine",
   "useId",
   "useCalendar",
-] as const;
-const COMPOSABLE_EXPORTS = [
-  "useTheme",
-  "useColorMode",
-  "useMachine",
-  "useId",
   "useCombobox",
 ] as const;
 
