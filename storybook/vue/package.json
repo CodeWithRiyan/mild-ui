@@ -15,7 +15,9 @@
   },
   "dependencies": {
     "@mild-ui/core": "workspace:*",
+    "@mild-ui/map": "workspace:*",
     "@mild-ui/vue": "workspace:*",
+    "maplibre-gl": "^5.0.0",
     "lucide-vue-next": "^0.284.0",
     "vue": "^3.5.44"
   },

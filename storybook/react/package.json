@@ -16,7 +16,9 @@
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
     "@mild-ui/core": "workspace:*",
+    "@mild-ui/map": "workspace:*",
     "@mild-ui/react": "workspace:*",
+    "maplibre-gl": "^5.0.0",
     "lucide-react": "^0.284.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

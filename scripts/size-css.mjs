@@ -40,9 +40,9 @@ export function partialsFromSource(source, partials) {
   return found;
 }
 
-function readComponentSources(directory) {
+function readComponentSources(directory, sourceFile) {
   return readdirSync(directory)
-    .filter((file) => SOURCE_FILE.test(file) && !TEST_FILE.test(file))
+    .filter((file) => sourceFile.test(file) && !TEST_FILE.test(file))
     .map((file) => readFileSync(join(directory, file), "utf8"))
     .join("\n");
 }
@@ -51,7 +51,7 @@ function readComponentSources(directory) {
  * Builds a function `cssFor(exportName) -> gzip bytes` for one package. Partials are compiled
  * with the sass version of @mild-ui/core, once each.
  */
-export function createCssSlicer({ root, componentsDir }) {
+export function createCssSlicer({ root, componentsDir, sourceFile = SOURCE_FILE }) {
   const coreDir = join(root, "packages", "core");
   const sass = createRequire(join(coreDir, "package.json"))("sass");
   const partialsDir = join(coreDir, "src", "sass", "components");
@@ -75,7 +75,7 @@ export function createCssSlicer({ root, componentsDir }) {
   return function cssFor(exportName) {
     const directory = componentDirectoryFor(exportName, directories);
     if (!directory || !existsSync(join(componentsDir, directory))) return 0;
-    const source = readComponentSources(join(componentsDir, directory));
+    const source = readComponentSources(join(componentsDir, directory), sourceFile);
     const css = [...partialsFromSource(source, partials)].sort().map(compile).join("");
     return css ? gzipSync(css).byteLength : 0;
   };

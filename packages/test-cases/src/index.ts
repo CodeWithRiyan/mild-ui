@@ -83,3 +83,4 @@ export { drawerCases } from "./cases/drawer.cases";
 export { commandPaletteCases } from "./cases/command-palette.cases";
 export { comboboxCases } from "./cases/combobox.cases";
 export { copyButtonCases } from "./cases/copy-button.cases";
+export { mapViewCases } from "./cases/map-view.cases";

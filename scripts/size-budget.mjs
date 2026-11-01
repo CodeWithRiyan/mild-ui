@@ -19,6 +19,7 @@
 //   pnpm size:vue --update       # Vue: rewrite the budgets
 //   pnpm size:primitives         # primitives: check (included in `pnpm size` runs in CI)
 //   node scripts/size-budget.mjs --package vue --compare   # Vue next to the React budgets
+//   node scripts/size-budget.mjs --package map-react        # @mild-ui/map: also map-vue
 //
 // Run after `pnpm --filter "./packages/*" build`.
 import { build } from "esbuild";
@@ -75,6 +76,28 @@ const TARGETS = {
     budgetFile: join(root, "size-budget.vue.json"),
     componentsDir: join(root, "packages", "vue", "src", "components"),
   },
+  // @mild-ui/map ships one entry per framework, each measured like a component package. Its
+  // stylesheet is the core `mild-map-view` partial, sliced in per component; MapLibre is external.
+  "map-react": {
+    name: "@mild-ui/map/react",
+    dir: join(root, "packages", "map"),
+    entry: join(root, "packages", "map", "dist", "react", "index.js"),
+    css: null,
+    external: ["react", "react-dom", "react/jsx-runtime", "maplibre-gl"],
+    budgetFile: join(root, "size-budget.map-react.json"),
+    componentsDir: join(root, "packages", "map", "src", "react"),
+    sourceFile: /\.(tsx?|vue)$/,
+  },
+  "map-vue": {
+    name: "@mild-ui/map/vue",
+    dir: join(root, "packages", "map"),
+    entry: join(root, "packages", "map", "dist", "vue", "index.js"),
+    css: null,
+    external: ["vue", "maplibre-gl"],
+    budgetFile: join(root, "size-budget.map-vue.json"),
+    componentsDir: join(root, "packages", "map", "src", "vue"),
+    sourceFile: /\.(tsx?|vue)$/,
+  },
   primitives: {
     name: "@mild-ui/primitives",
     dir: join(root, "packages", "primitives"),
@@ -89,7 +112,9 @@ const TARGETS = {
 
 const config = TARGETS[target];
 if (!config) {
-  console.error(`size-budget: unknown --package "${target}" (expected react or vue).`);
+  console.error(
+    `size-budget: unknown --package "${target}" (expected react, vue, map-react, map-vue or primitives).`,
+  );
   process.exit(1);
 }
 
@@ -158,7 +183,11 @@ const otherBudgets =
     : null;
 
 const cssFor = config.componentsDir
-  ? createCssSlicer({ root, componentsDir: config.componentsDir })
+  ? createCssSlicer({
+      root,
+      componentsDir: config.componentsDir,
+      sourceFile: config.sourceFile,
+    })
   : () => 0;
 /** JS plus the component's own CSS slice, both gzipped. */
 async function measure(name) {
@@ -257,7 +286,7 @@ if (update) {
 }
 
 if (failures > 0) {
-  const flag = target === "react" ? "" : `:${target}`;
+  const flag = target === "react" ? "" : `:${target.replace(/-(react|vue)$/, "")}`;
   console.error(
     `\nsize-budget: ${failures} problem(s). Shrink the code, or raise the budget on purpose with pnpm size:update${flag}.`,
   );

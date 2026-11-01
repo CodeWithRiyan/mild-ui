@@ -33,6 +33,9 @@ const config: StorybookConfig = {
     config.resolve = config.resolve || {};
     config.resolve.alias = {
       ...config.resolve.alias,
+      // Specific entries first: the plain "@mild-ui/map" key also matches its sub-paths.
+      "@mild-ui/map/react": resolve(__dirname, "../../../packages/map/src/react/index.ts"),
+      "@mild-ui/map/vue": resolve(__dirname, "../../../packages/map/src/vue/index.ts"),
       "@mild-ui/vue": resolve(__dirname, "../../../packages/vue/src"),
       "@mild-ui/core": resolve(__dirname, "../../../packages/core/src"),
     };

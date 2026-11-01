@@ -3,7 +3,14 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [
-    ["@mild-ui/core", "@mild-ui/react", "@mild-ui/vue", "@mild-ui/tokens", "@mild-ui/primitives"]
+    [
+      "@mild-ui/core",
+      "@mild-ui/react",
+      "@mild-ui/vue",
+      "@mild-ui/tokens",
+      "@mild-ui/primitives",
+      "@mild-ui/map"
+    ]
   ],
   "linked": [],
   "access": "public",

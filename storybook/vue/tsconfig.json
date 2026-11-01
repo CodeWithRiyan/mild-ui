@@ -16,6 +16,8 @@
     "baseUrl": ".",
     "paths": {
       "@mild-ui/vue": ["../../packages/vue/src"],
+      "@mild-ui/map/react": ["../../packages/map/src/react/index.ts"],
+      "@mild-ui/map/vue": ["../../packages/map/src/vue/index.ts"],
       "@mild-ui/primitives/*": ["../../packages/primitives/src/*"]
     }
   },

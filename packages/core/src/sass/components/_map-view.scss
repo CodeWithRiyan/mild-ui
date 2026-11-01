@@ -1,0 +1,94 @@
+// packages/core/src/sass/components/_map-view.scss
+/// MapView styling (@mild-ui/map): the frame around a MapLibre map, its status overlays, the
+/// always-visible attribution and the marker pins. MapLibre's own stylesheet
+/// (`maplibre-gl/dist/maplibre-gl.css`) still styles the canvas.
+/// @group components
+
+@use "../mixins/layout";
+
+.mild-map-view {
+  --mild-map-view-height: 24rem;
+
+  position: relative;
+  display: block;
+  height: var(--mild-map-view-height);
+  overflow: hidden;
+  color: var(--mild-foreground);
+  background-color: var(--mild-muted);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-lg);
+
+  &__viewport {
+    position: absolute;
+    inset: 0;
+
+    &:focus-visible {
+      outline: var(--mild-outline-width) solid var(--mild-ring);
+      outline-offset: calc(var(--mild-ring-offset-width) * -1);
+    }
+  }
+
+  // Read by screen readers through aria-describedby; never shown.
+  &__hint {
+    @include layout.visually-hidden;
+  }
+
+  &__overlay {
+    position: absolute;
+    top: var(--mild-space-3);
+    left: 50%;
+    z-index: var(--mild-z-raised);
+    max-width: calc(100% - var(--mild-space-6));
+    padding: var(--mild-space-2) var(--mild-space-4);
+    font-size: var(--mild-font-size-sm);
+    color: var(--mild-foreground);
+    background-color: var(--mild-background);
+    border: var(--mild-border-width) solid var(--mild-border);
+    border-radius: var(--mild-radius-md);
+    box-shadow: var(--mild-shadow-md);
+    transform: translateX(-50%);
+
+    &--error {
+      color: var(--mild-tone-danger-700);
+      border-color: var(--mild-tone-danger-600);
+    }
+  }
+
+  // Credit for the map data: a legal requirement of most tile sources, so it stays on screen.
+  &__attribution {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: var(--mild-z-raised);
+    margin: 0;
+    padding: var(--mild-space-1) var(--mild-space-2);
+    font-size: var(--mild-font-size-xs);
+    color: var(--mild-foreground);
+    background-color: var(--mild-background);
+    border-top-left-radius: var(--mild-radius-md);
+    opacity: 0.9;
+  }
+
+  // The pin is a filled dot; it is an image or button for assistive technology, not decoration.
+  &__marker {
+    width: var(--mild-space-5);
+    height: var(--mild-space-5);
+    background-color: var(--mild-tone-primary-600);
+    border: var(--mild-border-width) solid var(--mild-background);
+    border-radius: 50%;
+    box-shadow: var(--mild-shadow-md);
+
+    &[role="button"] {
+      cursor: grab;
+
+      &:active {
+        cursor: grabbing;
+      }
+
+      &:focus-visible {
+        outline: var(--mild-outline-width) solid var(--mild-ring);
+        outline-offset: var(--mild-ring-offset-width);
+      }
+    }
+  }
+}

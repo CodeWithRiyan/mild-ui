@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { findDisallowedRuntimeDeps } from "./check-runtime-deps.mjs";
+import { findDisallowedRuntimeDeps, findPeerProblems } from "./check-runtime-deps.mjs";
 
 const script = join(dirname(fileURLToPath(import.meta.url)), "check-runtime-deps.mjs");
 let sandbox;
@@ -44,12 +44,80 @@ describe("findDisallowedRuntimeDeps", () => {
   });
 });
 
+describe("findPeerProblems", () => {
+  const mapManifest = (overrides = {}) => ({
+    name: "@mild-ui/map",
+    peerDependencies: { "maplibre-gl": "^5", react: "^18", "react-dom": "^18", vue: "^3" },
+    peerDependenciesMeta: {
+      react: { optional: true },
+      "react-dom": { optional: true },
+      vue: { optional: true },
+    },
+    ...overrides,
+  });
+
+  it("accepts the react and vue peers anywhere", () => {
+    const manifest = { name: "@mild-ui/react", peerDependencies: { react: "^18", vue: "^3" } };
+    assert.deepEqual(findPeerProblems(manifest), []);
+  });
+
+  it("accepts the map package: maplibre-gl required, the frameworks optional", () => {
+    assert.deepEqual(findPeerProblems(mapManifest()), []);
+  });
+
+  it("flags a peer dependency outside the allowlist", () => {
+    const manifest = { name: "@mild-ui/react", peerDependencies: { lodash: "^4" } };
+    assert.deepEqual(findPeerProblems(manifest), ['peer dependency "lodash" is not allowed']);
+  });
+
+  it("keeps maplibre-gl out of every package but map", () => {
+    const manifest = { name: "@mild-ui/react", peerDependencies: { "maplibre-gl": "^5" } };
+    assert.deepEqual(findPeerProblems(manifest), [
+      'peer dependency "maplibre-gl" is only allowed in @mild-ui/map',
+    ]);
+  });
+
+  it("flags a map package whose framework peers are required", () => {
+    const manifest = mapManifest({ peerDependenciesMeta: { react: { optional: true } } });
+    assert.deepEqual(findPeerProblems(manifest), [
+      'peer dependency "react-dom" must be optional in @mild-ui/map',
+      'peer dependency "vue" must be optional in @mild-ui/map',
+    ]);
+  });
+
+  it("flags a map package that makes maplibre-gl optional or drops it", () => {
+    const optional = mapManifest({
+      peerDependenciesMeta: {
+        "maplibre-gl": { optional: true },
+        react: { optional: true },
+        "react-dom": { optional: true },
+        vue: { optional: true },
+      },
+    });
+    assert.deepEqual(findPeerProblems(optional), [
+      'peer dependency "maplibre-gl" must be required in @mild-ui/map',
+    ]);
+    const missing = mapManifest({ peerDependencies: { vue: "^3" } });
+    assert.deepEqual(findPeerProblems(missing), [
+      'peer dependency "maplibre-gl" must be required in @mild-ui/map',
+    ]);
+  });
+});
+
 describe("check-runtime-deps CLI", () => {
   const run = () => spawnSync("node", [script, sandbox], { encoding: "utf8" });
 
   it("exits 0 when every package is within the allowlist", () => {
     writeManifest("ok", { dependencies: { clsx: "^2" } });
     assert.equal(run().status, 0);
+  });
+
+  it("exits 1 when a package declares a peer dependency outside the allowlist", () => {
+    writeManifest("peer-bad", { peerDependencies: { lodash: "^4" } });
+    const result = run();
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /peer-bad.*lodash/s);
+    rmSync(join(sandbox, "packages", "peer-bad"), { recursive: true, force: true });
   });
 
   it("exits 1 and names the offender when a runtime dep is outside the allowlist", () => {

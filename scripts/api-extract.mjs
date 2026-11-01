@@ -19,7 +19,7 @@ import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const LOCKED_PACKAGES = ["primitives", "react"];
+const LOCKED_PACKAGES = ["primitives", "react", "map"];
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const extractor = join(root, "node_modules", ".bin", "api-extractor");

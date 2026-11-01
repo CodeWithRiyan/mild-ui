@@ -58,6 +58,7 @@ const EXPECTED_COMPONENTS = [
   "Link",
   "List",
   "Map",
+  "MapView",
   "Menu",
   "Popover",
   "Portal",

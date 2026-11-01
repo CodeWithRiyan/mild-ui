@@ -19,6 +19,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "@mild-ui/react": ["../../packages/react/src"],
+      "@mild-ui/map/react": ["../../packages/map/src/react/index.ts"],
+      "@mild-ui/map/vue": ["../../packages/map/src/vue/index.ts"],
       "@mild-ui/primitives/*": ["../../packages/primitives/src/*"]
     }
   },
