@@ -269,11 +269,106 @@ function clampDay(value: CalendarDay, min?: CalendarDay | null, max?: CalendarDa
 // @public (undocumented)
 function clampTime(value: TimeValue, min?: TimeValue | null, max?: TimeValue | null): TimeValue;
 
+declare namespace combobox {
+    export {
+        filterOptions,
+        createCombobox,
+        ComboboxOptions,
+        ComboboxInstance,
+        FilterableOption
+    }
+}
+
+// @public (undocumented)
+interface ComboboxInstance {
+    destroy: () => void;
+    getActiveValue: () => string | null;
+    refresh: () => void;
+    setActiveValue: (value: string | null) => void;
+}
+
+// @public
+interface ComboboxOptions {
+    autoHighlight?: boolean;
+    getList: () => HTMLElement | null;
+    input: HTMLInputElement;
+    isOpen: () => boolean;
+    listId: string;
+    loop?: boolean;
+    onActiveChange?: (value: string | null) => void;
+    onOpenChange?: (open: boolean) => void;
+    onSelect?: (value: string) => void;
+}
+
+// @public (undocumented)
+interface CommandGroup<T extends CommandItem> {
+    // (undocumented)
+    group: string | undefined;
+    // (undocumented)
+    items: T[];
+}
+
+// @public
+interface CommandItem {
+    // (undocumented)
+    disabled?: boolean;
+    group?: string;
+    // (undocumented)
+    id: string;
+    keywords?: readonly string[];
+    // (undocumented)
+    label: string;
+}
+
+declare namespace commandPalette {
+    export {
+        filterCommands,
+        groupCommands,
+        createHotkey,
+        CommandItem,
+        CommandGroup,
+        HotkeyOptions,
+        HotkeyInstance
+    }
+}
+
 // @public (undocumented)
 function compareDays(a: CalendarDay, b: CalendarDay): number;
 
 // @public (undocumented)
 function compareTimes(a: TimeValue, b: TimeValue): number;
+
+// @public (undocumented)
+interface CopierInstance {
+    copy: (text: string) => Promise<boolean>;
+    destroy: () => void;
+    // (undocumented)
+    getStatus: () => CopyStatus;
+}
+
+// @public (undocumented)
+interface CopierOptions {
+    onCopy?: (text: string) => void;
+    onError?: (error: Error) => void;
+    onStatusChange?: (status: CopyStatus) => void;
+    resetDelay?: number;
+}
+
+declare namespace copy {
+    export {
+        copyText,
+        createCopier,
+        CopyStatus,
+        CopierOptions,
+        CopierInstance
+    }
+}
+
+// @public (undocumented)
+type CopyStatus = "idle" | "copied" | "error";
+
+// @public
+function copyText(text: string): Promise<void>;
 
 // @public (undocumented)
 function createAccordion(options: AccordionOptions): AccordionInstance;
@@ -285,10 +380,19 @@ function createCalendar(options: CalendarOptions): CalendarInstance;
 function createCheckbox(options: CheckboxOptions): CheckboxInstance;
 
 // @public (undocumented)
+function createCombobox(options: ComboboxOptions): ComboboxInstance;
+
+// @public (undocumented)
+function createCopier(options?: CopierOptions): CopierInstance;
+
+// @public (undocumented)
 function createDialog(options: DialogOptions): DialogInstance;
 
 // @public (undocumented)
 function createField(options: FieldOptions): FieldInstance;
+
+// @public (undocumented)
+function createHotkey(options: HotkeyOptions): HotkeyInstance;
 
 // @public (undocumented)
 function createHoverIntent(options: HoverIntentOptions): HoverIntentInstance;
@@ -434,6 +538,18 @@ interface FieldOptions {
     label?: HTMLElement | null;
 }
 
+// @public (undocumented)
+interface FilterableOption {
+    // (undocumented)
+    label: string;
+}
+
+// @public
+function filterCommands<T extends CommandItem>(commands: readonly T[], query: string): T[];
+
+// @public
+function filterOptions<T extends FilterableOption>(options: readonly T[], query: string): T[];
+
 // @public
 function firstDayOfWeek(locale: string): WeekdayIndex_2;
 
@@ -465,6 +581,22 @@ function fromCalendarDay(value: CalendarDay): Date;
 
 // @public
 function getOverlayDepth(): number;
+
+// @public
+function groupCommands<T extends CommandItem>(commands: readonly T[]): CommandGroup<T>[];
+
+// @public (undocumented)
+interface HotkeyInstance {
+    // (undocumented)
+    destroy: () => void;
+}
+
+// @public (undocumented)
+interface HotkeyOptions {
+    combo?: string;
+    onTrigger: (event: KeyboardEvent) => void;
+    target?: EventTarget;
+}
 
 // @public (undocumented)
 interface HoverIntentInstance {
@@ -574,6 +706,7 @@ interface MenuOptions {
     positionSub?: (item: HTMLElement, sub: HTMLElement) => () => void;
     trigger?: HTMLElement | null;
 }
+
 // @public
 function monthLabel(value: CalendarDay, locale: string): string;
 

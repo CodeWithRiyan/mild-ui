@@ -7,6 +7,7 @@
 import { createSSRApp, h, type Component } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { describe, expect, it } from "vitest";
+import CommandPaletteBody from "./components/CommandPalette/CommandPaletteBody.vue";
 import {
   Accordion,
   AccordionContent,
@@ -61,6 +62,11 @@ import {
   MenuSeparator,
   MenuSub,
   Popover,
+  Drawer,
+  DrawerContent,
+  CommandPalette,
+  Combobox,
+  CopyButton,
   HoverCard,
   Menu,
   ContextMenu,
@@ -704,6 +710,71 @@ describe("server rendering", () => {
           { trigger: () => h("div", "Canvas"), default: () => "Body" },
         ),
       ['tabindex="0"', "Canvas"],
+    ],
+    [
+      "Drawer",
+      () =>
+        render(Drawer, { open: true }, () =>
+          h(DrawerContent, { "aria-label": "Filters" }, () => "Body"),
+        ),
+      ["<!---->"],
+    ],
+    [
+      "CommandPalette",
+      () => render(CommandPalette, { commands: [{ id: "a", label: "Alpha" }], defaultOpen: true }),
+      ["<!---->"],
+    ],
+    [
+      "Combobox",
+      () => render(Combobox, { options: [{ value: "a", label: "Apple" }], "aria-label": "Fruit" }),
+      ['aria-label="Toggle options"', 'aria-expanded="false"', "mild-combobox__toggle"],
+    ],
+    ["CopyButton", () => render(CopyButton, { value: "x" }), ["mild-copy-button", 'role="status"']],
+    [
+      "CopyButton with text",
+      () => render(CopyButton, { value: "x" }, () => "Copy command"),
+      ["mild-button", "Copy command"],
+    ],
+    [
+      "CommandPalette body (mounts after hydration, so rendered directly)",
+      () =>
+        render(CommandPaletteBody, {
+          commands: [
+            { id: "a", label: "Alpha", group: "G", shortcut: "A" },
+            { id: "b", label: "Beta" },
+          ],
+          loading: false,
+          error: false,
+          label: "Command palette",
+          placeholder: "Search",
+          emptyMessage: "No results",
+          loadingMessage: "Loading",
+          errorMessage: "Failed",
+          formatResultCount: (count: number) => `${count} results`,
+        }),
+      [
+        "mild-command-palette__input",
+        "Alpha",
+        "mild-command-palette__shortcut",
+        "Beta",
+        "2 results",
+      ],
+    ],
+    [
+      "CommandPalette body without commands",
+      () =>
+        render(CommandPaletteBody, {
+          commands: [],
+          loading: true,
+          error: false,
+          label: "Command palette",
+          placeholder: "Search",
+          emptyMessage: "No results",
+          loadingMessage: "Loading",
+          errorMessage: "Failed",
+          formatResultCount: (count: number) => `${count} results`,
+        }),
+      ["mild-command-palette__status", "Loading", 'aria-busy="true"'],
     ],
     ["Portal", () => render(Portal, {}, () => h("i", "layered")), ["<!---->"]],
     [

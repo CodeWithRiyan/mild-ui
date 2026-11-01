@@ -24,10 +24,14 @@ const COMPONENT_EXPORTS = [
   "CloseButton",
   "Code",
   "Collapsible",
+  "Combobox",
+  "CommandPalette",
   "Container",
+  "CopyButton",
   "ContextMenu",
   "Dialog",
   "Divider",
+  "Drawer",
   "Flex",
   "Form",
   "Grid",
@@ -88,6 +92,13 @@ const HOOK_EXPORTS = [
   "useMachine",
   "useHydrated",
   "useCalendar",
+] as const;
+const HOOK_EXPORTS = [
+  "useTheme",
+  "useColorMode",
+  "useMachine",
+  "useHydrated",
+  "useCombobox",
 ] as const;
 
 // Compound / supporting component parts that are part of the public API too.
@@ -159,6 +170,14 @@ const COMPOUND_EXPORTS = [
   "MenuLabel",
   "MenuSeparator",
   "MenuSub",
+  // Drawer
+  "DrawerContent",
+  "DrawerHeader",
+  "DrawerTitle",
+  "DrawerDescription",
+  "DrawerBody",
+  "DrawerFooter",
+  "DrawerCloseButton",
   // Tabs
   "TabsList",
   "TabsTrigger",

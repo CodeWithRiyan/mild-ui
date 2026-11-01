@@ -222,3 +222,14 @@ describe("layout helpers", () => {
     expect(responsiveClasses({ lg: 5 }, toClass)).toEqual(["lg-5"]);
   });
 });
+
+describe("sliderPercent", () => {
+  it("places a value between min and max, clamped to the track", async () => {
+    const { sliderPercent } = await import("./slider");
+    expect(sliderPercent(25, 0, 100)).toBe(25);
+    expect(sliderPercent(-5, 0, 100)).toBe(0);
+    expect(sliderPercent(150, 0, 100)).toBe(100);
+    expect(sliderPercent(5, 10, 10)).toBe(0);
+    expect(sliderPercent(5, 10, 0)).toBe(0);
+  });
+});

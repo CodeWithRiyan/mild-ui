@@ -1,0 +1,108 @@
+// packages/core/src/sass/components/_command-palette.scss
+/// Command palette styling: a search field over a grouped list of commands inside a dialog.
+/// It reuses the modal overlay and panel; this file lays out the search and the list.
+/// @group components
+
+@use "../mixins/layout";
+@use "../mixins/motion";
+
+.mild-modal-overlay.mild-command-palette-overlay {
+  align-items: flex-start;
+  padding-top: 12vh;
+}
+
+.mild-modal-content.mild-command-palette {
+  max-width: 36rem;
+  max-height: 70vh;
+}
+
+.mild-command-palette {
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: var(--mild-space-2);
+    padding: 0 var(--mild-space-4);
+    color: var(--mild-muted-foreground);
+    border-bottom: var(--mild-border-width) solid var(--mild-border);
+
+    svg {
+      flex-shrink: 0;
+      width: var(--mild-space-4);
+      height: var(--mild-space-4);
+    }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: var(--mild-space-12);
+    font: inherit;
+    font-size: var(--mild-font-size-base);
+    color: var(--mild-foreground);
+    background: none;
+    border: 0;
+    outline: none;
+
+    &::placeholder {
+      color: var(--mild-muted-foreground);
+    }
+  }
+
+  &__list {
+    overflow-y: auto;
+    padding: var(--mild-space-2);
+  }
+
+  &__group + &__group {
+    margin-top: var(--mild-space-2);
+  }
+
+  &__heading {
+    padding: var(--mild-space-1-5) var(--mild-space-2);
+    font-size: var(--mild-font-size-xs);
+    font-weight: var(--mild-font-weight-medium);
+    color: var(--mild-muted-foreground);
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mild-space-3);
+    padding: var(--mild-space-2) var(--mild-space-3);
+    font-size: var(--mild-font-size-sm);
+    cursor: pointer;
+    user-select: none;
+    border-radius: var(--mild-radius-sm);
+
+    &[data-active="true"] {
+      background-color: var(--mild-accent);
+    }
+
+    &[aria-disabled="true"] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__shortcut {
+    flex-shrink: 0;
+    font-size: var(--mild-font-size-xs);
+    color: var(--mild-muted-foreground);
+  }
+
+  &__status {
+    padding: var(--mild-space-6) var(--mild-space-4);
+    font-size: var(--mild-font-size-sm);
+    text-align: center;
+    color: var(--mild-muted-foreground);
+
+    &--error {
+      color: var(--mild-tone-danger-600);
+    }
+  }
+
+  &__announcer {
+    @include layout.visually-hidden;
+  }
+}

@@ -50,3 +50,7 @@ export * from "./tabs";
 export * from "./disclosure";
 export * from "./data-display";
 export * from "./table";
+export * from "./drawer";
+export * from "./copy-button";
+export * from "./combobox";
+export * from "./command-palette";

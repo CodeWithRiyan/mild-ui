@@ -67,3 +67,7 @@ export * from "./Popover";
 export * from "./HoverCard";
 export * from "./Menu";
 export * from "./ContextMenu";
+export * from "./Drawer";
+export * from "./CommandPalette";
+export * from "./Combobox";
+export * from "./CopyButton";

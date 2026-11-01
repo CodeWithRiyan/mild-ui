@@ -51,3 +51,21 @@ describe("RangeSlider keyboard (APG multi-thumb slider pattern)", () => {
     expect(screen.getByRole("slider", { name: "Maximum" })).toHaveAttribute("aria-valuenow", "100");
   });
 });
+
+describe("RangeSlider controlled by modelValue", () => {
+  it("reports the new pair and leaves the shown value to the parent", async () => {
+    const user = userEvent.setup();
+    const changes: Array<readonly [number, number]> = [];
+    render(
+      h(RangeSlider, {
+        "aria-label": "Price",
+        modelValue: [20, 70],
+        "onUpdate:modelValue": (pair: readonly [number, number]) => changes.push(pair),
+      }),
+    );
+    await user.tab();
+    await user.keyboard("{ArrowRight}");
+    expect(changes).toEqual([[21, 70]]);
+    expect(screen.getAllByRole("slider")[0]).toHaveAttribute("aria-valuenow", "20");
+  });
+});

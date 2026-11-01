@@ -37,6 +37,27 @@ describe("createFloatingLayer", () => {
     await vi.waitFor(() => expect(element.dataset.placement).toBeDefined());
     layer.destroy();
   });
+
+  it("makes the element as wide as its reference when matchWidth is set", async () => {
+    const reference = document.createElement("button");
+    reference.setAttribute("data-layout-reference", "");
+    const element = document.createElement("div");
+    document.body.append(reference, element);
+    const restore = mockLayout(
+      { left: 100, top: 100, width: 240, height: 40 },
+      { left: 0, top: 0, width: 50, height: 80 },
+      (candidate) => candidate === element,
+    );
+    const layer = createFloatingLayer(element, {
+      ...base,
+      matchWidth: true,
+      getReference: () => reference,
+      onDismiss: vi.fn(),
+    });
+    await vi.waitFor(() => expect(element.style.width).toBe("240px"));
+    layer.destroy();
+    restore();
+  });
 });
 
 describe("positionSubmenu", () => {

@@ -74,16 +74,16 @@ const shown = computed(() =>
 );
 const percents = computed(() => shown.value.map((v) => sliderPercent(v, props.min, props.max)));
 const rangeStyle = computed(() => ({
-  "--mild-slider-start": `${props.values.length > 1 ? (percents.value[0] ?? 0) : 0}%`,
-  "--mild-slider-end": `${percents.value[percents.value.length - 1] ?? 0}%`,
+  "--mild-slider-start": `${props.values.length > 1 ? (percents.value[0] as number) : 0}%`,
+  "--mild-slider-end": `${percents.value[percents.value.length - 1] as number}%`,
 }));
 
 function lowerBound(index: number): number {
-  return index > 0 ? (shown.value[index - 1] ?? props.min) : props.min;
+  return index > 0 ? (shown.value[index - 1] as number) : props.min;
 }
 
 function upperBound(index: number): number {
-  return index < shown.value.length - 1 ? (shown.value[index + 1] ?? props.max) : props.max;
+  return index < shown.value.length - 1 ? (shown.value[index + 1] as number) : props.max;
 }
 </script>
 
@@ -115,7 +115,7 @@ function upperBound(index: number): number {
         :aria-valuetext="getValueText?.(value)"
         :aria-disabled="disabled || undefined"
         :aria-invalid="invalid || undefined"
-        :style="{ '--mild-slider-position': `${percents[index] ?? 0}%` }"
+        :style="{ '--mild-slider-position': `${percents[index] as number}%` }"
       />
     </div>
     <template v-if="name">

@@ -243,6 +243,14 @@ const catalogue: Record<string, React.ReactElement> = {
       <UI.MenuItem>Cut</UI.MenuItem>
     </UI.ContextMenu>
   ),
+  Drawer: (
+    <UI.Drawer open>
+      <UI.DrawerContent aria-label="Filters">Body</UI.DrawerContent>
+    </UI.Drawer>
+  ),
+  CommandPalette: <UI.CommandPalette commands={[{ id: "a", label: "Alpha" }]} defaultOpen />,
+  Combobox: <UI.Combobox aria-label="Fruit" options={[{ value: "a", label: "Apple" }]} />,
+  CopyButton: <UI.CopyButton value="text" />,
   Portal: (
     <UI.Portal>
       <i>layered</i>
@@ -257,7 +265,7 @@ const componentNames = Object.keys(UI).filter(
     !name.startsWith("Theme") &&
     !name.startsWith("ColorMode") &&
     // Compound parts are exercised through their root.
-    !/^(Dialog|AlertDialog|Tabs|Accordion|Collapsible|Card|Form|Select|Radio|Input|Toggle|Breadcrumb|List|Grid|Skeleton|Stat|Tag|Toast|Avatar|Table|Menu)[A-Z]/.test(
+    !/^(Dialog|AlertDialog|Tabs|Accordion|Collapsible|Card|Form|Select|Radio|Input|Toggle|Breadcrumb|List|Grid|Skeleton|Stat|Tag|Toast|Avatar|Table|Menu|Drawer)[A-Z]/.test(
       name,
     ) &&
     ![
@@ -273,7 +281,7 @@ const componentNames = Object.keys(UI).filter(
     ].includes(name),
 );
 
-const PORTAL_ONLY = new Set(["Dialog", "AlertDialog"]);
+const PORTAL_ONLY = new Set(["Dialog", "AlertDialog", "Drawer", "CommandPalette"]);
 
 let container: HTMLDivElement;
 let root: Root | null = null;

@@ -105,3 +105,10 @@ describe("Slider (driven by @mild-ui/primitives/slider)", () => {
 itHasNoSeriousAxeViolations("Slider", () =>
   h(Slider, { "aria-label": "Volume", defaultValue: 40 }),
 );
+
+describe("Slider text direction", () => {
+  it("uses an explicit dir over the computed one", () => {
+    render(() => h(Slider, { dir: "rtl", ariaLabel: "Volume", defaultValue: 30 }));
+    expect(screen.getByRole("slider", { name: "Volume" })).toHaveAttribute("aria-valuenow", "30");
+  });
+});

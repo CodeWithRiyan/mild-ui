@@ -5,8 +5,9 @@ import { SliderControl } from "../Slider/SliderControl";
 
 const DEFAULT_THUMB_LABELS = ["Minimum", "Maximum"] as const;
 
-function asPair(values: readonly number[], fallback: readonly [number, number]): [number, number] {
-  return [values[0] ?? fallback[0], values[1] ?? fallback[1]];
+// The primitive always reports one value per thumb.
+function asPair(values: readonly number[]): [number, number] {
+  return [values[0] as number, values[1] as number];
 }
 
 /**
@@ -43,11 +44,11 @@ const RangeSlider = React.forwardRef<HTMLDivElement, RangeSliderProps>((props, r
       values={current}
       thumbLabels={thumbLabels}
       onValuesChange={(next) => {
-        const pair = asPair(next, current);
+        const pair = asPair(next);
         if (!isControlled) setInternal(pair);
         onValueChange?.(pair);
       }}
-      onValuesCommit={(next) => onValueCommit?.(asPair(next, current))}
+      onValuesCommit={(next) => onValueCommit?.(asPair(next))}
     />
   );
 });

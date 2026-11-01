@@ -47,7 +47,8 @@ const current = computed<readonly [number, number]>(() =>
 );
 
 function asPair(values: readonly number[]): [number, number] {
-  return [values[0] ?? current.value[0], values[1] ?? current.value[1]];
+  // The primitive always reports one value per thumb.
+  return [values[0] as number, values[1] as number];
 }
 
 function onChange(values: number[]): void {

@@ -66,3 +66,7 @@ export * from "./TimePicker";
 export * from "./DatePicker";
 export * from "./DateRangePicker";
 export * from "./DateTimePicker";
+export * from "./Drawer";
+export * from "./CommandPalette";
+export * from "./Combobox";
+export * from "./CopyButton";

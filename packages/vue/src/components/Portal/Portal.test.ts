@@ -49,6 +49,18 @@ describe("Portal", () => {
     expect(container).toContainElement(screen.getByText("Here"));
   });
 
+  it("moves its children between the container and place when disabled toggles", async () => {
+    const view = render(asComponent(() => h(Portal, { disabled: false }, () => h("p", "Movable"))));
+    await nextTick();
+    expect(view.container).not.toContainElement(screen.getByText("Movable"));
+    await view.rerender({});
+    view.unmount();
+    expect(screen.queryByText("Movable")).not.toBeInTheDocument();
+    const inPlace = render(asComponent(() => h(Portal, { disabled: true }, () => h("p", "Stays"))));
+    await nextTick();
+    expect(inPlace.container).toContainElement(screen.getByText("Stays"));
+  });
+
   it("keeps the keyboard path of its children intact", async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();

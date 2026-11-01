@@ -1,0 +1,20 @@
+// packages/core/src/sass/components/_copy-button.scss
+/// CopyButton styling: a button whose icon confirms (or reports the failure of) a copy.
+/// @group components
+
+@use "../mixins/layout";
+
+.mild-copy-button {
+  &--copied {
+    color: var(--mild-tone-success-600);
+  }
+
+  &--error {
+    color: var(--mild-tone-danger-600);
+  }
+
+  // The live region only speaks; the visible confirmation is the button itself.
+  &__status {
+    @include layout.visually-hidden;
+  }
+}

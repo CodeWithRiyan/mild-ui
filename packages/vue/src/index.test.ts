@@ -67,6 +67,10 @@ const COMPONENT_EXPORTS = [
   "HoverCard",
   "Menu",
   "ContextMenu",
+  "Drawer",
+  "CommandPalette",
+  "Combobox",
+  "CopyButton",
   "Portal",
   "Tabs",
   "Tag",
@@ -88,6 +92,13 @@ const COMPOSABLE_EXPORTS = [
   "useMachine",
   "useId",
   "useCalendar",
+] as const;
+const COMPOSABLE_EXPORTS = [
+  "useTheme",
+  "useColorMode",
+  "useMachine",
+  "useId",
+  "useCombobox",
 ] as const;
 
 // Compound / supporting component parts that are part of the public API too.
@@ -126,6 +137,14 @@ const COMPOUND_EXPORTS = [
   "ToastProvider",
   "ToastRegion",
   "useToast",
+  // Drawer
+  "DrawerContent",
+  "DrawerHeader",
+  "DrawerTitle",
+  "DrawerDescription",
+  "DrawerBody",
+  "DrawerFooter",
+  "DrawerCloseButton",
   // Menu
   "MenuItem",
   "MenuCheckboxItem",

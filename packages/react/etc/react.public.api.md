@@ -884,6 +884,123 @@ export type ColorToken = `${ColorName}-${ColorShade}` | "white" | "black" | `whi
 export type ColorValue = ColorToken;
 
 // @public
+export const Combobox: React_2.ForwardRefExoticComponent<ComboboxProps & React_2.RefAttributes<HTMLInputElement>>;
+
+// @public (undocumented)
+export interface ComboboxCoreProps extends ComboboxStateProps {
+    container?: PortalContainer;
+    emptyMessage?: string;
+    errorMessage?: string;
+    // (undocumented)
+    id?: string;
+    invalid?: boolean;
+    listLabel?: string;
+    loadingMessage?: string;
+    name?: string;
+    // (undocumented)
+    placeholder?: string;
+    // (undocumented)
+    required?: boolean;
+    // (undocumented)
+    size?: Size;
+    toggleLabel?: string;
+}
+
+// @public (undocumented)
+export interface ComboboxOption {
+    // (undocumented)
+    disabled?: boolean;
+    label: string;
+    value: string;
+}
+
+// @public (undocumented)
+export interface ComboboxProps extends ComboboxCoreProps, Omit<React_2.InputHTMLAttributes<HTMLInputElement>, keyof ComboboxCoreProps | "onChange" | "type" | "role" | "children"> {
+}
+
+// @public (undocumented)
+export interface ComboboxStateProps {
+    allowCustomValue?: boolean;
+    defaultInputValue?: string;
+    // (undocumented)
+    defaultOpen?: boolean;
+    defaultValue?: string | null;
+    // (undocumented)
+    disabled?: boolean;
+    error?: boolean;
+    filter?: ((options: readonly ComboboxOption[], query: string) => ComboboxOption[]) | null;
+    formatResultCount?: (count: number) => string;
+    inputValue?: string;
+    loading?: boolean;
+    onInputChange?: (inputValue: string) => void;
+    // (undocumented)
+    onOpenChange?: (open: boolean) => void;
+    onValueChange?: (value: string | null) => void;
+    open?: boolean;
+    options: readonly ComboboxOption[];
+    value?: string | null;
+}
+
+// @public (undocumented)
+export type ComboboxStatus = "error" | "loading" | "empty" | "ready";
+
+// @public (undocumented)
+export interface CommandItem {
+    // (undocumented)
+    disabled?: boolean;
+    group?: string;
+    // (undocumented)
+    id: string;
+    keywords?: readonly string[];
+    label: string;
+    onSelect?: (command: CommandItem) => void;
+    shortcut?: string;
+}
+
+// @public
+export function CommandPalette(input: CommandPaletteProps): React_2.ReactElement | null;
+
+// @public (undocumented)
+export namespace CommandPalette {
+    var // (undocumented)
+    displayName: string;
+}
+
+// @public (undocumented)
+export interface CommandPaletteCoreProps {
+    // (undocumented)
+    commands: readonly CommandItem[];
+    container?: PortalContainer;
+    // (undocumented)
+    defaultOpen?: boolean;
+    emptyMessage?: string;
+    error?: boolean;
+    // (undocumented)
+    errorMessage?: string;
+    filter?: ((commands: readonly CommandItem[], query: string) => CommandItem[]) | null;
+    formatResultCount?: (count: number) => string;
+    label?: string;
+    loading?: boolean;
+    // (undocumented)
+    loadingMessage?: string;
+    // (undocumented)
+    onOpenChange?: (open: boolean) => void;
+    onQueryChange?: (query: string) => void;
+    onSelect?: (command: CommandItem) => void;
+    open?: boolean;
+    // (undocumented)
+    placeholder?: string;
+    query?: string;
+    shortcut?: string | false;
+}
+
+// @public (undocumented)
+export interface CommandPaletteProps extends CommandPaletteCoreProps {
+    // (undocumented)
+    className?: string;
+}
+
+// @public
 export function compareSortValues(a: unknown, b: unknown): number;
 
 // @public
@@ -932,6 +1049,31 @@ export interface ContextMenuProps extends ContextMenuCoreProps {
     children?: React_2.ReactNode;
     className?: string;
     trigger: React_2.ReactElement;
+}
+
+// @public
+export const CopyButton: React_2.ForwardRefExoticComponent<CopyButtonProps & React_2.RefAttributes<HTMLButtonElement>>;
+
+// @public (undocumented)
+export interface CopyButtonCoreProps {
+    copiedLabel?: string;
+    // (undocumented)
+    disabled?: boolean;
+    errorLabel?: string;
+    label?: string;
+    onCopied?: (value: string) => void;
+    onCopyError?: (error: Error) => void;
+    resetDelay?: number;
+    // (undocumented)
+    size?: Size;
+    value: string;
+    // (undocumented)
+    variant?: ButtonVariant;
+}
+
+// @public (undocumented)
+export interface CopyButtonProps extends CopyButtonCoreProps, Omit<ButtonProps, "value" | "variant" | "size" | "disabled" | "leftIcon" | "rightIcon" | "asChild"> {
+    children?: React_2.ReactNode;
 }
 
 // @public
@@ -1204,6 +1346,62 @@ export type DividerSize = "sm" | "md" | "lg";
 
 // @public (undocumented)
 export type DividerVariant = "solid" | "dashed" | "dotted";
+
+// Warning: (ae-forgotten-export) The symbol "DrawerRoot" needs to be exported by the entry point index.d.mts
+//
+// @public
+export const Drawer: typeof DrawerRoot & {
+    Content: React_2.ForwardRefExoticComponent<DialogContentProps & React_2.RefAttributes<HTMLDivElement>>;
+    Header: React_2.ForwardRefExoticComponent<DialogHeaderProps & React_2.RefAttributes<HTMLDivElement>>;
+    Title: React_2.ForwardRefExoticComponent<DialogTitleProps & React_2.RefAttributes<HTMLHeadingElement>>;
+    Description: React_2.ForwardRefExoticComponent<DialogDescriptionProps & React_2.RefAttributes<HTMLParagraphElement>>;
+    Body: React_2.ForwardRefExoticComponent<DialogBodyProps & React_2.RefAttributes<HTMLDivElement>>;
+    Footer: React_2.ForwardRefExoticComponent<DialogFooterProps & React_2.RefAttributes<HTMLDivElement>>;
+    CloseButton: React_2.ForwardRefExoticComponent<DialogCloseButtonProps & React_2.RefAttributes<HTMLButtonElement>>;
+};
+
+// @public (undocumented)
+export const DrawerBody: React_2.ForwardRefExoticComponent<DialogBodyProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export const DrawerCloseButton: React_2.ForwardRefExoticComponent<DialogCloseButtonProps & React_2.RefAttributes<HTMLButtonElement>>;
+
+// @public
+export const DrawerContent: React_2.ForwardRefExoticComponent<DialogContentProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export type DrawerContentProps = DialogContentProps;
+
+// @public (undocumented)
+export interface DrawerCoreProps extends Omit<DialogCoreProps, "size"> {
+    side?: DrawerSide;
+    size?: DrawerSize;
+}
+
+// @public (undocumented)
+export const DrawerDescription: React_2.ForwardRefExoticComponent<DialogDescriptionProps & React_2.RefAttributes<HTMLParagraphElement>>;
+
+// @public (undocumented)
+export const DrawerFooter: React_2.ForwardRefExoticComponent<DialogFooterProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export const DrawerHeader: React_2.ForwardRefExoticComponent<DialogHeaderProps & React_2.RefAttributes<HTMLDivElement>>;
+
+// @public (undocumented)
+export interface DrawerProps extends DrawerCoreProps {
+    // (undocumented)
+    children?: React_2.ReactNode;
+    className?: string;
+}
+
+// @public
+export type DrawerSide = "left" | "right" | "top" | "bottom";
+
+// @public (undocumented)
+export type DrawerSize = "sm" | "md" | "lg" | "full";
+
+// @public (undocumented)
+export const DrawerTitle: React_2.ForwardRefExoticComponent<DialogTitleProps & React_2.RefAttributes<HTMLHeadingElement>>;
 
 // @public @deprecated (undocumented)
 export const Field: React_2.ForwardRefExoticComponent<FormFieldProps & React_2.RefAttributes<HTMLDivElement>>;
@@ -3688,6 +3886,32 @@ export interface UseCalendarResult {
 
 // @public
 export function useColorMode(): ColorModeContextValue;
+
+// @public
+export function useCombobox(props: ComboboxStateProps): UseComboboxResult;
+
+// @public (undocumented)
+export interface UseComboboxResult {
+    // (undocumented)
+    clear: () => void;
+    handleBlur: () => void;
+    handleInputChange: (text: string) => void;
+    inputRef: React_2.RefCallback<HTMLInputElement>;
+    inputValue: string;
+    listId: string;
+    listRef: React_2.RefCallback<HTMLElement>;
+    open: boolean;
+    options: ComboboxOption[];
+    refreshList: () => void;
+    // (undocumented)
+    select: (value: string) => void;
+    // (undocumented)
+    selectedOption: ComboboxOption | null;
+    // (undocumented)
+    setOpen: (open: boolean) => void;
+    status: ComboboxStatus;
+    value: string | null;
+}
 
 // @public
 export function useFormField(part?: string): {

@@ -21,6 +21,7 @@ interface Case {
 const items = [{ value: "a", label: "Alpha" }];
 const inField = (part: VNode) => h(M.FormItem, { error: "Required" }, () => part);
 const inDialog = (part: VNode) => h(M.Dialog, { open: true }, () => h(M.DialogContent, () => part));
+const inDrawer = (part: VNode) => h(M.Drawer, { open: true }, () => h(M.DrawerContent, () => part));
 const inMenu = (part: VNode) =>
   h(M.Menu, { defaultOpen: true }, { trigger: () => h("button", "o"), default: () => part });
 const inTabs = (part: VNode) => h(M.Tabs, { defaultValue: "a" }, () => part);
@@ -240,6 +241,50 @@ const cases: Record<string, Case> = {
         { trigger: () => h("button", "o"), default: () => "p" },
       ),
     expected: "[role=menu].mild-menu",
+  },
+  Drawer: {
+    create: () => h(M.Drawer, { ...CUSTOM, open: true }, () => h(M.DrawerContent, () => "d")),
+    expected: "[data-dialog-overlay].mild-drawer-overlay",
+  },
+  DrawerContent: {
+    create: () => h(M.Drawer, { open: true }, () => h(M.DrawerContent, CUSTOM, () => "d")),
+    expected: "[role=dialog].mild-drawer",
+  },
+  DrawerHeader: {
+    create: () => inDrawer(h(M.DrawerHeader, CUSTOM, () => "h")),
+    expected: "div.mild-modal-header",
+  },
+  DrawerTitle: {
+    create: () => inDrawer(h(M.DrawerTitle, CUSTOM, () => "t")),
+    expected: "h2.mild-modal-title",
+  },
+  DrawerDescription: {
+    create: () => inDrawer(h(M.DrawerDescription, CUSTOM, () => "t")),
+    expected: "p.mild-modal-description",
+  },
+  DrawerBody: {
+    create: () => inDrawer(h(M.DrawerBody, CUSTOM, () => "b")),
+    expected: "div.mild-modal-body",
+  },
+  DrawerFooter: {
+    create: () => inDrawer(h(M.DrawerFooter, CUSTOM, () => "f")),
+    expected: "div.mild-modal-footer",
+  },
+  DrawerCloseButton: {
+    create: () => inDrawer(h(M.DrawerCloseButton, CUSTOM)),
+    expected: "button.mild-modal-close",
+  },
+  Combobox: {
+    create: () => h(M.Combobox, { ...CUSTOM, options: items, "aria-label": "x" }),
+    expected: "div.mild-combobox",
+  },
+  CommandPalette: {
+    create: () => h(M.CommandPalette, { ...CUSTOM, commands: [], defaultOpen: true }),
+    expected: "[data-dialog-overlay].mild-command-palette-overlay",
+  },
+  CopyButton: {
+    create: () => h(M.CopyButton, { ...CUSTOM, value: "x" }),
+    expected: "button.mild-copy-button",
   },
   ContextMenu: {
     create: () =>

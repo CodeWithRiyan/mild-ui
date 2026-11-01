@@ -49,3 +49,7 @@ export * from "./polymorphic";
 export * from "./table";
 export * from "./popover";
 export * from "./menu";
+export * from "./drawer";
+export * from "./copy-button";
+export * from "./combobox";
+export * from "./command-palette";

@@ -1,6 +1,9 @@
 export * as accordion from "../dist/accordion.js";
 export * as calendar from "../dist/calendar.js";
 export * as checkbox from "../dist/checkbox.js";
+export * as combobox from "../dist/combobox.js";
+export * as commandPalette from "../dist/command-palette.js";
+export * as copy from "../dist/copy.js";
 export * as dialog from "../dist/dialog.js";
 export * as field from "../dist/field.js";
 export * as i18n from "../dist/i18n.js";

@@ -44,14 +44,14 @@ const isControlled = computed(() => props.modelValue !== undefined);
 const current = computed(() => (isControlled.value ? Number(props.modelValue) : internal.value));
 
 function onChange(values: number[]): void {
-  const next = values[0] ?? current.value;
+  const next = values[0] as number;
   if (!isControlled.value) internal.value = next;
   emit("update:modelValue", next);
   emit("change", next);
 }
 
 function onCommit(values: number[]): void {
-  emit("commit", values[0] ?? current.value);
+  emit("commit", values[0] as number);
 }
 </script>
 

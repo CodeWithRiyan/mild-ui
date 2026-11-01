@@ -1,0 +1,163 @@
+// packages/core/src/sass/components/_combobox.scss
+/// Combobox styling: a text input with a toggle button and a floating list of options.
+/// @group components
+
+@use "../mixins/layout";
+@use "../mixins/motion";
+
+.mild-combobox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  background-color: var(--mild-background);
+  border: var(--mild-border-width) solid var(--mild-border);
+  border-radius: var(--mild-radius-md);
+  transition: var(--mild-transition-colors), var(--mild-transition-shadow);
+  @include motion.reduced-motion;
+
+  &:hover:not(&--disabled) {
+    border-color: var(--mild-color-accent-soft);
+  }
+
+  &:focus-within {
+    border-color: var(--mild-color-accent);
+    box-shadow: 0 0 0 var(--mild-border-width) var(--mild-color-accent);
+  }
+
+  &--invalid,
+  &--invalid:focus-within {
+    border-color: var(--mild-tone-danger-500);
+  }
+
+  &--invalid:focus-within {
+    box-shadow: 0 0 0 var(--mild-border-width) var(--mild-tone-danger-500);
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--mild-muted);
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: var(--mild-space-10);
+    padding: 0 var(--mild-space-3);
+    font: inherit;
+    font-size: var(--mild-font-size-sm);
+    color: var(--mild-foreground);
+    background: none;
+    border: 0;
+    outline: none;
+
+    &::placeholder {
+      color: var(--mild-muted-foreground);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  &--sm &__input {
+    height: var(--mild-space-8);
+    padding: 0 var(--mild-space-2);
+    font-size: var(--mild-font-size-xs);
+  }
+
+  &--lg &__input {
+    height: var(--mild-space-12);
+    padding: 0 var(--mild-space-4);
+    font-size: var(--mild-font-size-base);
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--mild-space-8);
+    height: 100%;
+    padding: 0;
+    color: var(--mild-muted-foreground);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: var(--mild-radius-md);
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    svg {
+      width: var(--mild-space-4);
+      height: var(--mild-space-4);
+      transition: var(--mild-transition-transform);
+      @include motion.reduced-motion;
+    }
+
+    &[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  // Placed by the positioner and as wide as the field.
+  &__list {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--mild-z-dropdown);
+    max-height: 18rem;
+    padding: var(--mild-space-1);
+    overflow-y: auto;
+    color: var(--mild-foreground);
+    background-color: var(--mild-background);
+    border: var(--mild-border-width) solid var(--mild-border);
+    border-radius: var(--mild-radius-md);
+    box-shadow: var(--mild-shadow-lg);
+    animation: mild-fade-in var(--mild-duration-150) var(--mild-easing-out);
+    @include motion.reduced-motion;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--mild-space-2) var(--mild-space-3);
+    font-size: var(--mild-font-size-sm);
+    line-height: var(--mild-line-height-normal);
+    cursor: pointer;
+    user-select: none;
+    border-radius: var(--mild-radius-sm);
+
+    &[data-active="true"] {
+      background-color: var(--mild-accent);
+    }
+
+    &[aria-selected="true"] {
+      color: var(--mild-color-accent);
+      font-weight: var(--mild-font-weight-medium);
+    }
+
+    &[aria-disabled="true"] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__status {
+    padding: var(--mild-space-2) var(--mild-space-3);
+    font-size: var(--mild-font-size-sm);
+    color: var(--mild-muted-foreground);
+
+    &--error {
+      color: var(--mild-tone-danger-600);
+    }
+  }
+
+  &__announcer {
+    @include layout.visually-hidden;
+  }
+}

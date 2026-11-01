@@ -10,6 +10,8 @@ export interface FloatingLayerOptions {
   closeOnEscape: boolean;
   closeOnOutsidePress: boolean;
   closeOnFocusOutside: boolean;
+  /** Make the panel as wide as its reference (select-like lists). */
+  matchWidth?: boolean;
   onDismiss: (reason: OverlayDismissReason) => void;
 }
 
@@ -29,6 +31,7 @@ export function createFloatingLayer(
         floating: element,
         placement: options.placement,
         offset: options.offset,
+        matchWidth: options.matchWidth,
       })
     : null;
   const layer = createOverlayLayer({

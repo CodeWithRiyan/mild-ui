@@ -1,0 +1,100 @@
+// packages/core/src/sass/components/_drawer.scss
+/// Drawer styling: a dialog panel attached to one edge of the viewport. It reuses the modal
+/// overlay and panel; this file only changes where they sit and how they slide in.
+/// @group components
+
+@use "../mixins/motion";
+
+.mild-modal-overlay.mild-drawer-overlay {
+  padding: 0;
+  align-items: stretch;
+
+  &--left {
+    justify-content: flex-start;
+  }
+
+  &--right {
+    justify-content: flex-end;
+  }
+
+  &--top {
+    align-items: flex-start;
+    justify-content: stretch;
+  }
+
+  &--bottom {
+    align-items: flex-end;
+    justify-content: stretch;
+  }
+}
+
+.mild-modal-content.mild-drawer {
+  --mild-drawer-width: 24rem;
+  --mild-drawer-height: 50vh;
+
+  width: var(--mild-drawer-width);
+  max-width: 100vw;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  border-radius: 0;
+  animation: mild-drawer-in var(--mild-duration-200) var(--mild-easing-out);
+  @include motion.reduced-motion;
+
+  &--sm {
+    --mild-drawer-width: 18rem;
+    --mild-drawer-height: 33vh;
+  }
+
+  &--lg {
+    --mild-drawer-width: 36rem;
+    --mild-drawer-height: 66vh;
+  }
+
+  &--full {
+    --mild-drawer-width: 100vw;
+    --mild-drawer-height: 100vh;
+  }
+
+  &--left {
+    --mild-drawer-from: -100% 0;
+
+    border-right: var(--mild-border-width) solid var(--mild-border);
+  }
+
+  &--right {
+    --mild-drawer-from: 100% 0;
+
+    border-left: var(--mild-border-width) solid var(--mild-border);
+  }
+
+  &--top,
+  &--bottom {
+    width: 100%;
+    max-width: 100%;
+    height: var(--mild-drawer-height);
+    max-height: 100vh;
+  }
+
+  &--top {
+    --mild-drawer-from: 0 -100%;
+
+    border-bottom: var(--mild-border-width) solid var(--mild-border);
+  }
+
+  &--bottom {
+    --mild-drawer-from: 0 100%;
+
+    border-top: var(--mild-border-width) solid var(--mild-border);
+  }
+}
+
+@keyframes mild-drawer-in {
+  from {
+    translate: var(--mild-drawer-from, 100% 0);
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
