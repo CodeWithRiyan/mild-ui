@@ -1,0 +1,123 @@
+{
+  "component": {
+    "switch": {
+      "$description": "Switch (.mild-switch): track fills per state, and the thumb.",
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.full}"
+      },
+      "track": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.gray.300}"
+        },
+        "checked": {
+          "fill": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          },
+          "hover": {
+            "fill": {
+              "$type": "color",
+              "$value": "{color.accent-hover}"
+            }
+          }
+        },
+        "hover": {
+          "fill": {
+            "$type": "color",
+            "$value": "{color.gray.400}"
+          }
+        }
+      },
+      "invalid": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "thumb": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.white}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.gray.500}"
+        },
+        "radius": {
+          "$value": "{radius.full}"
+        }
+      },
+      "error": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "readonly": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.gray.50}"
+        }
+      },
+      "space-7": {
+        "$value": "{space.7}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-9": {
+        "$value": "{space.9}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "space-11": {
+        "$value": "{space.11}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "shadow-sm": {
+        "$value": "{shadow.sm}"
+      },
+      "transition-transform": {
+        "$value": "{transition.transform}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      }
+    }
+  }
+}

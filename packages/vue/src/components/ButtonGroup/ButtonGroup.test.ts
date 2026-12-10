@@ -2,15 +2,14 @@ import { defineComponent, h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { buttonGroupCases } from "@mild-ui/test-cases/button-group";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { ButtonGroup, useButtonGroup } from "./index";
 import { Button } from "../Button";
 
-runComponentCases(buttonGroupCases, (c) =>
-  h(ButtonGroup, caseProps(c), () => [h(Button, () => "One"), h(Button, () => "Two")]),
-);
+runComponentCases(buttonGroupCases, rendererFor(buttonGroupCases));
 
 describe("ButtonGroup", () => {
   it("renders a group", () => {

@@ -36,7 +36,8 @@ describe("button classes vs core stylesheet", () => {
       const declarations = declarationsFor([style, color]);
 
       expect(declarations, `${style}.${color} has no rule`).toBeDefined();
-      expect(declarations).toMatch(/background-color:var\(--mild-color-/);
+      // Painted from the button's own tokens (--mild-button-<style>-<color>-background).
+      expect(declarations).toMatch(/background-color:var\(--mild-button-/);
       expect(declarations).not.toMatch(/background-color:transparent/);
     },
   );
@@ -48,7 +49,7 @@ describe("button classes vs core stylesheet", () => {
       const declarations = declarationsFor([style, color]);
 
       expect(declarations, `${style}.${color} has no rule`).toBeDefined();
-      expect(declarations).toMatch(/(^|;)color:var\(--mild-color-/);
+      expect(declarations).toMatch(/(^|;)color:var\(--mild-button-/);
     },
   );
 

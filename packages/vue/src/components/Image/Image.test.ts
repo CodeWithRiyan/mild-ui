@@ -2,11 +2,12 @@ import { h } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { imageCases } from "@mild-ui/test-cases/image";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Image } from "./index";
 
-runComponentCases(imageCases, (c) => h(Image, caseProps<{ alt: string }>(c)));
+runComponentCases(imageCases, rendererFor(imageCases));
 
 describe("Image", () => {
   it("renders a lazily loaded image by default", async () => {

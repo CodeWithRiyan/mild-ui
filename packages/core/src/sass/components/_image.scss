@@ -30,7 +30,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  background-color: var(--mild-muted);
+  background-color: var(--mild-image-frame-background);
 
   > .mild-image {
     width: 100%;
@@ -55,14 +55,14 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  min-height: var(--mild-space-16);
-  color: var(--mild-muted-foreground);
-  background-color: var(--mild-muted);
-  font-size: var(--mild-font-size-sm);
+  min-height: var(--mild-image-space-16);
+  color: var(--mild-image-fallback-foreground);
+  background-color: var(--mild-image-fallback-background);
+  font-size: var(--mild-image-font-size-sm);
 
   svg {
-    width: var(--mild-space-8);
-    height: var(--mild-space-8);
+    width: var(--mild-image-space-8);
+    height: var(--mild-image-space-8);
   }
 }
 
@@ -76,6 +76,6 @@
 @each $radius in (none, sm, md, lg, xl, full) {
   .mild-image--radius-#{$radius},
   .mild-image-frame--radius-#{$radius} {
-    border-radius: var(--mild-radius-#{$radius});
+    border-radius: var(--mild-image-radius-#{$radius});
   }
 }

@@ -1,0 +1,99 @@
+// packages/core/src/sass/components/_color-picker.scss
+/// ColorPicker: a 2D slider (saturation across, brightness up, over the hue the component writes
+/// in --mild-color-picker-hue), a hue slider (the Slider component, its track painted with
+/// --mild-color-picker-hue-gradient) and a hex field with a swatch (--mild-color-picker-color).
+/// @group components
+
+.mild-color-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mild-color-picker-space-3);
+  width: var(--mild-color-picker-space-56);
+
+  &[data-disabled] {
+    opacity: 0.6;
+  }
+}
+
+.mild-color-picker__area {
+  position: relative;
+  height: var(--mild-color-picker-space-40);
+  background-color: var(--mild-color-picker-hue);
+  background-image:
+    linear-gradient(to top, var(--mild-color-picker-area-black), transparent),
+    linear-gradient(to right, var(--mild-color-picker-area-white), transparent);
+  border-radius: var(--mild-color-picker-area-radius);
+  cursor: crosshair;
+  touch-action: none;
+  outline: none;
+
+  &:focus-visible {
+    outline: var(--mild-color-picker-outline-width) solid var(--mild-color-picker-ring);
+    outline-offset: var(--mild-color-picker-ring-offset-width);
+  }
+
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+.mild-color-picker__thumb {
+  position: absolute;
+  width: var(--mild-color-picker-space-4);
+  height: var(--mild-color-picker-space-4);
+  background-color: var(--mild-color-picker-color);
+  border: calc(var(--mild-color-picker-border-width) * 2) solid
+    var(--mild-color-picker-thumb-border);
+  border-radius: 50%;
+  box-shadow: var(--mild-color-picker-thumb-shadow);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.mild-color-picker__hue .mild-slider__track {
+  background-image: var(--mild-color-picker-hue-gradient);
+}
+
+.mild-color-picker__hue .mild-slider__range {
+  background: transparent;
+}
+
+.mild-color-picker__fields {
+  display: flex;
+  align-items: center;
+  gap: var(--mild-color-picker-space-2);
+}
+
+.mild-color-picker__swatch {
+  flex: none;
+  width: var(--mild-color-picker-space-8);
+  height: var(--mild-color-picker-space-8);
+  background-color: var(--mild-color-picker-color);
+  border: var(--mild-color-picker-border-width) solid var(--mild-color-picker-swatch-border);
+  border-radius: var(--mild-color-picker-swatch-radius);
+}
+
+.mild-color-picker__hex {
+  flex: 1;
+  min-width: 0;
+  height: var(--mild-color-picker-space-8);
+  padding: 0 var(--mild-color-picker-space-2);
+  font: inherit;
+  font-size: var(--mild-color-picker-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--mild-color-picker-hex-foreground);
+  background-color: var(--mild-color-picker-hex-background);
+  border: var(--mild-color-picker-border-width) solid var(--mild-color-picker-hex-border);
+  border-radius: var(--mild-color-picker-radius);
+  outline: none;
+
+  &:focus-visible {
+    border-color: var(--mild-color-picker-hex-focus);
+    outline: var(--mild-color-picker-outline-width) solid var(--mild-color-picker-ring);
+    outline-offset: var(--mild-color-picker-ring-offset-width);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--mild-color-picker-hex-invalid-border);
+  }
+}

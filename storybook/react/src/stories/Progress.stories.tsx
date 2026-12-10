@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { CircularProgress, Progress } from "@mild-ui/react";
+import { Progress } from "@mild-ui/react";
 
 const meta = {
   title: "Feedback/Progress",
@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Linear (`Progress`) and ring-shaped (`CircularProgress`) progress indicators with `role="progressbar"`. Without a `value`, or with `indeterminate`, they animate and announce themselves as busy.',
+          'Linear progress indicator with `role="progressbar"`. Without a `value`, or with `indeterminate`, it animates and announces itself as busy. For a ring, see `CircularProgress` (Feedback/CircularProgress).',
       },
     },
   },
@@ -49,20 +49,6 @@ export const Variants = {
       <Progress value={60} label="Success" colorScheme="success" showValue />
       <Progress value={80} label="Striped" striped animated colorScheme="warning" size="lg" />
       <Progress indeterminate label="Working" />
-    </div>
-  ),
-} satisfies Story;
-
-export const Circular = {
-  name: "CircularProgress",
-  render: () => (
-    <div className="flex items-center gap-6">
-      <CircularProgress value={25} label="Storage" />
-      <CircularProgress value={65} label="Done" showValue colorScheme="success" size="lg" />
-      <CircularProgress indeterminate label="Working" size="xl" colorScheme="warning" />
-      <CircularProgress value={100} label="Complete" thickness={0.2}>
-        ✓
-      </CircularProgress>
     </div>
   ),
 } satisfies Story;

@@ -38,6 +38,45 @@ import {
   CollapsibleTrigger,
   Dialog,
   DialogContent,
+  Portal,
+  Slider,
+  RangeSlider,
+  Rating,
+  NumberInput,
+  PinInput,
+  Calendar,
+  DatePicker,
+  DateRangePicker,
+  TimePicker,
+  DateTimePicker,
+  Combobox,
+  MultiSelect,
+  TagsInput,
+  CommandPalette,
+  Drawer,
+  DrawerContent,
+  CopyButton,
+  ColorPicker,
+  FileUpload,
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  HoverCard,
+  HoverCardTrigger,
+  HoverCardContent,
+  Menu,
+  MenuTrigger,
+  MenuContent,
+  MenuItem,
+  MenuGroup,
+  MenuCheckboxItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuLabel,
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
   Image,
   Progress,
   Skeleton,
@@ -579,5 +618,248 @@ describe("server rendering", () => {
   ] as const)("renders %s on the server", async (_name, renderComponent, expected) => {
     const html = await renderComponent();
     for (const fragment of expected) expect(html).toContain(fragment);
+  });
+
+  it("popovers, hover cards and menus render their trigger on the server, their content after mount", async () => {
+    const popover = await render(Popover, { defaultOpen: true }, () => [
+      h(PopoverTrigger, () => h(Button, () => "Filters")),
+      h(PopoverContent, () => "Filter panel"),
+    ]);
+    expect(popover).toContain('aria-haspopup="dialog"');
+    expect(popover).toContain('aria-expanded="true"');
+    expect(popover).not.toContain("Filter panel");
+
+    const card = await render(HoverCard, {}, () => [
+      h(HoverCardTrigger, () => h("a", { href: "/people/ada" }, "@ada")),
+      h(HoverCardContent, () => "Ada Lovelace"),
+    ]);
+    expect(card).toContain('<a href="/people/ada">@ada</a>');
+    expect(card).not.toContain("Ada Lovelace");
+
+    const menu = await render(Menu, {}, () => [
+      h(MenuTrigger, () => h(Button, () => "Actions")),
+      h(MenuContent, () => h(MenuItem, () => "Rename")),
+    ]);
+    expect(menu).toContain('aria-haspopup="menu"');
+    expect(menu).toContain('aria-expanded="false"');
+    expect(menu).not.toContain('role="menu"');
+
+    const context = await render(ContextMenu, {}, () => [
+      h(ContextMenuTrigger, () => "area"),
+      h(ContextMenuContent, () => h(MenuItem, () => "Rename")),
+    ]);
+    expect(context).toContain("mild-context-menu-trigger");
+    expect(context).not.toContain("Rename");
+  });
+
+  it("value inputs render their state on the server: positions, the locale's text, the code", async () => {
+    const html = await renderToString(
+      createSSRApp({
+        render: () => [
+          h(Slider, { "aria-label": "Volume", defaultValue: 30, showValue: true, name: "v" }),
+          h(RangeSlider, { "aria-label": "Price", defaultValue: [20, 80], name: "p" }),
+          h(NumberInput, {
+            "aria-label": "Amount",
+            defaultValue: 1500,
+            locale: "id-ID",
+            name: "a",
+          }),
+          h(NumberInput, { "aria-label": "Empty", min: 0, max: 5, hideStepper: true }),
+          h(PinInput, { defaultValue: "12", name: "code", mask: true, placeholder: "-" }),
+          h(Rating, { defaultValue: 2, readOnly: true }),
+          h(Rating, { defaultValue: 3, name: "stars", disabled: true }),
+        ],
+      }),
+    );
+    expect(html).toContain('aria-valuenow="30"');
+    expect(html).toContain("--mild-slider-thumb-position:30%");
+    expect(html).toContain('aria-label="Minimum"');
+    expect(html).toContain('value="1.500"');
+    expect(html).toContain('autocomplete="one-time-code"');
+    expect(html).toContain('type="password"');
+    expect(html).toContain('aria-label="Rated 2 out of 5"');
+    expect(html).toContain('aria-checked="true"');
+  });
+
+  it("date components render their state on the server, in UTC until the browser's zone is known", async () => {
+    const html = await renderToString(
+      createSSRApp({
+        render: () => [
+          h(Calendar, { defaultValue: "2025-01-15", locale: "en-US", min: "2025-01-10" }),
+          h(Calendar, { defaultMonth: "2025-03", locale: "en-US", timeZone: "Asia/Jakarta" }),
+          h(DatePicker, {
+            "aria-label": "Due",
+            defaultValue: "2025-01-15",
+            locale: "en-US",
+            name: "d",
+          }),
+          h(DateRangePicker, {
+            "aria-label": "Stay",
+            defaultValue: { start: "2025-03-03", end: "2025-03-08" },
+            locale: "en-US",
+            name: "s",
+          }),
+          h(TimePicker, { defaultValue: "09:30", name: "t", disabled: true }),
+          h(TimePicker, {}),
+          h(DateTimePicker, {
+            defaultValue: new Date("2025-01-15T02:30:00.000Z"),
+            timeZone: "Asia/Jakarta",
+            locale: "en-US",
+            name: "at",
+          }),
+          h(DateTimePicker, { locale: "en-US" }),
+          // Every part's class name, and the disabled markup.
+          h(Calendar, {
+            ui: { header: "h", title: "t", nav: "n", grid: "g", weekday: "w", cell: "c" },
+          }),
+          h(DatePicker, { readOnly: true, name: "empty" }),
+          h(DateRangePicker, { disabled: true, name: "empty-range" }),
+          h(DatePicker, {
+            disabled: true,
+            placeholder: "When?",
+            ui: { root: "r", trigger: "t", popover: "p", calendar: { grid: "g" } },
+          }),
+          h(DateRangePicker, {
+            readOnly: true,
+            invalid: true,
+            ui: { field: "f", trigger: "t", popover: "p", calendar: { grid: "g" } },
+          }),
+          h(TimePicker, { readOnly: true, invalid: true, ui: { segment: "s", separator: "x" } }),
+          h(DateTimePicker, {
+            timeZone: "UTC",
+            disabled: true,
+            invalid: true,
+            ui: { date: "d", time: "t", zone: "z" },
+          }),
+        ],
+      }),
+    );
+    expect(html).toContain('role="grid"');
+    expect(html).toContain('aria-label="Wednesday, January 15, 2025"');
+    expect(html).toContain('aria-disabled="true"');
+    expect(html).not.toContain("aria-current");
+    expect(html).toContain('value="1/15/2025"');
+    expect(html).toContain('value="3/8/2025"');
+    expect(html).toContain('aria-valuetext="09"');
+    expect(html).toContain('aria-valuetext="Empty"');
+    expect(html).toContain("Asia/Jakarta (GMT+7)");
+    expect(html).toContain("UTC (GMT)");
+    expect(html).toContain('value="2025-01-15T02:30:00.000Z"');
+    expect(html).toContain('placeholder="When?"');
+    expect(html).toContain('class="mild-date-time-picker__zone z"');
+  });
+
+  it("the composite inputs render their state on the server; dialogs wait for the browser", async () => {
+    const fruits = [
+      { value: "apple", label: "Apple", group: "Fruit" },
+      { value: "carrot", label: "Carrot" },
+      { value: "durian", label: "Durian", disabled: true },
+    ];
+    const html = await renderToString(
+      createSSRApp({
+        render: () => [
+          h(Combobox, {
+            options: fruits,
+            defaultValue: "apple",
+            name: "fruit",
+            "aria-label": "Fruit",
+            invalid: true,
+            ui: { root: "r", trigger: "t", content: "c", listbox: "l", option: "o", group: "g" },
+          }),
+          h(Combobox, { options: fruits, defaultOpen: true, readOnly: true, disabled: true }),
+          h(MultiSelect, {
+            options: fruits,
+            defaultValue: ["apple"],
+            name: "fruits",
+            max: 1,
+            invalid: true,
+            "aria-label": "Fruits",
+            ui: { tags: "ts", tag: "tg", empty: "e" },
+          }),
+          h(MultiSelect, { options: fruits, defaultOpen: true, disabled: true, readOnly: true }),
+          h(TagsInput, {
+            defaultValue: ["react"],
+            name: "skills",
+            "aria-label": "Skills",
+            invalid: true,
+            disabled: true,
+            ui: { root: "r", field: "f", tags: "ts", tag: "tg", message: "m" },
+          }),
+          h(TagsInput, { readOnly: true }),
+          h(CommandPalette, { items: [{ value: "home", label: "Go home" }], defaultOpen: true }),
+          h(Drawer, { open: true }, () => h(DrawerContent, () => "drawer")),
+          h(CopyButton, { value: "npm i", ui: { root: "r", status: "s" } }),
+          h(CopyButton, { value: "npm i" }, () => "Copy the command"),
+          h(ColorPicker, {
+            defaultValue: "#3366cc",
+            name: "color",
+            ui: { area: "a", thumb: "t", hue: "h", fields: "f", swatch: "s", hex: "x" },
+          }),
+          h(ColorPicker, { disabled: true }),
+          h(FileUpload, {
+            accept: ".pdf",
+            maxSize: 1024,
+            defaultValue: [new File(["x"], "a.pdf")],
+            progress: { "a.pdf": 30 },
+            ui: {
+              dropzone: "d",
+              button: "b",
+              rules: "r",
+              errors: "e",
+              list: "l",
+              item: "i",
+              remove: "x",
+            },
+          }),
+          h(FileUpload, { disabled: true }),
+        ],
+      }),
+    );
+    expect(html).toContain('role="combobox"');
+    expect(html).toContain('value="Apple"');
+    expect(html).toContain('aria-multiselectable="true"');
+    expect(html).toContain('class="mild-tag__label"><!--[-->react<!--]-->');
+    expect(html).not.toContain("Go home");
+    expect(html).not.toContain("drawer");
+    expect(html).toContain('aria-live="polite"');
+    expect(html).toContain("Saturation 75%, Brightness 80%");
+    expect(html).toContain(".pdf, up to 1 KB");
+    expect(html).toContain('aria-valuenow="30"');
+  });
+
+  it("menu parts render on the server too (outside a menu's portal)", async () => {
+    const html = await renderToString(
+      createSSRApp({
+        render: () => [
+          h(MenuLabel, () => "File"),
+          h(MenuGroup, { label: "View" }, () => h(MenuItem, { shortcut: "F2" }, () => "Rename")),
+          h(MenuGroup, () => h(MenuCheckboxItem, { defaultChecked: true }, () => "Grid")),
+          h(MenuSeparator),
+          h(MenuRadioGroup, { defaultValue: "a" }, () =>
+            h(MenuRadioItem, { value: "a" }, () => "A"),
+          ),
+        ],
+      }),
+    );
+    expect(html).toContain('role="group"');
+    expect(html).toContain('class="mild-menu__label"');
+    expect(html).toContain('role="menuitemcheckbox"');
+    expect(html).toContain('aria-checked="true"');
+    expect(html).toContain('role="separator"');
+  });
+
+  it("Portal renders nothing on the server (the teleport waits for mount), unless disabled", async () => {
+    const moved = await render(Portal, {}, () => h("p", "moved"));
+    expect(moved).not.toContain("moved");
+    expect(moved).not.toContain("<p");
+
+    const inPlace = await render(Portal, { disabled: true }, () => h("p", "in place"));
+    expect(inPlace).toContain("<p>in place</p>");
+  });
+
+  it("an open Dialog renders nothing on the server (it is in a Portal)", async () => {
+    const html = await render(Dialog, { open: true }, () => h(DialogContent, () => "secret"));
+    expect(html).not.toContain("secret");
+    expect(html).not.toContain("mild-modal-overlay");
   });
 });

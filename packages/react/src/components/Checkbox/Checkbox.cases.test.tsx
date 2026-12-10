@@ -1,6 +1,7 @@
-import * as React from "react";
+// Checkbox/Checkbox.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { checkboxCases } from "@mild-ui/test-cases/checkbox";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Checkbox, type CheckboxProps } from "./Checkbox";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(checkboxCases, (c) => <Checkbox {...(c.props as CheckboxProps)} />);
+runComponentCases(checkboxCases, rendererFor(checkboxCases));

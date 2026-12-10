@@ -2,11 +2,12 @@ import { defineComponent, h, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { toggleCases } from "@mild-ui/test-cases/toggle";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Toggle } from "./index";
 
-runComponentCases(toggleCases, (c) => h(Toggle, caseProps(c), () => c.children));
+runComponentCases(toggleCases, rendererFor(toggleCases));
 
 describe("Toggle", () => {
   it("toggles aria-pressed on click when uncontrolled", async () => {

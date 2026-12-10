@@ -1,13 +1,7 @@
-import * as React from "react";
+// Tag/Tag.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { tagCases } from "@mild-ui/test-cases/tag";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Tag, type TagProps } from "./Tag";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(tagCases, (c) => {
-  const { closable, ...props } = c.props as TagProps & { closable?: boolean };
-  return (
-    <Tag {...props} onClose={closable ? () => {} : undefined}>
-      {c.children}
-    </Tag>
-  );
-});
+runComponentCases(tagCases, rendererFor(tagCases));

@@ -6,6 +6,7 @@ export interface DialogContextValue {
   role: ComputedRef<DialogRole>;
   size: ComputedRef<DialogSize>;
   closeOnEscape: ComputedRef<boolean>;
+  closeOnOverlayClick: ComputedRef<boolean>;
   titleId: string;
   descriptionId: string;
   hasTitle: Ref<boolean>;

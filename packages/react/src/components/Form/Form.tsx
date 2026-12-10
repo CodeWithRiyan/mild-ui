@@ -17,6 +17,7 @@ import { createField } from "@mild-ui/primitives/field";
 import { cn } from "../../utils/cn";
 import { useMachine } from "../../hooks/useMachine";
 import { Label } from "../Label";
+import { getElementRef, assignRef } from "../../utils/refs";
 
 // ---------------------------------------------------------------------------------------------
 // Form: a plain <form>
@@ -123,8 +124,7 @@ function useRegisteredRef<Element extends HTMLElement>(
   return React.useCallback(
     (element: Element | null) => {
       register(part, element);
-      if (typeof forwarded === "function") forwarded(element);
-      else if (forwarded) forwarded.current = element;
+      assignRef(forwarded, element);
     },
     [register, part, forwarded],
   );
@@ -160,18 +160,6 @@ export interface FieldChildProps {
   required?: boolean;
   className?: string;
   [key: string]: unknown;
-}
-
-/** The ref a consumer put on the child element (a prop in React 19, `element.ref` before). */
-function getElementRef(element: React.ReactElement<FieldChildProps>): React.Ref<unknown> | null {
-  const isReact19 = Number(React.version.split(".")[0]) >= 19;
-  if (isReact19) return (element.props as { ref?: React.Ref<unknown> }).ref ?? null;
-  return (element as { ref?: React.Ref<unknown> }).ref ?? null;
-}
-
-function assignRef<T>(ref: React.Ref<T> | null | undefined, value: T | null): void {
-  if (typeof ref === "function") ref(value);
-  else if (ref) (ref as { current: T | null }).current = value;
 }
 
 export interface FormControlProps {

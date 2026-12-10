@@ -1,0 +1,102 @@
+{
+  "component": {
+    "nav": {
+      "$description": "Nav (.mild-nav): links, and the pills and underline variants.",
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "link": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "hover": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{foreground}"
+          }
+        },
+        "active": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{foreground}"
+          }
+        },
+        "disabled": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{muted-foreground}"
+          }
+        }
+      },
+      "pills": {
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{accent-foreground}"
+          }
+        },
+        "active": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.primary.700}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.white}"
+          }
+        }
+      },
+      "underline": {
+        "active": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          }
+        }
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      }
+    }
+  }
+}

@@ -1,12 +1,7 @@
-import * as React from "react";
+// ButtonGroup/ButtonGroup.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { buttonGroupCases } from "@mild-ui/test-cases/button-group";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Button } from "../Button";
-import { ButtonGroup, type ButtonGroupProps } from "./ButtonGroup";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(buttonGroupCases, (c) => (
-  <ButtonGroup {...(c.props as ButtonGroupProps)}>
-    <Button>One</Button>
-    <Button>Two</Button>
-  </ButtonGroup>
-));
+runComponentCases(buttonGroupCases, rendererFor(buttonGroupCases));

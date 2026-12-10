@@ -108,6 +108,8 @@ export function useMachine<
       if (!element) return;
       instance.value?.destroy();
       build(element);
+      // The new instance starts from its defaults: push the current state into it now.
+      syncNow();
     });
   }
 

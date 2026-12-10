@@ -1,0 +1,180 @@
+{
+  "component": {
+    "multi-select": {
+      "$description": "MultiSelect (.mild-multi-select): a combobox of several values shown as tags before the input. content is the popup, option an entry (active: the one the keyboard is on; selected: a picked one), empty the no-results message, button the toggle.",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{input}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{muted-foreground}"
+      },
+      "disabled": {
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "invalid": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "content": {
+        "background": {
+          "$type": "color",
+          "$value": "{popover}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{popover-foreground}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        },
+        "radius": {
+          "$value": "{radius.md}"
+        }
+      },
+      "option": {
+        "radius": {
+          "$value": "{radius.sm}"
+        },
+        "active": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{accent-foreground}"
+          }
+        },
+        "selected": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          }
+        },
+        "disabled": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{muted-foreground}"
+          }
+        }
+      },
+      "group": {
+        "label": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{muted-foreground}"
+          }
+        }
+      },
+      "empty": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "button": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{accent-foreground}"
+          }
+        }
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "space-64": {
+        "$value": "{space.64}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "shadow-md": {
+        "$value": "{shadow.md}"
+      }
+    }
+  }
+}

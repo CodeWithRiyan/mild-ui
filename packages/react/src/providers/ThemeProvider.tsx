@@ -7,8 +7,10 @@
 //   useTheme()        -> { theme, ...colorMode }
 //   useColorMode()    -> the color-mode slice of the same context
 //
-// The resolved mode is written to <html data-theme="light|dark"> (what the core stylesheet keys
-// on) and to <html style="color-scheme">, so native controls and scrollbars follow as well.
+// The resolved mode is written to <html data-theme="light|dark|high-contrast"> (what the core
+// stylesheet keys on) and to <html style="color-scheme">, so native controls and scrollbars follow
+// as well. "high-contrast" is never picked by "system" (the OS only reports light or dark); it is
+// chosen explicitly, like "light" and "dark".
 import * as React from "react";
 import type { ColorMode, ResolvedColorMode, ThemeConfig } from "../types";
 import { useIsomorphicLayoutEffect } from "../hooks/useHydrated";
@@ -22,21 +24,24 @@ import {
   COLOR_MODE_ATTRIBUTE,
   DEFAULT_STORAGE_KEY,
   RESOLVED_ATTRIBUTE,
+  colorSchemeOf,
   isColorMode,
 } from "./color-mode";
 
 export interface ColorModeContextValue {
-  /** The chosen mode: `"light"`, `"dark"` or `"system"`. */
+  /** The chosen mode: `"light"`, `"dark"`, `"high-contrast"` or `"system"`. */
   colorMode: ColorMode;
   /** The mode actually applied (`"system"` resolved against the OS preference). */
   resolvedColorMode: ResolvedColorMode;
-  /** The OS preference, kept live through `prefers-color-scheme`. */
+  /** The OS preference (`"light"` or `"dark"`), kept live through `prefers-color-scheme`. */
   systemColorMode: ResolvedColorMode;
   setColorMode: (mode: ColorMode) => void;
-  /** Switches between light and dark (leaves `"system"` for the explicit opposite mode). */
+  /** Switches between light and dark (leaves `"system"` and `"high-contrast"` for the explicit
+   * mode: dark from anything but dark, light from dark). */
   toggleColorMode: () => void;
   isDark: boolean;
   isLight: boolean;
+  isHighContrast: boolean;
   isSystem: boolean;
 }
 
@@ -139,7 +144,7 @@ export function ThemeProvider({
     const root = document.documentElement;
     root.setAttribute(RESOLVED_ATTRIBUTE, resolvedColorMode);
     root.setAttribute(COLOR_MODE_ATTRIBUTE, colorMode);
-    root.style.colorScheme = resolvedColorMode;
+    root.style.colorScheme = colorSchemeOf(resolvedColorMode);
   }, [resolvedColorMode, colorMode]);
 
   // Theme overrides become custom properties on <html>; the defaults already come from the
@@ -159,6 +164,7 @@ export function ThemeProvider({
       toggleColorMode,
       isDark: resolvedColorMode === "dark",
       isLight: resolvedColorMode === "light",
+      isHighContrast: resolvedColorMode === "high-contrast",
       isSystem: colorMode === "system",
     }),
     [theme, colorMode, resolvedColorMode, systemColorMode, setColorMode, toggleColorMode],

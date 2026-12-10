@@ -65,3 +65,16 @@ describe("Switch (driven by @mild-ui/primitives/switch)", () => {
     expect(input?.checked).toBe(true);
   });
 });
+
+describe("Switch label", () => {
+  it("toggles the switch when its label is clicked, and marks a disabled label", () => {
+    const onCheckedChange = vi.fn();
+    const { rerender } = render(<Switch label="Wi-Fi" onCheckedChange={onCheckedChange} />);
+    fireEvent.click(screen.getByText("Wi-Fi"));
+    expect(onCheckedChange).toHaveBeenCalledWith(true);
+    expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
+
+    rerender(<Switch label="Wi-Fi" disabled />);
+    expect(screen.getByText("Wi-Fi")).toHaveClass("mild-switch-label--disabled");
+  });
+});

@@ -9,7 +9,7 @@ import type { CaseExpectation, CaseQuery, ComponentCases, RenderCase } from "@mi
 
 type ElementFactory = (testCase: RenderCase) => React.ReactElement;
 
-function locate(container: HTMLElement, query: CaseQuery | undefined): HTMLElement {
+export function locate(container: HTMLElement, query: CaseQuery | undefined): HTMLElement {
   if (query?.role) {
     const options = query.name ? { name: query.name } : undefined;
     // Components rendered through a portal (dialogs, toasts) live outside the container.
@@ -45,6 +45,9 @@ function assertExpectation(element: HTMLElement, expected: CaseExpectation): voi
   }
   if (expected.text !== undefined) {
     expect(element).toHaveTextContent(expected.text);
+  }
+  if (expected.value !== undefined) {
+    expect((element as HTMLInputElement).value).toBe(expected.value);
   }
 }
 

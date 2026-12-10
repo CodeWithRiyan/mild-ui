@@ -2,12 +2,13 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { listCases } from "@mild-ui/test-cases/list";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { List, ListItem } from "./index";
 
-runComponentCases(listCases, (c) => h(List, caseProps(c), () => h(ListItem, () => c.children)));
+runComponentCases(listCases, rendererFor(listCases));
 
 describe("List", () => {
   it("renders a ul without a marker modifier by default", () => {

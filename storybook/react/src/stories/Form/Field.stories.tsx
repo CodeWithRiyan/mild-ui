@@ -2,17 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import {
-  Button,
-  Checkbox,
-  Input,
-  Select,
-  Radio,
-  Switch,
-  FormLabel,
-  FormMessage,
-} from "@mild-ui/react";
-import { Form, Field } from "../../examples/react-hook-form";
+import { Button, Checkbox, Input, Select, Radio, Switch } from "@mild-ui/react";
+import { CheckboxGroupField, Form, Field } from "../../examples/react-hook-form";
 import React from "react";
 
 const meta: Meta<typeof Field> = {
@@ -370,14 +361,6 @@ export const MultipleFields: Story = {
       },
     });
 
-    const {
-      watch,
-      setValue,
-      handleSubmit,
-      formState: { errors },
-    } = form;
-    const newsletter = watch("newsletter") ?? [];
-
     const newsletterOptions = [
       { value: "tech", label: "Technology" },
       { value: "health", label: "Health & Wellness" },
@@ -389,17 +372,6 @@ export const MultipleFields: Story = {
       { value: "science", label: "Science & Innovation" },
     ];
 
-    const handleCheckboxGroupChange = (value: string, checked: boolean) => {
-      if (checked) {
-        setValue("newsletter", [...newsletter, value]);
-      } else {
-        setValue(
-          "newsletter",
-          newsletter.filter((item) => item !== value),
-        );
-      }
-    };
-
     const onSubmit = (data: yup.InferType<typeof schema>) => {
       console.log("Form submitted:", data);
       alert("Form submitted successfully! Check console for data.");
@@ -408,7 +380,7 @@ export const MultipleFields: Story = {
     return (
       <Form {...form}>
         <form
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={form.handleSubmit(onSubmit)}
           className="space-y-4 min-w-[400px] p-4 border rounded-md"
         >
           <Field name="firstName" label="First Name" required>
@@ -423,27 +395,13 @@ export const MultipleFields: Story = {
             <Input type="email" placeholder="john@example.com" />
           </Field>
 
-          <div className="space-y-2">
-            <FormLabel htmlFor="newsletter">
-              Select newsletter topics you're interested in:
-            </FormLabel>
-            <div className="grid grid-cols-2 gap-4">
-              {newsletterOptions.map((option) => (
-                <Field key={option.value} name="newsletter" hideError>
-                  <Checkbox
-                    label={option.label}
-                    value={option.value}
-                    checked={newsletter.includes(option.value)}
-                    onCheckedChange={(checked) => {
-                      if (checked) form.clearErrors("newsletter");
-                      handleCheckboxGroupChange(option.value, checked === true);
-                    }}
-                  />
-                </Field>
-              ))}
-            </div>
-            {errors.newsletter && <FormMessage>{errors.newsletter.message}</FormMessage>}
-          </div>
+          <CheckboxGroupField
+            name="newsletter"
+            label="Select newsletter topics you're interested in:"
+            options={newsletterOptions}
+            optionsClassName="grid grid-cols-2 gap-4"
+            required
+          />
 
           <Button type="submit">Submit</Button>
         </form>

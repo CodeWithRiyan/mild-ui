@@ -2,7 +2,8 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { cardCases } from "@mild-ui/test-cases/card";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import {
@@ -15,16 +16,7 @@ import {
   CardTitle,
 } from "./index";
 
-runComponentCases(cardCases, (c) =>
-  h(Card, caseProps(c), () => [
-    h(CardHeader, () => [
-      h(CardTitle, () => "Card title"),
-      h(CardDescription, () => "Card description"),
-    ]),
-    h(CardBody, () => "Card body"),
-    h(CardFooter, () => "Card footer"),
-  ]),
-);
+runComponentCases(cardCases, rendererFor(cardCases));
 
 describe("Card", () => {
   it("hands its padding to the parts, which can override it", () => {

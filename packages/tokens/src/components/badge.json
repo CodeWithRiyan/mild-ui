@@ -1,0 +1,239 @@
+{
+  "component": {
+    "badge": {
+      "$description": "Badge (.mild-badge): solid, subtle and outline variants for each color scheme.",
+      "radius": {
+        "$value": "{radius.sm}"
+      },
+      "solid": {
+        "gray": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.gray.600}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.white}"
+          }
+        },
+        "primary": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.accent-foreground}"
+          }
+        },
+        "success": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.success.600}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.white}"
+          }
+        },
+        "warning": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.warning.500}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.warning.900}"
+          }
+        },
+        "danger": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.danger.600}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.white}"
+          }
+        },
+        "info": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.blue.600}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.white}"
+          }
+        }
+      },
+      "subtle": {
+        "gray": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.gray.100}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.gray.700}"
+          }
+        },
+        "primary": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.accent-subtle}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          }
+        },
+        "success": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.success.50}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.success.700}"
+          }
+        },
+        "warning": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.warning.50}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.warning.800}"
+          }
+        },
+        "danger": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.danger.50}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.danger.700}"
+          }
+        },
+        "info": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.blue.50}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.blue.700}"
+          }
+        }
+      },
+      "outline": {
+        "gray": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.gray.700}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.gray.300}"
+          }
+        },
+        "primary": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          }
+        },
+        "success": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.success.700}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.success.500}"
+          }
+        },
+        "warning": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.warning.800}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.warning.500}"
+          }
+        },
+        "danger": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.danger.700}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.danger.500}"
+          }
+        },
+        "info": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.blue.700}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.blue.500}"
+          }
+        }
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-weight-semibold": {
+        "$value": "{font.weight.semibold}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "letter-spacing-wide": {
+        "$value": "{letter-spacing.wide}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "space-2-5": {
+        "$value": "{space.2-5}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "pill": {
+        "radius": {
+          "$value": "{radius.full}"
+        }
+      },
+      "dot": {
+        "radius": {
+          "$value": "{radius.full}"
+        }
+      }
+    }
+  }
+}

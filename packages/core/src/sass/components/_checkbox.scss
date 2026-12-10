@@ -14,23 +14,23 @@
 .mild-checkbox-field {
   display: inline-flex;
   align-items: center;
-  gap: var(--mild-space-2);
+  gap: var(--mild-checkbox-space-2);
 }
 
 .mild-checkbox {
   @include base.component-base;
-  @include base.focus-ring;
+  @include base.focus-ring("checkbox");
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--mild-space-4);
-  height: var(--mild-space-4);
-  border: var(--mild-border-width) solid var(--mild-border);
-  border-radius: var(--mild-radius-sm);
-  background-color: var(--mild-background);
-  color: var(--mild-color-accent-foreground);
-  transition: var(--mild-transition-colors);
+  width: var(--mild-checkbox-space-4);
+  height: var(--mild-checkbox-space-4);
+  border: var(--mild-checkbox-border-width) solid var(--mild-checkbox-border);
+  border-radius: var(--mild-checkbox-radius);
+  background-color: var(--mild-checkbox-background);
+  color: var(--mild-checkbox-checked-foreground);
+  transition: var(--mild-checkbox-transition-colors);
 
   &__indicator {
     display: flex;
@@ -47,17 +47,17 @@
 
   &[data-state="checked"],
   &[data-state="indeterminate"] {
-    background-color: var(--mild-color-accent);
-    border-color: var(--mild-color-accent);
+    background-color: var(--mild-checkbox-checked-background);
+    border-color: var(--mild-checkbox-checked-border);
   }
 
   &:hover:not([data-disabled]) {
-    border-color: var(--mild-color-accent-soft);
+    border-color: var(--mild-checkbox-hover-border);
 
     &[data-state="checked"],
     &[data-state="indeterminate"] {
-      background-color: var(--mild-color-accent-hover);
-      border-color: var(--mild-color-accent-hover);
+      background-color: var(--mild-checkbox-checked-hover-background);
+      border-color: var(--mild-checkbox-checked-hover-border);
     }
   }
 
@@ -70,36 +70,36 @@
 
   // Invalid (set by the field primitive while the form field has an error)
   &[aria-invalid="true"] {
-    border-color: var(--mild-color-red-500);
+    border-color: var(--mild-checkbox-invalid-border);
   }
 
   &--sm {
-    width: var(--mild-space-3);
-    height: var(--mild-space-3);
+    width: var(--mild-checkbox-space-3);
+    height: var(--mild-checkbox-space-3);
   }
 
   &--lg {
-    width: var(--mild-space-5);
-    height: var(--mild-space-5);
+    width: var(--mild-checkbox-space-5);
+    height: var(--mild-checkbox-space-5);
   }
 
   &--error {
-    border-color: var(--mild-color-red-500);
+    border-color: var(--mild-checkbox-error-border);
   }
 }
 
 .mild-checkbox-label {
-  font-size: var(--mild-font-size-sm);
+  font-size: var(--mild-checkbox-font-size-sm);
   cursor: pointer;
   user-select: none;
   margin-bottom: 0;
 
   &--sm {
-    font-size: var(--mild-font-size-xs);
+    font-size: var(--mild-checkbox-font-size-xs);
   }
 
   &--lg {
-    font-size: var(--mild-font-size-base);
+    font-size: var(--mild-checkbox-font-size-base);
   }
 
   &--disabled {

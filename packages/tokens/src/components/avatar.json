@@ -1,0 +1,115 @@
+{
+  "component": {
+    "avatar": {
+      "$description": "Avatar and AvatarGroup (.mild-avatar, .mild-avatar-group). separator is the ring in the page color that separates stacked avatars and outlines the status badge; badge fills are the status dot colors.",
+      "background": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.accent-foreground}"
+      },
+      "radius": {
+        "$value": "{radius.full}"
+      },
+      "separator": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "badge": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.gray.400}"
+        },
+        "online": {
+          "fill": {
+            "$type": "color",
+            "$value": "{color.success.500}"
+          }
+        },
+        "offline": {
+          "fill": {
+            "$type": "color",
+            "$value": "{color.gray.400}"
+          }
+        },
+        "busy": {
+          "fill": {
+            "$type": "color",
+            "$value": "{color.danger.500}"
+          }
+        },
+        "away": {
+          "fill": {
+            "$type": "color",
+            "$value": "{color.warning.500}"
+          }
+        },
+        "radius": {
+          "$value": "{radius.full}"
+        }
+      },
+      "overflow": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "space-16": {
+        "$value": "{space.16}"
+      },
+      "font-size-xl": {
+        "$value": "{font.size.xl}"
+      },
+      "space-24": {
+        "$value": "{space.24}"
+      },
+      "font-size-3xl": {
+        "$value": "{font.size.3xl}"
+      },
+      "font-weight-semibold": {
+        "$value": "{font.weight.semibold}"
+      },
+      "square": {
+        "radius": {
+          "$value": "{radius.md}"
+        }
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      }
+    }
+  }
+}

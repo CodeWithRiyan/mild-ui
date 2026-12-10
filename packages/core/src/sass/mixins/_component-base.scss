@@ -21,14 +21,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/// Focus ring styling
-@mixin focus-ring($color: var(--mild-ring)) {
-  outline: var(--mild-outline-width) solid transparent;
-  outline-offset: var(--mild-ring-offset-width);
+/// Focus ring styling, from the component's own tokens: --mild-<component>-ring (color),
+/// --mild-<component>-outline-width and --mild-<component>-ring-offset-width.
+/// @param {String} $component - Component name, e.g. "button" (its partial's name)
+@mixin focus-ring($component) {
+  outline: var(--mild-#{$component}-outline-width) solid transparent;
+  outline-offset: var(--mild-#{$component}-ring-offset-width);
 
   &:focus-visible {
-    outline: var(--mild-outline-width) solid #{$color};
-    outline-offset: var(--mild-ring-offset-width);
+    outline: var(--mild-#{$component}-outline-width) solid var(--mild-#{$component}-ring);
+    outline-offset: var(--mild-#{$component}-ring-offset-width);
   }
 }
 
@@ -43,15 +45,18 @@
   }
 }
 
-/// Interactive state transitions
-@mixin interactive-transitions {
-  transition: var(--mild-transition-colors), var(--mild-transition-shadow);
+/// Interactive state transitions, from the component's own tokens:
+/// --mild-<component>-transition-colors, -transition-shadow, -duration-150 and -duration-75.
+/// @param {String} $component - Component name, e.g. "button" (its partial's name)
+@mixin interactive-transitions($component) {
+  transition:
+    var(--mild-#{$component}-transition-colors), var(--mild-#{$component}-transition-shadow);
 
   &:hover:not(:disabled):not([aria-disabled="true"]) {
-    transition-duration: var(--mild-duration-150);
+    transition-duration: var(--mild-#{$component}-duration-150);
   }
 
   &:active:not(:disabled):not([aria-disabled="true"]) {
-    transition-duration: var(--mild-duration-75);
+    transition-duration: var(--mild-#{$component}-duration-75);
   }
 }

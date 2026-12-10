@@ -1,0 +1,63 @@
+{
+  "component": {
+    "rating": {
+      "$description": "Rating (.mild-rating): a row of stars, filled up to the value. filled is the star colour, empty the outline of the others.",
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.sm}"
+      },
+      "star": {
+        "filled": {
+          "$type": "color",
+          "$value": "{color.warning.500}"
+        },
+        "empty": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.warning.400}"
+        }
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "space-7": {
+        "$value": "{space.7}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      }
+    }
+  }
+}

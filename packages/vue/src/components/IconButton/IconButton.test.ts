@@ -2,15 +2,14 @@ import { h } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { iconButtonCases } from "@mild-ui/test-cases/icon-button";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
-import { IconButton, type IconButtonProps } from "./index";
+import { IconButton } from "./index";
 import { ButtonGroup } from "../ButtonGroup";
 
-runComponentCases(iconButtonCases, (c) =>
-  h(IconButton, caseProps<IconButtonProps>(c), () => h("svg")),
-);
+runComponentCases(iconButtonCases, rendererFor(iconButtonCases));
 
 describe("IconButton", () => {
   it("names the button with the label and hides the glyph", () => {

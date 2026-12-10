@@ -1,0 +1,115 @@
+{
+  "component": {
+    "toast": {
+      "$description": "Toast (.mild-toast): the toast surface, and the colored edge and icon of each status.",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "radius": {
+        "$value": "{radius.lg}"
+      },
+      "info": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.blue.500}"
+        },
+        "icon": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.blue.500}"
+          }
+        }
+      },
+      "success": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.success.500}"
+        },
+        "icon": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.success.500}"
+          }
+        }
+      },
+      "warning": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.warning.500}"
+        },
+        "icon": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.warning.600}"
+          }
+        }
+      },
+      "error": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        },
+        "icon": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.danger.500}"
+          }
+        }
+      },
+      "description": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "line-height-relaxed": {
+        "$value": "{line-height.relaxed}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "shadow-lg": {
+        "$value": "{shadow.lg}"
+      },
+      "duration-200": {
+        "$value": "{duration.200}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "font-weight-semibold": {
+        "$value": "{font.weight.semibold}"
+      }
+    }
+  }
+}

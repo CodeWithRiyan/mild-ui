@@ -9,6 +9,7 @@ import { createTabs } from "@mild-ui/primitives/tabs";
 import type { TabsCoreProps } from "../../types";
 import { cn } from "../../utils";
 import { useMachine } from "../../hooks/useMachine";
+import { assignRef } from "../../utils/refs";
 
 interface TabsContextValue extends Required<
   Pick<TabsCoreProps, "variant" | "size" | "orientation" | "activation">
@@ -111,8 +112,7 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
     const composedRef = React.useCallback(
       (element: HTMLDivElement | null) => {
         machine.ref(element);
-        if (typeof ref === "function") ref(element);
-        else if (ref) ref.current = element;
+        assignRef(ref, element);
       },
       [machine, ref],
     );

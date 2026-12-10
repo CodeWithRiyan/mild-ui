@@ -1,0 +1,39 @@
+{
+  "component": {
+    "skeleton": {
+      "$description": "Skeleton (.mild-skeleton): a placeholder shape; fill is its color, wave.overlay the shimmer.",
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{muted}"
+      },
+      "wave": {
+        "overlay": {
+          "$type": "color",
+          "$value": "{color.white-alpha.40}"
+        }
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "text": {
+        "radius": {
+          "$value": "{radius.sm}"
+        }
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "circle": {
+        "radius": {
+          "$value": "{radius.full}"
+        }
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      }
+    }
+  }
+}

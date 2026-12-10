@@ -1,7 +1,8 @@
 <!-- packages/vue/src/components/Dialog/Dialog.vue -->
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, ref } from "vue";
 import { cn } from "../../utils/cn";
+import Portal from "../Portal/Portal.vue";
 import { useId } from "../../composables/useId";
 import { provideDialog } from "./context";
 import type { DialogProps } from "../../types/dialog";
@@ -10,9 +11,10 @@ import type { DialogProps } from "../../types/dialog";
 defineOptions({ inheritAttrs: false });
 
 // Modal dialog root. Controlled through `v-model:open`. While open it renders its children in
-// a teleport under an overlay, traps focus, locks the page scroll, closes on Escape (and on the
-// overlay) and returns focus to the trigger when it closes. Dialogs may nest: Escape closes the
-// topmost one only. Behaviour comes from `@mild-ui/primitives/dialog`, bound by `DialogContent`.
+// a `Portal` under an overlay, traps focus, locks the page scroll, closes on Escape (and on the
+// overlay) and returns focus to the trigger when it closes. Behaviour comes from
+// `@mild-ui/primitives/dialog`, bound by `DialogContent`, on the shared overlay stack: nested
+// dialogs, and tooltips inside them, close one at a time from the top.
 const props = withDefaults(defineProps<DialogProps>(), {
   role: "dialog",
   size: "md",
@@ -29,11 +31,6 @@ const emit = defineEmits<{
 }>();
 
 const baseId = useId();
-// Teleports cannot be server-rendered: the dialog mounts once the page is hydrated.
-const mounted = ref(false);
-onMounted(() => {
-  mounted.value = true;
-});
 
 const closeOnOverlayClick = computed(
   () => props.closeOnOverlayClick ?? props.role !== "alertdialog",
@@ -47,6 +44,7 @@ provideDialog({
   role: computed(() => props.role),
   size: computed(() => props.size),
   closeOnEscape: computed(() => props.closeOnEscape),
+  closeOnOverlayClick,
   titleId: `${baseId}-title`,
   descriptionId: `${baseId}-description`,
   hasTitle: ref(false),
@@ -55,22 +53,19 @@ provideDialog({
   finalFocus: computed(() => props.finalFocus),
   close,
 });
-
-function onOverlayClick(event: MouseEvent): void {
-  // Only a click on the overlay itself (not inside the panel) closes.
-  if (closeOnOverlayClick.value && event.target === event.currentTarget) close();
-}
 </script>
 
 <template>
-  <Teleport v-if="mounted && open" to="body">
+  <!-- The portal renders nothing on the server: the dialog mounts once the page is hydrated.
+       A click on the overlay is an outside click of the panel, routed by the overlay stack to
+       the topmost dialog only. -->
+  <Portal v-if="open">
     <div
       :class="cn('mild-modal-overlay', blurOverlay && 'mild-modal-overlay--blur')"
       data-dialog-overlay=""
       v-bind="$attrs"
-      @click="onOverlayClick"
     >
       <slot />
     </div>
-  </Teleport>
+  </Portal>
 </template>

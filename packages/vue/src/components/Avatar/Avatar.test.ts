@@ -3,21 +3,15 @@ import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { avatarCases } from "@mild-ui/test-cases/avatar";
 import { avatarGroupCases } from "@mild-ui/test-cases/avatar-group";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Avatar, AvatarGroup } from "./index";
 import { getInitials } from "../../utils";
 
-runComponentCases(avatarCases, (c) => h(Avatar, caseProps(c)));
-runComponentCases(avatarGroupCases, (c) =>
-  h(AvatarGroup, caseProps(c), () => [
-    h(Avatar, { name: "Ada Lovelace" }),
-    h(Avatar, { name: "Grace Hopper" }),
-    h(Avatar, { name: "Alan Turing" }),
-    h(Avatar, { name: "Edsger Dijkstra" }),
-  ]),
-);
+runComponentCases(avatarCases, rendererFor(avatarCases));
+runComponentCases(avatarGroupCases, rendererFor(avatarGroupCases));
 
 describe("Avatar", () => {
   it("renders the picture named by `name` and tracks its load state", async () => {

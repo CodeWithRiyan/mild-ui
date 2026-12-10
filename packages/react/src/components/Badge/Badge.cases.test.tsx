@@ -1,6 +1,7 @@
-import * as React from "react";
+// Badge/Badge.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { badgeCases } from "@mild-ui/test-cases/badge";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Badge, type BadgeProps } from "./Badge";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(badgeCases, (c) => <Badge {...(c.props as BadgeProps)}>{c.children}</Badge>);
+runComponentCases(badgeCases, rendererFor(badgeCases));

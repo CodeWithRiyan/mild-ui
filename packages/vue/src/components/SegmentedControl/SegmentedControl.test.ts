@@ -2,9 +2,10 @@ import { defineComponent, h, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { segmentedControlCases } from "@mild-ui/test-cases/segmented-control";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
-import { SegmentedControl, type SegmentedControlProps } from "./index";
+import { SegmentedControl } from "./index";
 
 const items = [
   { value: "day", label: "Day" },
@@ -12,9 +13,7 @@ const items = [
   { value: "month", label: "Month" },
 ];
 
-runComponentCases(segmentedControlCases, (c) =>
-  h(SegmentedControl, caseProps<SegmentedControlProps>(c)),
-);
+runComponentCases(segmentedControlCases, rendererFor(segmentedControlCases));
 
 describe("SegmentedControl (driven by @mild-ui/primitives/radio-group)", () => {
   it("renders a radiogroup of buttons with one tab stop", () => {

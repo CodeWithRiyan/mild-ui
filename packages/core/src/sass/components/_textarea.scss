@@ -9,9 +9,9 @@
   @extend .mild-input;
 
   height: auto;
-  min-height: var(--mild-space-20);
-  padding: var(--mild-space-2) var(--mild-space-3);
-  line-height: var(--mild-line-height-normal);
+  min-height: var(--mild-textarea-space-20);
+  padding: var(--mild-textarea-space-2) var(--mild-textarea-space-3);
+  line-height: var(--mild-textarea-line-height-normal);
   resize: vertical;
 }
 
@@ -20,24 +20,24 @@
   @extend .mild-input--sm;
 
   height: auto;
-  min-height: var(--mild-space-16);
-  padding: var(--mild-space-1-5) var(--mild-space-2-5);
+  min-height: var(--mild-textarea-space-16);
+  padding: var(--mild-textarea-space-1-5) var(--mild-textarea-space-2-5);
 }
 
 .mild-textarea--md {
   @extend .mild-input--md;
 
   height: auto;
-  min-height: var(--mild-space-20);
-  padding: var(--mild-space-2) var(--mild-space-3);
+  min-height: var(--mild-textarea-space-20);
+  padding: var(--mild-textarea-space-2) var(--mild-textarea-space-3);
 }
 
 .mild-textarea--lg {
   @extend .mild-input--lg;
 
   height: auto;
-  min-height: var(--mild-space-24);
-  padding: var(--mild-space-3) var(--mild-space-4);
+  min-height: var(--mild-textarea-space-24);
+  padding: var(--mild-textarea-space-3) var(--mild-textarea-space-4);
 }
 
 // Variants

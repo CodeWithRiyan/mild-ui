@@ -1,8 +1,7 @@
-import * as React from "react";
+// DataTable/DataTable.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { dataTableCases } from "@mild-ui/test-cases/data-table";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { DataTable, type DataTableProps } from "./DataTable";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(dataTableCases, (c) => (
-  <DataTable {...(c.props as DataTableProps<Record<string, unknown>>)} />
-));
+runComponentCases(dataTableCases, rendererFor(dataTableCases));

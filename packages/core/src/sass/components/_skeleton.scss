@@ -5,9 +5,9 @@
 .mild-skeleton {
   display: block;
   width: 100%;
-  height: var(--mild-space-4);
-  background-color: var(--mild-muted);
-  border-radius: var(--mild-radius-md);
+  height: var(--mild-skeleton-space-4);
+  background-color: var(--mild-skeleton-fill);
+  border-radius: var(--mild-skeleton-radius);
   // Hide any children used for sizing; the placeholder is purely visual.
   color: transparent;
   user-select: none;
@@ -21,17 +21,17 @@
 // Shapes
 .mild-skeleton--text {
   height: 1em;
-  border-radius: var(--mild-radius-sm);
+  border-radius: var(--mild-skeleton-text-radius);
 }
 
 .mild-skeleton--circle {
-  width: var(--mild-space-10);
-  height: var(--mild-space-10);
-  border-radius: var(--mild-radius-full);
+  width: var(--mild-skeleton-space-10);
+  height: var(--mild-skeleton-space-10);
+  border-radius: var(--mild-skeleton-circle-radius);
 }
 
 .mild-skeleton--rect {
-  border-radius: var(--mild-radius-md);
+  border-radius: var(--mild-skeleton-radius);
 }
 
 // Animations
@@ -51,7 +51,7 @@
     background-image: linear-gradient(
       90deg,
       transparent,
-      var(--mild-color-white-alpha-40),
+      var(--mild-skeleton-wave-overlay),
       transparent
     );
     animation: mild-skeleton-wave 1.5s linear infinite;
@@ -66,7 +66,7 @@
 .mild-skeleton-text {
   display: flex;
   flex-direction: column;
-  gap: var(--mild-space-2);
+  gap: var(--mild-skeleton-space-2);
 
   > .mild-skeleton:last-child:not(:first-child) {
     width: 80%;

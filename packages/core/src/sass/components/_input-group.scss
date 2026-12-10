@@ -7,30 +7,30 @@
 
 $input-group-sizes: (
   "sm": (
-    height: var(--mild-space-8),
-    inset: var(--mild-space-8),
-    font-size: var(--mild-font-size-xs),
-    padding: 0 var(--mild-space-2-5),
+    height: var(--mild-input-group-space-8),
+    inset: var(--mild-input-group-space-8),
+    font-size: var(--mild-input-group-font-size-xs),
+    padding: 0 var(--mild-input-group-space-2-5),
   ),
   "md": (
-    height: var(--mild-space-10),
-    inset: var(--mild-space-10),
-    font-size: var(--mild-font-size-sm),
-    padding: 0 var(--mild-space-3),
+    height: var(--mild-input-group-space-10),
+    inset: var(--mild-input-group-space-10),
+    font-size: var(--mild-input-group-font-size-sm),
+    padding: 0 var(--mild-input-group-space-3),
   ),
   "lg": (
-    height: var(--mild-space-12),
-    inset: var(--mild-space-12),
-    font-size: var(--mild-font-size-base),
-    padding: 0 var(--mild-space-4),
+    height: var(--mild-input-group-space-12),
+    inset: var(--mild-input-group-space-12),
+    font-size: var(--mild-input-group-font-size-base),
+    padding: 0 var(--mild-input-group-space-4),
   ),
 );
 
 .mild-input-group {
-  --mild-input-group-height: var(--mild-space-10);
-  --mild-input-group-inset: var(--mild-space-10);
-  --mild-input-group-font-size: var(--mild-font-size-sm);
-  --mild-input-group-padding: 0 var(--mild-space-3);
+  --mild-input-group-height: var(--mild-input-group-space-10);
+  --mild-input-group-inset: var(--mild-input-group-space-10);
+  --mild-input-group-font-size: var(--mild-input-group-font-size-sm);
+  --mild-input-group-padding: 0 var(--mild-input-group-space-3);
 
   position: relative;
   display: flex;
@@ -65,12 +65,12 @@ $input-group-sizes: (
   height: var(--mild-input-group-height);
   padding: var(--mild-input-group-padding);
   font-size: var(--mild-input-group-font-size);
-  line-height: var(--mild-line-height-normal);
+  line-height: var(--mild-input-group-line-height-normal);
   white-space: nowrap;
-  color: var(--mild-muted-foreground);
-  background-color: var(--mild-muted);
-  border: var(--mild-border-width) solid var(--mild-border);
-  border-radius: var(--mild-radius-md);
+  color: var(--mild-input-group-addon-foreground);
+  background-color: var(--mild-input-group-addon-background);
+  border: var(--mild-input-group-border-width) solid var(--mild-input-group-addon-border);
+  border-radius: var(--mild-input-group-radius);
 }
 
 .mild-input-addon--left {
@@ -106,7 +106,7 @@ $input-group-sizes: (
   width: var(--mild-input-group-inset);
   height: var(--mild-input-group-height);
   font-size: var(--mild-input-group-font-size);
-  color: var(--mild-muted-foreground);
+  color: var(--mild-input-group-element-foreground);
   // Decorative elements let clicks through to the field; interactive ones opt back in.
   pointer-events: none;
 
@@ -117,8 +117,8 @@ $input-group-sizes: (
   }
 
   svg {
-    width: var(--mild-space-4);
-    height: var(--mild-space-4);
+    width: var(--mild-input-group-space-4);
+    height: var(--mild-input-group-space-4);
   }
 }
 

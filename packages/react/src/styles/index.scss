@@ -11,10 +11,11 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 
-  // React-specific focus handling
+  // React-specific focus handling, from the button's own tokens (the same ring as the core
+  // stylesheet draws, so the high-contrast theme's ring applies here too)
   &:focus-visible {
-    outline: 2px solid var(--mild-color-primary-500);
-    outline-offset: 2px;
+    outline: var(--mild-button-outline-width) solid var(--mild-button-ring);
+    outline-offset: var(--mild-button-ring-offset-width);
   }
 }
 

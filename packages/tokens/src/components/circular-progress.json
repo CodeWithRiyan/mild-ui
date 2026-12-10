@@ -1,0 +1,76 @@
+{
+  "component": {
+    "circular-progress": {
+      "$description": "CircularProgress (.mild-circular-progress): SVG ring fills per color scheme. The component's own --mild-circular-progress-color/-track/-size properties are set from these.",
+      "bar": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        }
+      },
+      "track": {
+        "fill": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "label": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        }
+      },
+      "success": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.success.500}"
+        }
+      },
+      "warning": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.warning.500}"
+        }
+      },
+      "danger": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "info": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.blue.500}"
+        }
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "duration-300": {
+        "$value": "{duration.300}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-16": {
+        "$value": "{space.16}"
+      },
+      "space-24": {
+        "$value": "{space.24}"
+      },
+      "duration-1000": {
+        "$value": "{duration.1000}"
+      }
+    }
+  }
+}

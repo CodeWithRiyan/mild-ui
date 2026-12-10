@@ -1,0 +1,136 @@
+{
+  "component": {
+    "calendar": {
+      "$description": "Calendar (.mild-calendar): a month grid. cell is a day; selected the picked day (or a range's ends), range the days between (the neutral accent role, so it reads in every theme); today is marked by a border; weekday is the column headers, nav the month buttons.",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "title": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        }
+      },
+      "weekday": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "nav": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{accent-foreground}"
+          }
+        }
+      },
+      "cell": {
+        "radius": {
+          "$value": "{radius.base}"
+        },
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{accent-foreground}"
+          }
+        },
+        "selected": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.accent-foreground}"
+          }
+        },
+        "range": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{accent-foreground}"
+          }
+        },
+        "today": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          }
+        },
+        "disabled": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{muted-foreground}"
+          }
+        }
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-9": {
+        "$value": "{space.9}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "font-weight-semibold": {
+        "$value": "{font.weight.semibold}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      }
+    }
+  }
+}

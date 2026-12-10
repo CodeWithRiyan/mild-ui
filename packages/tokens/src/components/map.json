@@ -1,0 +1,56 @@
+{
+  "component": {
+    "map": {
+      "$description": "Map (.mild-map): the frame, the fallback text, and the caption bar with the link to the full map.",
+      "background": {
+        "$type": "color",
+        "$value": "{muted}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "radius": {
+        "$value": "{radius.lg}"
+      },
+      "fallback": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "caption": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{background}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        }
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      }
+    }
+  }
+}

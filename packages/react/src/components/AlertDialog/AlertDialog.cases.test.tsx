@@ -1,20 +1,7 @@
-import * as React from "react";
+// AlertDialog/AlertDialog.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { alertDialogCases } from "@mild-ui/test-cases/alert-dialog";
 import { runComponentCases } from "../../test-utils/run-cases";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogTitle,
-  type AlertDialogProps,
-} from "./AlertDialog";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(alertDialogCases, (c) => (
-  <AlertDialog {...(c.props as AlertDialogProps)}>
-    <AlertDialogContent>
-      <AlertDialogTitle>Delete project?</AlertDialogTitle>
-      <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
-      <button type="button">Cancel</button>
-    </AlertDialogContent>
-  </AlertDialog>
-));
+runComponentCases(alertDialogCases, rendererFor(alertDialogCases));

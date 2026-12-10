@@ -1,0 +1,75 @@
+// packages/core/src/sass/components/_hover-card.scss
+/// HoverCard: a preview panel next to a hovered or focused link. Placed by the positioner of
+/// @mild-ui/primitives/hover-card (`left` / `top`, `data-side`), fixed in a portal.
+/// @group components
+
+.mild-hover-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 18rem;
+  max-width: calc(100vw - var(--mild-hover-card-space-4));
+  padding: var(--mild-hover-card-space-4);
+  font-size: var(--mild-hover-card-font-size-sm);
+  line-height: var(--mild-hover-card-line-height-normal);
+  color: var(--mild-hover-card-foreground);
+  background-color: var(--mild-hover-card-background);
+  border: var(--mild-hover-card-border-width) solid var(--mild-hover-card-border);
+  border-radius: var(--mild-hover-card-radius);
+  box-shadow: var(--mild-hover-card-shadow-lg);
+  animation: mild-hover-card-in var(--mild-hover-card-duration-150)
+    var(--mild-hover-card-easing-out);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.mild-hover-card__arrow {
+  position: absolute;
+  width: var(--mild-hover-card-space-2);
+  height: var(--mild-hover-card-space-2);
+  background-color: var(--mild-hover-card-arrow-background);
+  border: var(--mild-hover-card-border-width) solid var(--mild-hover-card-arrow-border);
+  transform: rotate(45deg);
+
+  &[data-side="bottom"] {
+    top: calc(var(--mild-hover-card-space-1) * -1);
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  &[data-side="top"] {
+    bottom: calc(var(--mild-hover-card-space-1) * -1);
+    border-top: 0;
+    border-left: 0;
+  }
+
+  &[data-side="right"] {
+    left: calc(var(--mild-hover-card-space-1) * -1);
+    border-top: 0;
+    border-right: 0;
+  }
+
+  &[data-side="left"] {
+    right: calc(var(--mild-hover-card-space-1) * -1);
+    border-bottom: 0;
+    border-left: 0;
+  }
+}
+
+@keyframes mild-hover-card-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mild-hover-card {
+    animation: none;
+  }
+}

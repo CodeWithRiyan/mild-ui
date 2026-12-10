@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { aspectRatioCases } from "@mild-ui/test-cases/aspect-ratio";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { AspectRatio, toCssAspectRatio } from "./index";
 
-runComponentCases(aspectRatioCases, (c) => h(AspectRatio, caseProps(c), () => c.children));
+runComponentCases(aspectRatioCases, rendererFor(aspectRatioCases));
 
 describe("AspectRatio", () => {
   it("renders a square div by default", () => {

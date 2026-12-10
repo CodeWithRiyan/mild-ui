@@ -1,6 +1,7 @@
-import * as React from "react";
+// Divider/Divider.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { dividerCases } from "@mild-ui/test-cases/divider";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Divider, type DividerProps } from "./Divider";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(dividerCases, (c) => <Divider {...(c.props as DividerProps)} />);
+runComponentCases(dividerCases, rendererFor(dividerCases));

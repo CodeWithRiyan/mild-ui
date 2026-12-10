@@ -6,24 +6,24 @@
 
 $icon-button-sizes: (
   "xs": (
-    size: var(--mild-space-6),
-    icon: var(--mild-space-3),
+    size: var(--mild-icon-button-space-6),
+    icon: var(--mild-icon-button-space-3),
   ),
   "sm": (
-    size: var(--mild-space-8),
-    icon: var(--mild-space-4),
+    size: var(--mild-icon-button-space-8),
+    icon: var(--mild-icon-button-space-4),
   ),
   "md": (
-    size: var(--mild-space-10),
-    icon: var(--mild-space-5),
+    size: var(--mild-icon-button-space-10),
+    icon: var(--mild-icon-button-space-5),
   ),
   "lg": (
-    size: var(--mild-space-12),
-    icon: var(--mild-space-6),
+    size: var(--mild-icon-button-space-12),
+    icon: var(--mild-icon-button-space-6),
   ),
   "xl": (
-    size: var(--mild-space-14),
-    icon: var(--mild-space-7),
+    size: var(--mild-icon-button-space-14),
+    icon: var(--mild-icon-button-space-7),
   ),
 );
 
@@ -39,8 +39,8 @@ $icon-button-sizes: (
   }
 
   svg {
-    width: var(--mild-icon-button-icon, var(--mild-space-5));
-    height: var(--mild-icon-button-icon, var(--mild-space-5));
+    width: var(--mild-icon-button-icon, var(--mild-icon-button-space-5));
+    height: var(--mild-icon-button-icon, var(--mild-icon-button-space-5));
   }
 }
 
@@ -56,5 +56,5 @@ $icon-button-sizes: (
 }
 
 .mild-icon-button--round {
-  border-radius: var(--mild-radius-full);
+  border-radius: var(--mild-icon-button-round-radius);
 }

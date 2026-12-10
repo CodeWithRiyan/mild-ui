@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { containerCases } from "@mild-ui/test-cases/container";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Container } from "./index";
 
-runComponentCases(containerCases, (c) => h(Container, caseProps(c), () => c.children));
+runComponentCases(containerCases, rendererFor(containerCases));
 
 describe("Container", () => {
   it("renders a lg div without inline style by default", () => {

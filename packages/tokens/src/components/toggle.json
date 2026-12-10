@@ -1,0 +1,111 @@
+{
+  "component": {
+    "toggle": {
+      "$description": "Toggle and ToggleGroup (.mild-toggle, .mild-toggle-group).",
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "hover": {
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "pressed": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{accent-foreground}"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{accent}"
+        }
+      },
+      "outline": {
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        },
+        "pressed": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{color.accent-subtle}"
+          }
+        }
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-2-5": {
+        "$value": "{space.2-5}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "transition-shadow": {
+        "$value": "{transition.shadow}"
+      },
+      "duration-150": {
+        "$value": "{duration.150}"
+      },
+      "duration-75": {
+        "$value": "{duration.75}"
+      }
+    }
+  }
+}

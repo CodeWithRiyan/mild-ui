@@ -2,12 +2,13 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { progressCases } from "@mild-ui/test-cases/progress";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Progress } from "./index";
 import { progressFraction, progressPercent, getProgressA11yProps } from "../../utils";
 
-runComponentCases(progressCases, (c) => h(Progress, caseProps(c)));
+runComponentCases(progressCases, rendererFor(progressCases));
 
 describe("Progress", () => {
   it("exposes the value through the progressbar role and a custom property", () => {

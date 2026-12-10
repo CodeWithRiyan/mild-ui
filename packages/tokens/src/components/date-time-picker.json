@@ -1,0 +1,25 @@
+{
+  "component": {
+    "date-time-picker": {
+      "$description": "DateTimePicker (.mild-date-time-picker): a DatePicker, a TimePicker and the time zone (zone) side by side.",
+      "zone": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-40": {
+        "$value": "{space.40}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      }
+    }
+  }
+}

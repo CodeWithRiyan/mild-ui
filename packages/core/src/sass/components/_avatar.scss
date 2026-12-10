@@ -6,34 +6,34 @@
 
 $avatar-sizes: (
   "xs": (
-    size: var(--mild-space-6),
-    font: var(--mild-font-size-xs),
+    size: var(--mild-avatar-space-6),
+    font: var(--mild-avatar-font-size-xs),
   ),
   "sm": (
-    size: var(--mild-space-8),
-    font: var(--mild-font-size-xs),
+    size: var(--mild-avatar-space-8),
+    font: var(--mild-avatar-font-size-xs),
   ),
   "md": (
-    size: var(--mild-space-10),
-    font: var(--mild-font-size-sm),
+    size: var(--mild-avatar-space-10),
+    font: var(--mild-avatar-font-size-sm),
   ),
   "lg": (
-    size: var(--mild-space-12),
-    font: var(--mild-font-size-base),
+    size: var(--mild-avatar-space-12),
+    font: var(--mild-avatar-font-size-base),
   ),
   "xl": (
-    size: var(--mild-space-16),
-    font: var(--mild-font-size-xl),
+    size: var(--mild-avatar-space-16),
+    font: var(--mild-avatar-font-size-xl),
   ),
   "2xl": (
-    size: var(--mild-space-24),
-    font: var(--mild-font-size-3xl),
+    size: var(--mild-avatar-space-24),
+    font: var(--mild-avatar-font-size-3xl),
   ),
 );
 
 .mild-avatar {
-  --mild-avatar-size: var(--mild-space-10);
-  --mild-avatar-font-size: var(--mild-font-size-sm);
+  --mild-avatar-size: var(--mild-avatar-space-10);
+  --mild-avatar-font-size: var(--mild-avatar-font-size-sm);
 
   position: relative;
   display: inline-flex;
@@ -44,11 +44,11 @@ $avatar-sizes: (
   height: var(--mild-avatar-size);
   overflow: hidden;
   font-size: var(--mild-avatar-font-size);
-  font-weight: var(--mild-font-weight-semibold);
+  font-weight: var(--mild-avatar-font-weight-semibold);
   line-height: 1;
-  color: var(--mild-color-accent-foreground);
-  background-color: var(--mild-color-accent);
-  border-radius: var(--mild-radius-full);
+  color: var(--mild-avatar-foreground);
+  background-color: var(--mild-avatar-background);
+  border-radius: var(--mild-avatar-radius);
   vertical-align: middle;
   user-select: none;
 }
@@ -61,11 +61,11 @@ $avatar-sizes: (
 }
 
 .mild-avatar--square {
-  border-radius: var(--mild-radius-md);
+  border-radius: var(--mild-avatar-square-radius);
 }
 
 .mild-avatar--circle {
-  border-radius: var(--mild-radius-full);
+  border-radius: var(--mild-avatar-radius);
 }
 
 .mild-avatar__image {
@@ -89,7 +89,7 @@ $avatar-sizes: (
 
 // Bordered avatars (used by the group to separate overlapping pictures)
 .mild-avatar--bordered {
-  box-shadow: 0 0 0 calc(var(--mild-border-width) * 2) var(--mild-background);
+  box-shadow: 0 0 0 calc(var(--mild-avatar-border-width) * 2) var(--mild-avatar-separator);
 }
 
 // Status dot in the corner
@@ -99,39 +99,39 @@ $avatar-sizes: (
   bottom: 0;
   width: 25%;
   height: 25%;
-  min-width: var(--mild-space-2);
-  min-height: var(--mild-space-2);
-  border: calc(var(--mild-border-width) * 2) solid var(--mild-background);
-  border-radius: var(--mild-radius-full);
-  background-color: var(--mild-color-gray-400);
+  min-width: var(--mild-avatar-space-2);
+  min-height: var(--mild-avatar-space-2);
+  border: calc(var(--mild-avatar-border-width) * 2) solid var(--mild-avatar-separator);
+  border-radius: var(--mild-avatar-badge-radius);
+  background-color: var(--mild-avatar-badge-fill);
 
   &--online {
-    background-color: var(--mild-color-green-500);
+    background-color: var(--mild-avatar-badge-online-fill);
   }
 
   &--offline {
-    background-color: var(--mild-color-gray-400);
+    background-color: var(--mild-avatar-badge-offline-fill);
   }
 
   &--busy {
-    background-color: var(--mild-color-red-500);
+    background-color: var(--mild-avatar-badge-busy-fill);
   }
 
   &--away {
-    background-color: var(--mild-color-yellow-500);
+    background-color: var(--mild-avatar-badge-away-fill);
   }
 }
 
 // Group: overlapping avatars, the overflow count last
 .mild-avatar-group {
-  --mild-avatar-group-overlap: var(--mild-space-3);
+  --mild-avatar-group-overlap: var(--mild-avatar-space-3);
 
   display: inline-flex;
   align-items: center;
   flex-direction: row;
 
   > .mild-avatar {
-    box-shadow: 0 0 0 calc(var(--mild-border-width) * 2) var(--mild-background);
+    box-shadow: 0 0 0 calc(var(--mild-avatar-border-width) * 2) var(--mild-avatar-separator);
 
     &:not(:first-child) {
       margin-left: calc(-1 * var(--mild-avatar-group-overlap));
@@ -140,6 +140,6 @@ $avatar-sizes: (
 }
 
 .mild-avatar-group__overflow {
-  color: var(--mild-muted-foreground);
-  background-color: var(--mild-muted);
+  color: var(--mild-avatar-overflow-foreground);
+  background-color: var(--mild-avatar-overflow-background);
 }

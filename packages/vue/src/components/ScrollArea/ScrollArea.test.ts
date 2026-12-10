@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { scrollAreaCases } from "@mild-ui/test-cases/scroll-area";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { ScrollArea } from "./index";
 
-runComponentCases(scrollAreaCases, (c) => h(ScrollArea, caseProps(c), () => c.children));
+runComponentCases(scrollAreaCases, rendererFor(scrollAreaCases));
 
 describe("ScrollArea", () => {
   it("renders a focusable vertical scroll div by default", () => {

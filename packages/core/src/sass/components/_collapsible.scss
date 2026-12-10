@@ -10,23 +10,23 @@
 
 .mild-collapsible-trigger {
   @include base.component-base;
-  @include base.focus-ring;
-  @include base.interactive-transitions;
+  @include base.focus-ring("collapsible");
+  @include base.interactive-transitions("collapsible");
 
   display: inline-flex;
   align-items: center;
-  gap: var(--mild-space-2);
-  padding: var(--mild-space-2) var(--mild-space-3);
-  font-size: var(--mild-font-size-sm);
-  font-weight: var(--mild-font-weight-medium);
-  color: var(--mild-foreground);
+  gap: var(--mild-collapsible-space-2);
+  padding: var(--mild-collapsible-space-2) var(--mild-collapsible-space-3);
+  font-size: var(--mild-collapsible-font-size-sm);
+  font-weight: var(--mild-collapsible-font-weight-medium);
+  color: var(--mild-collapsible-trigger-foreground);
   background-color: transparent;
-  border: var(--mild-border-width) solid transparent;
-  border-radius: var(--mild-radius-md);
+  border: var(--mild-collapsible-border-width) solid transparent;
+  border-radius: var(--mild-collapsible-radius);
   cursor: pointer;
 
   &:hover:not([disabled]) {
-    background-color: var(--mild-muted);
+    background-color: var(--mild-collapsible-trigger-hover-background);
   }
 
   &[disabled] {
@@ -37,10 +37,10 @@
 
 .mild-collapsible-trigger__icon {
   display: inline-flex;
-  width: var(--mild-space-4);
-  height: var(--mild-space-4);
-  color: var(--mild-muted-foreground);
-  transition: var(--mild-transition-transform);
+  width: var(--mild-collapsible-space-4);
+  height: var(--mild-collapsible-space-4);
+  color: var(--mild-collapsible-trigger-icon-foreground);
+  transition: var(--mild-collapsible-transition-transform);
 
   .mild-collapsible-trigger[aria-expanded="true"] & {
     transform: rotate(180deg);
@@ -60,14 +60,15 @@
   }
 
   &[data-state="open"] {
-    animation: mild-collapsible-down var(--mild-duration-200) var(--mild-easing-out);
+    animation: mild-collapsible-down var(--mild-collapsible-duration-200)
+      var(--mild-collapsible-easing-out);
   }
 }
 
 @keyframes mild-collapsible-down {
   from {
     opacity: 0;
-    transform: translateY(calc(-1 * var(--mild-space-1)));
+    transform: translateY(calc(-1 * var(--mild-collapsible-space-1)));
   }
   to {
     opacity: 1;

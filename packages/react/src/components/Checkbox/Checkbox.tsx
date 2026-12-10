@@ -7,6 +7,7 @@ import { cn } from "../../utils";
 import { useMachine } from "../../hooks/useMachine";
 import { Label } from "../Label";
 import { CheckIcon, MinusIcon } from "../icons";
+import { assignRef } from "../../utils/refs";
 
 export interface CheckboxProps extends Omit<
   CheckboxCoreProps,
@@ -83,8 +84,7 @@ const Checkbox = React.forwardRef<HTMLSpanElement, CheckboxProps>((props, ref) =
   const composedRef = React.useCallback(
     (element: HTMLSpanElement | null) => {
       machine.ref(element);
-      if (typeof ref === "function") ref(element);
-      else if (ref) ref.current = element;
+      assignRef(ref, element);
     },
     [machine, ref],
   );

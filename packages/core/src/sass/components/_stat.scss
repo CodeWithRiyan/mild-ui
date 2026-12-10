@@ -7,72 +7,72 @@
 .mild-stat {
   display: flex;
   flex-direction: column;
-  gap: var(--mild-space-1);
+  gap: var(--mild-stat-space-1);
   min-width: 0;
 }
 
 .mild-stat__label {
-  font-size: var(--mild-font-size-sm);
-  font-weight: var(--mild-font-weight-medium);
-  color: var(--mild-muted-foreground);
+  font-size: var(--mild-stat-font-size-sm);
+  font-weight: var(--mild-stat-font-weight-medium);
+  color: var(--mild-stat-label-foreground);
 }
 
 .mild-stat__value {
-  font-size: var(--mild-font-size-2xl);
-  font-weight: var(--mild-font-weight-semibold);
-  line-height: var(--mild-line-height-tight);
-  letter-spacing: var(--mild-letter-spacing-tight);
-  color: var(--mild-foreground);
+  font-size: var(--mild-stat-font-size-2xl);
+  font-weight: var(--mild-stat-font-weight-semibold);
+  line-height: var(--mild-stat-line-height-tight);
+  letter-spacing: var(--mild-stat-letter-spacing-tight);
+  color: var(--mild-stat-value-foreground);
   font-variant-numeric: tabular-nums;
 }
 
 .mild-stat__help {
   display: inline-flex;
   align-items: center;
-  gap: var(--mild-space-1);
-  font-size: var(--mild-font-size-sm);
-  color: var(--mild-muted-foreground);
+  gap: var(--mild-stat-space-1);
+  font-size: var(--mild-stat-font-size-sm);
+  color: var(--mild-stat-help-foreground);
 }
 
 // Trend arrow + color
 .mild-stat__trend {
   display: inline-flex;
   align-items: center;
-  gap: var(--mild-space-0-5);
-  font-weight: var(--mild-font-weight-medium);
+  gap: var(--mild-stat-space-0-5);
+  font-weight: var(--mild-stat-font-weight-medium);
 
   svg {
-    width: var(--mild-space-3-5);
-    height: var(--mild-space-3-5);
+    width: var(--mild-stat-space-3-5);
+    height: var(--mild-stat-space-3-5);
   }
 }
 
 .mild-stat__trend--increase {
-  color: var(--mild-color-green-600);
+  color: var(--mild-stat-trend-increase-foreground);
 }
 
 .mild-stat__trend--decrease {
-  color: var(--mild-color-red-600);
+  color: var(--mild-stat-trend-decrease-foreground);
 }
 
 // Sizes
 .mild-stat--sm .mild-stat__value {
-  font-size: var(--mild-font-size-xl);
+  font-size: var(--mild-stat-font-size-xl);
 }
 
 .mild-stat--md .mild-stat__value {
-  font-size: var(--mild-font-size-2xl);
+  font-size: var(--mild-stat-font-size-2xl);
 }
 
 .mild-stat--lg .mild-stat__value {
-  font-size: var(--mild-font-size-4xl);
+  font-size: var(--mild-stat-font-size-4xl);
 }
 
 // A row of stats
 .mild-stat-group {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--mild-space-6);
+  gap: var(--mild-stat-space-6);
 
   > .mild-stat {
     flex: 1 1 0;

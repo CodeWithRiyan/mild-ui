@@ -1,10 +1,7 @@
-import * as React from "react";
+// Tooltip/Tooltip.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { tooltipCases } from "@mild-ui/test-cases/tooltip";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Tooltip, type TooltipProps } from "./Tooltip";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(tooltipCases, (c) => (
-  <Tooltip {...(c.props as Omit<TooltipProps, "children">)}>
-    <button type="button">Save</button>
-  </Tooltip>
-));
+runComponentCases(tooltipCases, rendererFor(tooltipCases));

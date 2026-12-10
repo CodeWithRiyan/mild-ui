@@ -28,12 +28,13 @@ export function getColorModeScript({
     "(function(){try{" +
     `var k=${JSON.stringify(storageKey)},d=${JSON.stringify(defaultColorMode)};` +
     "var m=localStorage.getItem(k);" +
-    'if(m!=="light"&&m!=="dark"&&m!=="system")m=d;' +
+    'if(m!=="light"&&m!=="dark"&&m!=="high-contrast"&&m!=="system")m=d;' +
     'var r=m==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;' +
     "var e=document.documentElement;" +
     `e.setAttribute(${JSON.stringify(RESOLVED_ATTRIBUTE)},r);` +
     `e.setAttribute(${JSON.stringify(COLOR_MODE_ATTRIBUTE)},m);` +
-    "e.style.colorScheme=r;" +
+    // High contrast is a light palette.
+    'e.style.colorScheme=r==="dark"?"dark":"light";' +
     "}catch(e){}})();"
   );
 }

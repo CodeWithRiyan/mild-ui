@@ -2,12 +2,13 @@ import { h, nextTick } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { tagCases } from "@mild-ui/test-cases/tag";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Tag, TagCloseButton } from "./index";
 
-runComponentCases(tagCases, (c) => h(Tag, caseProps(c), () => c.children));
+runComponentCases(tagCases, rendererFor(tagCases));
 
 describe("Tag", () => {
   it("renders the label and an optional leading icon", () => {

@@ -15,25 +15,25 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background-color: var(--mild-color-black-alpha-50);
+  background-color: var(--mild-modal-overlay-scrim);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--mild-space-4);
+  padding: var(--mild-modal-space-4);
 
   // Animation
-  animation: mild-fade-in var(--mild-duration-200) var(--mild-easing-out);
+  animation: mild-fade-in var(--mild-modal-duration-200) var(--mild-modal-easing-out);
 
   &--blur {
-    backdrop-filter: blur(var(--mild-space-1));
+    backdrop-filter: blur(var(--mild-modal-space-1));
   }
 
   &--dark {
-    background-color: var(--mild-color-black-alpha-70);
+    background-color: var(--mild-modal-overlay-dark-scrim);
   }
 
   &--light {
-    background-color: var(--mild-color-white-alpha-80);
+    background-color: var(--mild-modal-overlay-light-scrim);
   }
 }
 
@@ -41,15 +41,15 @@
   position: relative;
   width: 100%;
   max-height: 90vh;
-  background-color: var(--mild-background);
-  border-radius: var(--mild-radius-lg);
-  box-shadow: var(--mild-shadow-2xl);
+  background-color: var(--mild-modal-background);
+  border-radius: var(--mild-modal-radius);
+  box-shadow: var(--mild-modal-shadow-2xl);
   overflow: hidden;
   display: flex;
   flex-direction: column;
 
   // Animation
-  animation: mild-slide-in-from-bottom var(--mild-duration-200) var(--mild-easing-out);
+  animation: mild-slide-in-from-bottom var(--mild-modal-duration-200) var(--mild-modal-easing-out);
 
   &--xs {
     max-width: 20rem;
@@ -95,74 +95,75 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--mild-space-6) var(--mild-space-6) var(--mild-space-4) var(--mild-space-6);
-  border-bottom: var(--mild-border-width) solid var(--mild-border);
+  padding: var(--mild-modal-space-6) var(--mild-modal-space-6) var(--mild-modal-space-4)
+    var(--mild-modal-space-6);
+  border-bottom: var(--mild-modal-border-width) solid var(--mild-modal-border);
   flex-shrink: 0;
 
   &--no-border {
     border-bottom: none;
-    padding-bottom: var(--mild-space-6);
+    padding-bottom: var(--mild-modal-space-6);
   }
 }
 
 .mild-modal-title {
-  font-size: var(--mild-font-size-lg);
-  font-weight: var(--mild-font-weight-semibold);
-  color: var(--mild-foreground);
+  font-size: var(--mild-modal-font-size-lg);
+  font-weight: var(--mild-modal-font-weight-semibold);
+  color: var(--mild-modal-title-foreground);
   margin: 0;
   flex: 1;
 
   &--sm {
-    font-size: var(--mild-font-size-base);
+    font-size: var(--mild-modal-font-size-base);
   }
 
   &--lg {
-    font-size: var(--mild-font-size-xl);
+    font-size: var(--mild-modal-font-size-xl);
   }
 }
 
 .mild-modal-description {
-  font-size: var(--mild-font-size-sm);
-  color: var(--mild-muted-foreground);
-  margin: var(--mild-space-1) 0 0 0;
-  line-height: var(--mild-line-height-relaxed);
+  font-size: var(--mild-modal-font-size-sm);
+  color: var(--mild-modal-description-foreground);
+  margin: var(--mild-modal-space-1) 0 0 0;
+  line-height: var(--mild-modal-line-height-relaxed);
 }
 
 .mild-modal-close {
   @include base.component-base;
-  @include base.focus-ring;
-  @include base.interactive-transitions;
+  @include base.focus-ring("modal");
+  @include base.interactive-transitions("modal");
 
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--mild-space-8);
-  height: var(--mild-space-8);
-  border-radius: var(--mild-radius-sm);
-  color: var(--mild-muted-foreground);
+  width: var(--mild-modal-space-8);
+  height: var(--mild-modal-space-8);
+  border-radius: var(--mild-modal-close-radius);
+  color: var(--mild-modal-close-foreground);
   background-color: transparent;
-  border: var(--mild-border-width) solid transparent;
+  border: var(--mild-modal-border-width) solid transparent;
   cursor: pointer;
-  margin-left: var(--mild-space-2);
+  margin-left: var(--mild-modal-space-2);
 
   &:hover {
-    background-color: var(--mild-color-gray-100);
-    color: var(--mild-foreground);
+    background-color: var(--mild-modal-close-hover-background);
+    color: var(--mild-modal-close-hover-foreground);
   }
 
   &:active {
-    background-color: var(--mild-color-gray-200);
+    background-color: var(--mild-modal-close-active-background);
   }
 
   svg {
-    width: var(--mild-space-4);
-    height: var(--mild-space-4);
+    width: var(--mild-modal-space-4);
+    height: var(--mild-modal-space-4);
   }
 }
 
 .mild-modal-body {
   flex: 1;
-  padding: var(--mild-space-6);
+  padding: var(--mild-modal-space-6);
   overflow-y: auto;
 
   &--no-padding {
@@ -170,11 +171,11 @@
   }
 
   &--sm {
-    padding: var(--mild-space-4);
+    padding: var(--mild-modal-space-4);
   }
 
   &--lg {
-    padding: var(--mild-space-8);
+    padding: var(--mild-modal-space-8);
   }
 }
 
@@ -182,14 +183,15 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--mild-space-3);
-  padding: var(--mild-space-4) var(--mild-space-6) var(--mild-space-6) var(--mild-space-6);
-  border-top: var(--mild-border-width) solid var(--mild-border);
+  gap: var(--mild-modal-space-3);
+  padding: var(--mild-modal-space-4) var(--mild-modal-space-6) var(--mild-modal-space-6)
+    var(--mild-modal-space-6);
+  border-top: var(--mild-modal-border-width) solid var(--mild-modal-border);
   flex-shrink: 0;
 
   &--no-border {
     border-top: none;
-    padding-top: var(--mild-space-6);
+    padding-top: var(--mild-modal-space-6);
   }
 
   &--start {
@@ -229,7 +231,7 @@
 @keyframes mild-slide-in-from-bottom {
   from {
     opacity: 0;
-    transform: translateY(var(--mild-space-8)) scale(0.95);
+    transform: translateY(var(--mild-modal-space-8)) scale(0.95);
   }
   to {
     opacity: 1;
@@ -246,7 +248,7 @@
 
 // Alert dialogs share the look; the role is the difference
 .mild-modal-content--alert {
-  border-top: calc(var(--mild-border-width) * 4) solid var(--mild-color-accent);
+  border-top: calc(var(--mild-modal-border-width) * 4) solid var(--mild-modal-alert-border);
 }
 
 // Scroll lock body class

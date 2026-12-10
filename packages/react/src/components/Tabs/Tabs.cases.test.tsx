@@ -1,15 +1,7 @@
-import * as React from "react";
+// Tabs/Tabs.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { tabsCases } from "@mild-ui/test-cases/tabs";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Tabs, TabsContent, TabsList, TabsTrigger, type TabsProps } from "./Tabs";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(tabsCases, (c) => (
-  <Tabs {...(c.props as TabsProps)}>
-    <TabsList>
-      <TabsTrigger value="one">One</TabsTrigger>
-      <TabsTrigger value="two">Two</TabsTrigger>
-    </TabsList>
-    <TabsContent value="one">Panel one</TabsContent>
-    <TabsContent value="two">Panel two</TabsContent>
-  </Tabs>
-));
+runComponentCases(tabsCases, rendererFor(tabsCases));

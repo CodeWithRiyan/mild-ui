@@ -2,7 +2,8 @@ import { h } from "vue";
 import { fireEvent, render, screen, within } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { breadcrumbCases } from "@mild-ui/test-cases/breadcrumb";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator } from "./index";
@@ -13,7 +14,7 @@ const trail = [
   { label: "Breadcrumb" },
 ];
 
-runComponentCases(breadcrumbCases, (c) => h(Breadcrumb, caseProps(c)));
+runComponentCases(breadcrumbCases, rendererFor(breadcrumbCases));
 
 describe("Breadcrumb", () => {
   it("renders a labelled nav around an ordered list", () => {

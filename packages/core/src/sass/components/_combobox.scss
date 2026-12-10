@@ -1,0 +1,165 @@
+// packages/core/src/sass/components/_combobox.scss
+/// Combobox: a text input (role="combobox") with a toggle button and a popup listbox of suggestions; the option the keyboard is on has data-active.
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-combobox {
+  --mild-combobox-height: var(--mild-combobox-space-10);
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mild-combobox-space-1);
+  width: 100%;
+  min-height: var(--mild-combobox-height);
+  padding-inline-start: var(--mild-combobox-space-3);
+  font-size: var(--mild-combobox-font-size-sm);
+  color: var(--mild-combobox-foreground);
+  background-color: var(--mild-combobox-background);
+  border: var(--mild-combobox-border-width) solid var(--mild-combobox-border);
+  border-radius: var(--mild-combobox-radius);
+  transition: var(--mild-combobox-transition-colors);
+
+  &:focus-within {
+    border-color: var(--mild-combobox-focus);
+    outline: var(--mild-combobox-outline-width) solid var(--mild-combobox-ring);
+    outline-offset: var(--mild-combobox-ring-offset-width);
+  }
+
+  &--sm {
+    --mild-combobox-height: var(--mild-combobox-space-8);
+
+    font-size: var(--mild-combobox-font-size-xs);
+  }
+
+  &--lg {
+    --mild-combobox-height: var(--mild-combobox-space-12);
+
+    font-size: var(--mild-combobox-font-size-base);
+  }
+
+  &[data-invalid] {
+    border-color: var(--mild-combobox-invalid-border);
+  }
+
+  &[data-disabled] {
+    background-color: var(--mild-combobox-disabled-background);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.mild-combobox__input {
+  flex: 1;
+  min-width: var(--mild-combobox-space-12);
+  height: calc(var(--mild-combobox-height) - var(--mild-combobox-border-width) * 2);
+  padding: 0;
+  font: inherit;
+  line-height: var(--mild-combobox-line-height-normal);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+
+  &::placeholder {
+    color: var(--mild-combobox-placeholder);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mild-combobox__trigger {
+  @include base.component-base;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: var(--mild-combobox-space-8);
+  color: var(--mild-combobox-button-foreground);
+  border-start-end-radius: var(--mild-combobox-radius);
+  border-end-end-radius: var(--mild-combobox-radius);
+
+  svg {
+    width: var(--mild-combobox-space-4);
+    height: var(--mild-combobox-space-4);
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--mild-combobox-button-hover-foreground);
+    background-color: var(--mild-combobox-button-hover-background);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// The popup, under the field.
+.mild-combobox__content {
+  position: absolute;
+  top: calc(100% + var(--mild-combobox-space-1));
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  max-height: var(--mild-combobox-space-64);
+  padding: var(--mild-combobox-space-1);
+  overflow-y: auto;
+  color: var(--mild-combobox-content-foreground);
+  background-color: var(--mild-combobox-content-background);
+  border: var(--mild-combobox-border-width) solid var(--mild-combobox-content-border);
+  border-radius: var(--mild-combobox-content-radius);
+  box-shadow: var(--mild-combobox-shadow-md);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.mild-combobox__group-label {
+  padding: var(--mild-combobox-space-1-5) var(--mild-combobox-space-2);
+  font-size: var(--mild-combobox-font-size-xs);
+  font-weight: var(--mild-combobox-font-weight-medium);
+  color: var(--mild-combobox-group-label-foreground);
+}
+
+.mild-combobox__option {
+  padding: var(--mild-combobox-space-1-5) var(--mild-combobox-space-2);
+  border-radius: var(--mild-combobox-option-radius);
+  cursor: pointer;
+  user-select: none;
+
+  &[aria-selected="true"] {
+    font-weight: var(--mild-combobox-font-weight-medium);
+    color: var(--mild-combobox-option-selected-foreground);
+  }
+
+  &[data-active] {
+    color: var(--mild-combobox-option-active-foreground);
+    background-color: var(--mild-combobox-option-active-background);
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--mild-combobox-option-disabled-foreground);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.mild-combobox__empty {
+  padding: var(--mild-combobox-space-2);
+  font-size: var(--mild-combobox-font-size-sm);
+  color: var(--mild-combobox-empty-foreground);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.mild-combobox {
+  flex-wrap: nowrap;
+}

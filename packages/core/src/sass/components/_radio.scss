@@ -15,35 +15,35 @@
 .mild-radio-group {
   display: flex;
   flex-direction: column;
-  gap: var(--mild-space-2);
+  gap: var(--mild-radio-space-2);
 
   &--horizontal {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: var(--mild-space-4);
+    gap: var(--mild-radio-space-4);
   }
 }
 
 .mild-radio-field {
   display: inline-flex;
   align-items: center;
-  gap: var(--mild-space-2);
+  gap: var(--mild-radio-space-2);
 }
 
 .mild-radio {
   @include base.component-base;
-  @include base.focus-ring;
+  @include base.focus-ring("radio");
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--mild-space-4);
-  height: var(--mild-space-4);
-  border: var(--mild-border-width) solid var(--mild-border);
-  border-radius: var(--mild-radius-full);
-  background-color: var(--mild-background);
-  color: var(--mild-color-accent-foreground);
-  transition: var(--mild-transition-colors);
+  width: var(--mild-radio-space-4);
+  height: var(--mild-radio-space-4);
+  border: var(--mild-radio-border-width) solid var(--mild-radio-border);
+  border-radius: var(--mild-radio-radius);
+  background-color: var(--mild-radio-background);
+  color: var(--mild-radio-checked-foreground);
+  transition: var(--mild-radio-transition-colors);
 
   &__indicator {
     display: flex;
@@ -59,16 +59,16 @@
   }
 
   &[data-state="checked"] {
-    background-color: var(--mild-color-accent);
-    border-color: var(--mild-color-accent);
+    background-color: var(--mild-radio-checked-background);
+    border-color: var(--mild-radio-checked-border);
   }
 
   &:hover:not([data-disabled]) {
-    border-color: var(--mild-color-accent-soft);
+    border-color: var(--mild-radio-hover-border);
 
     &[data-state="checked"] {
-      background-color: var(--mild-color-accent-hover);
-      border-color: var(--mild-color-accent-hover);
+      background-color: var(--mild-radio-checked-hover-background);
+      border-color: var(--mild-radio-checked-hover-border);
     }
   }
 
@@ -80,36 +80,36 @@
 
   // Invalid (set by the field primitive while the form field has an error)
   &[aria-invalid="true"] {
-    border-color: var(--mild-color-red-500);
+    border-color: var(--mild-radio-invalid-border);
   }
 
   &--sm {
-    width: var(--mild-space-3);
-    height: var(--mild-space-3);
+    width: var(--mild-radio-space-3);
+    height: var(--mild-radio-space-3);
   }
 
   &--lg {
-    width: var(--mild-space-5);
-    height: var(--mild-space-5);
+    width: var(--mild-radio-space-5);
+    height: var(--mild-radio-space-5);
   }
 
   &--error {
-    border-color: var(--mild-color-red-500);
+    border-color: var(--mild-radio-error-border);
   }
 }
 
 .mild-radio-label {
-  font-size: var(--mild-font-size-sm);
+  font-size: var(--mild-radio-font-size-sm);
   cursor: pointer;
   user-select: none;
   margin-bottom: 0;
 
   &--sm {
-    font-size: var(--mild-font-size-xs);
+    font-size: var(--mild-radio-font-size-xs);
   }
 
   &--lg {
-    font-size: var(--mild-font-size-base);
+    font-size: var(--mild-radio-font-size-base);
   }
 
   &--disabled {

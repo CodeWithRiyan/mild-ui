@@ -1,0 +1,78 @@
+{
+  "component": {
+    "popover": {
+      "$description": "Popover (.mild-popover): a floating panel anchored to its trigger. content.foreground is its text (a bare foreground would collide with the semantic popover-foreground role); offset is the gap to the trigger (read by the positioner); arrow matches the panel.",
+      "background": {
+        "$type": "color",
+        "$value": "{popover}"
+      },
+      "content": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{popover-foreground}"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "arrow": {
+        "background": {
+          "$type": "color",
+          "$value": "{popover}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        }
+      },
+      "offset": {
+        "$value": "{space.2}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "shadow-md": {
+        "$value": "{shadow.md}"
+      },
+      "duration-150": {
+        "$value": "{duration.150}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      }
+    }
+  }
+}

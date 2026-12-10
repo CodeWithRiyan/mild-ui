@@ -1,0 +1,75 @@
+{
+  "component": {
+    "stat": {
+      "$description": "Stat (.mild-stat): label, value, help text and the trend colors.",
+      "label": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "value": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        }
+      },
+      "help": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "trend": {
+        "increase": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.success.600}"
+          }
+        },
+        "decrease": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.danger.600}"
+          }
+        }
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "font-size-2xl": {
+        "$value": "{font.size.2xl}"
+      },
+      "font-weight-semibold": {
+        "$value": "{font.weight.semibold}"
+      },
+      "line-height-tight": {
+        "$value": "{line-height.tight}"
+      },
+      "letter-spacing-tight": {
+        "$value": "{letter-spacing.tight}"
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "space-3-5": {
+        "$value": "{space.3-5}"
+      },
+      "font-size-xl": {
+        "$value": "{font.size.xl}"
+      },
+      "font-size-4xl": {
+        "$value": "{font.size.4xl}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      }
+    }
+  }
+}

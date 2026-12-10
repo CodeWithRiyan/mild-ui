@@ -2,12 +2,13 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { statCases } from "@mild-ui/test-cases/stat";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Stat, StatGroup } from "./index";
 
-runComponentCases(statCases, (c) => h(Stat, caseProps(c)));
+runComponentCases(statCases, rendererFor(statCases));
 
 describe("Stat", () => {
   it("renders the label and value without a help line", () => {

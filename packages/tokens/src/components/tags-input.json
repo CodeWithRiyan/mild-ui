@@ -1,0 +1,100 @@
+{
+  "component": {
+    "tags-input": {
+      "$description": "TagsInput (.mild-tags-input): a field of tags and a text input; message is the status that says why a tag was not added.",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{input}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{muted-foreground}"
+      },
+      "disabled": {
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "invalid": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "message": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "space-24": {
+        "$value": "{space.24}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      }
+    }
+  }
+}

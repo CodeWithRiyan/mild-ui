@@ -13,19 +13,22 @@
  *     (the trigger), unless `returnFocus` says otherwise.
  *   - While a modal dialog is open the page behind it does not scroll.
  *
- * Dialogs nest: every open dialog joins a stack, and only the topmost one handles Escape and
- * traps focus, so nested dialogs close one at a time, from the top down. The scroll lock is
- * shared by the stack and released when the last dialog closes.
+ * Dialogs nest through the shared overlay stack (`./overlay-stack`): every open dialog joins it,
+ * Escape and outside clicks go to the top overlay only, and the topmost modal dialog traps focus,
+ * so nested dialogs close one at a time, from the top down. The scroll lock is counted across
+ * overlays and released when the last modal one closes.
  *
- * No framework, no dependencies: it drives DOM you already rendered. Closing is delegated to
+ * No framework, no dependencies beyond the stack: it drives DOM you already rendered. Closing is delegated to
  * `onClose`, so the caller (React state, a `hidden` attribute, ...) decides what closing means;
  * the instance only ever leaves the stack through `destroy()`.
  */
 
+import { createOverlay } from "./overlay-stack.js";
+
 export interface DialogOptions {
   /** The dialog element (`role="dialog"` or `"alertdialog"`). Gets `aria-modal="true"`. */
   element: HTMLElement;
-  /** Called when the user asks to close the dialog (Escape). */
+  /** Called when the user asks to close the dialog (Escape, or an outside click if enabled). */
   onClose?: () => void;
   /** Element to focus on open. Default: the first tabbable element, else the dialog itself. */
   initialFocus?: HTMLElement | null;
@@ -36,6 +39,11 @@ export interface DialogOptions {
   returnFocus?: HTMLElement | boolean;
   /** Close on Escape. Default `true`. */
   closeOnEscape?: boolean;
+  /**
+   * Close on a click outside the dialog element (on the overlay behind it). Default `false`:
+   * only the top overlay gets outside clicks.
+   */
+  closeOnOutsideClick?: boolean;
   /** Trap focus and lock the page scroll. Default `true`. */
   modal?: boolean;
 }
@@ -55,12 +63,6 @@ const TABBABLE =
   'select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), ' +
   '[contenteditable]:not([contenteditable="false"])';
 
-const SCROLL_LOCK_CLASS = "mild-modal-open";
-
-/** Open dialogs, bottom to top. Shared by every instance in this module. */
-const stack: DialogInstance[] = [];
-let lockedOverflow: string | null = null;
-
 function isVisible(element: HTMLElement): boolean {
   // `hidden` ancestors and display:none are not tabbable; jsdom has no layout, so the
   // attribute is the signal that can be read in every environment.
@@ -71,31 +73,32 @@ function tabbableIn(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(TABBABLE)).filter(isVisible);
 }
 
-function lockScroll(): void {
-  if (lockedOverflow !== null) return;
-  lockedOverflow = document.body.style.overflow;
-  document.body.style.overflow = "hidden";
-  document.body.classList.add(SCROLL_LOCK_CLASS);
-}
-
-function unlockScroll(): void {
-  if (lockedOverflow === null) return;
-  document.body.style.overflow = lockedOverflow;
-  document.body.classList.remove(SCROLL_LOCK_CLASS);
-  lockedOverflow = null;
-}
-
 export function createDialog(options: DialogOptions): DialogInstance {
-  const { element, onClose, initialFocus, closeOnEscape = true, modal = true } = options;
-  const returnFocus = options.returnFocus ?? true;
-  const previouslyFocused = document.activeElement as HTMLElement | null;
+  const {
+    element,
+    onClose,
+    initialFocus,
+    closeOnEscape = true,
+    closeOnOutsideClick = false,
+    modal = true,
+  } = options;
 
   element.setAttribute("aria-modal", String(modal));
   if (!element.hasAttribute("tabindex")) element.setAttribute("tabindex", "-1");
 
+  // Joining the stack records the trigger (the focused element) for the return of focus.
+  const overlay = createOverlay({
+    element,
+    modal,
+    lockScroll: modal,
+    returnFocus: options.returnFocus ?? true,
+    onEscape: closeOnEscape ? () => onClose?.() : undefined,
+    onOutsideClick: closeOnOutsideClick ? () => onClose?.() : undefined,
+  });
+
   const instance: DialogInstance = {
     element,
-    isTop: () => stack[stack.length - 1] === instance,
+    isTop: overlay.isTop,
     focusInitial,
     destroy,
   };
@@ -106,14 +109,10 @@ export function createDialog(options: DialogOptions): DialogInstance {
   }
 
   function handleKeyDown(event: KeyboardEvent): void {
-    if (!instance.isTop()) return;
-    if (event.key === "Escape" && closeOnEscape) {
-      event.preventDefault();
-      event.stopPropagation();
-      onClose?.();
-      return;
-    }
-    if (event.key !== "Tab" || !modal) return;
+    // Escape is the stack's; the Tab trap belongs to the topmost modal overlay, and leaves
+    // focus alone in an overlay opened above it (a popover, a menu).
+    if (event.key !== "Tab" || !modal || !overlay.isTopModal()) return;
+    if (overlay.containsAbove(document.activeElement)) return;
     // Cycle inside the dialog: Tab on the last tabbable wraps to the first, and back.
     const tabbable = tabbableIn(element);
     if (tabbable.length === 0) {
@@ -134,9 +133,9 @@ export function createDialog(options: DialogOptions): DialogInstance {
   }
 
   function handleFocusIn(event: FocusEvent): void {
-    if (!modal || !instance.isTop()) return;
+    if (!modal || !overlay.isTopModal()) return;
     const target = event.target as Node | null;
-    if (target && element.contains(target)) return;
+    if (target && (element.contains(target) || overlay.containsAbove(target))) return;
     // Focus escaped (browser chrome, a script): bring it back to the dialog.
     focusInitial();
   }
@@ -144,19 +143,10 @@ export function createDialog(options: DialogOptions): DialogInstance {
   function destroy(): void {
     document.removeEventListener("keydown", handleKeyDown, true);
     document.removeEventListener("focusin", handleFocusIn);
-    const index = stack.indexOf(instance);
-    if (index !== -1) stack.splice(index, 1);
-    if (modal && !stack.some((open) => open.element.getAttribute("aria-modal") === "true")) {
-      unlockScroll();
-    }
-    const target =
-      returnFocus === true ? previouslyFocused : returnFocus === false ? null : returnFocus;
-    if (target && target.isConnected) target.focus();
+    // Leaves the stack: releases the scroll lock if it was the last, returns focus.
+    overlay.destroy();
   }
 
-  stack.push(instance);
-  if (modal) lockScroll();
-  // Capture phase: the dialog sees Escape before anything inside it (a listbox, an editor).
   document.addEventListener("keydown", handleKeyDown, true);
   document.addEventListener("focusin", handleFocusIn);
   focusInitial();

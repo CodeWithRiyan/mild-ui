@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { badgeCases } from "@mild-ui/test-cases/badge";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Badge } from "./index";
 
-runComponentCases(badgeCases, (c) => h(Badge, caseProps(c), () => c.children));
+runComponentCases(badgeCases, rendererFor(badgeCases));
 
 describe("Badge", () => {
   it("renders a span with the default classes", () => {

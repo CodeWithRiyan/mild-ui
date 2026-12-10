@@ -1,8 +1,7 @@
-import * as React from "react";
+// Spinner/Spinner.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { spinnerCases } from "@mild-ui/test-cases/spinner";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Spinner, type SpinnerProps } from "./Spinner";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(spinnerCases, (c) => (
-  <Spinner {...(c.props as SpinnerProps)}>{c.children}</Spinner>
-));
+runComponentCases(spinnerCases, rendererFor(spinnerCases));

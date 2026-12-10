@@ -1,23 +1,7 @@
-import * as React from "react";
+// Accordion/Accordion.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { accordionCases } from "@mild-ui/test-cases/accordion";
 import { runComponentCases } from "../../test-utils/run-cases";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  type AccordionProps,
-} from "./Accordion";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(accordionCases, (c) => (
-  <Accordion {...(c.props as AccordionProps)}>
-    <AccordionItem value="a">
-      <AccordionTrigger>Item A</AccordionTrigger>
-      <AccordionContent>Body A</AccordionContent>
-    </AccordionItem>
-    <AccordionItem value="b">
-      <AccordionTrigger>Item B</AccordionTrigger>
-      <AccordionContent>Body B</AccordionContent>
-    </AccordionItem>
-  </Accordion>
-));
+runComponentCases(accordionCases, rendererFor(accordionCases));

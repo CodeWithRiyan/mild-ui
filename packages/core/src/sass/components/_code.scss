@@ -4,47 +4,47 @@
 
 .mild-code {
   display: inline;
-  font-family: var(--mild-font-family-mono);
+  font-family: var(--mild-code-font-family-mono);
   font-size: 0.875em;
-  line-height: var(--mild-line-height-normal);
+  line-height: var(--mild-code-line-height-normal);
   white-space: break-spaces;
-  border-radius: var(--mild-radius-sm);
-  padding: var(--mild-space-0-5) var(--mild-space-1-5);
+  border-radius: var(--mild-code-radius);
+  padding: var(--mild-code-space-0-5) var(--mild-code-space-1-5);
 }
 
 // Variants
 .mild-code--subtle {
-  background-color: var(--mild-muted);
-  color: var(--mild-foreground);
+  background-color: var(--mild-code-subtle-background);
+  color: var(--mild-code-subtle-foreground);
 }
 
 .mild-code--solid {
-  background-color: var(--mild-color-accent);
-  color: var(--mild-color-accent-foreground);
+  background-color: var(--mild-code-solid-background);
+  color: var(--mild-code-solid-foreground);
 }
 
 .mild-code--outline {
   background-color: transparent;
-  color: var(--mild-foreground);
-  border: var(--mild-border-width) solid var(--mild-border);
+  color: var(--mild-code-outline-foreground);
+  border: var(--mild-code-border-width) solid var(--mild-code-outline-border);
 }
 
 // Sizes
 .mild-code--sm {
-  font-size: var(--mild-font-size-xs);
+  font-size: var(--mild-code-font-size-xs);
 }
 .mild-code--md {
   font-size: 0.875em;
 }
 .mild-code--lg {
-  font-size: var(--mild-font-size-sm);
+  font-size: var(--mild-code-font-size-sm);
 }
 
 // Code block
 .mild-code--block {
   display: block;
-  padding: var(--mild-space-3) var(--mild-space-4);
-  border-radius: var(--mild-radius-md);
+  padding: var(--mild-code-space-3) var(--mild-code-space-4);
+  border-radius: var(--mild-code-block-radius);
   white-space: pre;
   overflow-x: auto;
   tab-size: 2;

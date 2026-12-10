@@ -3,9 +3,9 @@
 /// @group components
 
 .mild-close-button {
-  color: var(--mild-muted-foreground);
+  color: var(--mild-close-button-foreground);
 
   &:hover:not(:disabled):not([aria-disabled="true"]) {
-    color: var(--mild-foreground);
+    color: var(--mild-close-button-hover-foreground);
   }
 }

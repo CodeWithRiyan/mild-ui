@@ -17,6 +17,7 @@
 
 // Import utilities only
 @use "utilities/index";
+@use "sass:meta";
 
 // Generate CSS custom properties in :root
 :root {
@@ -108,3 +109,6 @@
   --mild-color-gray-900: #fafafa;
   --mild-color-gray-950: #ffffff;
 }
+
+// High contrast theme (generated from @mild-ui/tokens), last so it wins over the blocks above.
+@include meta.load-css("themes/high-contrast");

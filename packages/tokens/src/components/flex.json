@@ -1,0 +1,7 @@
+{
+  "component": {
+    "flex": {
+      "$description": "Flex (.mild-flex) is layout only and paints no surface, so it has no tokens."
+    }
+  }
+}

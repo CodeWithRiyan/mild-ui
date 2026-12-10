@@ -4,6 +4,7 @@ import type { InputPasswordCoreProps } from "../../types/input-password";
 import { inputPasswordVariants, inputPasswordToggleVariants } from "../../utils/input-password";
 import { cn } from "../../utils";
 import { EyeIcon, EyeOffIcon } from "../icons";
+import { assignRef } from "../../utils/refs";
 
 // Add 'value' to the Omit list
 export interface InputPasswordProps
@@ -44,8 +45,7 @@ const InputPassword = React.forwardRef<HTMLInputElement, InputPasswordProps>(
     const composedRef = React.useCallback(
       (element: HTMLInputElement | null) => {
         inputRef.current = element;
-        if (typeof ref === "function") ref(element);
-        else if (ref) ref.current = element;
+        assignRef(ref, element);
       },
       [ref],
     );

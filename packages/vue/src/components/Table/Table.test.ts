@@ -2,7 +2,8 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { tableCases } from "@mild-ui/test-cases/table";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { invoices, rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import {
@@ -16,33 +17,7 @@ import {
   TableRow,
 } from "./index";
 
-const invoices = () => [
-  h(TableCaption, () => "Invoices"),
-  h(TableHeader, () =>
-    h(TableRow, () => [
-      h(TableHead, () => "Customer"),
-      h(TableHead, { numeric: true, sort: "ascending" }, () => "Amount"),
-    ]),
-  ),
-  h(TableBody, () => [
-    h(TableRow, () => [
-      h(TableCell, () => "Ada Lovelace"),
-      h(TableCell, { numeric: true }, () => "$250.00"),
-    ]),
-    h(TableRow, { selected: true }, () => [
-      h(TableCell, () => "Grace Hopper"),
-      h(TableCell, { numeric: true }, () => "$125.00"),
-    ]),
-  ]),
-  h(TableFooter, () =>
-    h(TableRow, () => [
-      h(TableCell, () => "Total"),
-      h(TableCell, { numeric: true }, () => "$375.00"),
-    ]),
-  ),
-];
-
-runComponentCases(tableCases, (c) => h(Table, caseProps(c), invoices));
+runComponentCases(tableCases, rendererFor(tableCases));
 
 describe("Table", () => {
   it("renders a table inside a scroll container; attributes land on the table", () => {

@@ -4,6 +4,7 @@ import { createRadioGroup } from "@mild-ui/primitives/radio-group";
 import type { SegmentedControlCoreProps } from "../../types";
 import { cn } from "../../utils";
 import { useMachine } from "../../hooks/useMachine";
+import { assignRef } from "../../utils/refs";
 
 export interface SegmentedControlProps
   extends
@@ -60,8 +61,7 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
     const composedRef = React.useCallback(
       (element: HTMLDivElement | null) => {
         machine.ref(element);
-        if (typeof ref === "function") ref(element);
-        else if (ref) ref.current = element;
+        assignRef(ref, element);
       },
       [machine, ref],
     );

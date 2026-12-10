@@ -1,0 +1,35 @@
+{
+  "component": {
+    "scroll-area": {
+      "$description": "ScrollArea (.mild-scroll-area): the scrollbar thumb. The component's own --mild-scroll-area-scrollbar-* properties are set from these.",
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "thumb": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.gray.300}"
+        },
+        "hover": {
+          "fill": {
+            "$type": "color",
+            "$value": "{color.gray.400}"
+          }
+        },
+        "radius": {
+          "$value": "{radius.full}"
+        }
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      }
+    }
+  }
+}

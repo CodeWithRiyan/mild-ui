@@ -1,6 +1,7 @@
-import * as React from "react";
+// Map/Map.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { mapCases } from "@mild-ui/test-cases/map";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Map, type MapProps } from "./Map";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(mapCases, (c) => <Map {...(c.props as MapProps)}>{c.children}</Map>);
+runComponentCases(mapCases, rendererFor(mapCases));

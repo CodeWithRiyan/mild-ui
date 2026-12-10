@@ -44,3 +44,21 @@ describe("IconButton", () => {
     expect(screen.getByRole("button", { name: "Italic" })).toHaveClass("mild-icon-button--xs");
   });
 });
+
+describe("IconButton in a ButtonGroup", () => {
+  it('takes the group\'s size, except the button-only "icon" size', () => {
+    const { rerender } = render(
+      <ButtonGroup size="sm">
+        <IconButton label="Add" icon={<svg />} />
+      </ButtonGroup>,
+    );
+    expect(screen.getByRole("button", { name: "Add" })).toHaveClass("mild-icon-button--sm");
+
+    rerender(
+      <ButtonGroup size="icon">
+        <IconButton label="Add" icon={<svg />} />
+      </ButtonGroup>,
+    );
+    expect(screen.getByRole("button", { name: "Add" })).toHaveClass("mild-icon-button--md");
+  });
+});

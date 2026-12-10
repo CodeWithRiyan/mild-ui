@@ -1,6 +1,7 @@
-import * as React from "react";
+// Image/Image.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { imageCases } from "@mild-ui/test-cases/image";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Image, type ImageProps } from "./Image";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(imageCases, (c) => <Image {...(c.props as ImageProps)}>{c.children}</Image>);
+runComponentCases(imageCases, rendererFor(imageCases));

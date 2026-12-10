@@ -1,0 +1,116 @@
+{
+  "component": {
+    "number-input": {
+      "$description": "NumberInput (.mild-number-input): a text field with role=\"spinbutton\" and its increase / decrease buttons.",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{input}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "button": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{accent-foreground}"
+          }
+        }
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{muted-foreground}"
+      },
+      "disabled": {
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "invalid": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-2-5": {
+        "$value": "{space.2-5}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-9": {
+        "$value": "{space.9}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      }
+    }
+  }
+}

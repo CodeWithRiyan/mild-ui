@@ -6,16 +6,16 @@
 .mild-container {
   box-sizing: border-box;
   width: 100%;
-  max-width: var(--mild-breakpoint-lg);
+  max-width: var(--mild-container-breakpoint-lg);
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--mild-space-4);
-  padding-right: var(--mild-space-4);
+  padding-left: var(--mild-container-space-4);
+  padding-right: var(--mild-container-space-4);
 }
 
 @each $size in (sm, md, lg, xl, "2xl") {
   .mild-container--#{$size} {
-    max-width: var(--mild-breakpoint-#{$size});
+    max-width: var(--mild-container-breakpoint-#{$size});
   }
 }
 

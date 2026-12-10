@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { headingCases } from "@mild-ui/test-cases/heading";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Heading } from "./index";
 
-runComponentCases(headingCases, (c) => h(Heading, caseProps(c), () => c.children));
+runComponentCases(headingCases, rendererFor(headingCases));
 
 describe("Heading", () => {
   it("renders an h2 by default", () => {

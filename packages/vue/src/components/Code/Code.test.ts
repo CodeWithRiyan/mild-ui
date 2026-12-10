@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { codeCases } from "@mild-ui/test-cases/code";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Code } from "./index";
 
-runComponentCases(codeCases, (c) => h(Code, caseProps(c), () => c.children));
+runComponentCases(codeCases, rendererFor(codeCases));
 
 describe("Code", () => {
   it("renders a subtle inline code element by default", () => {

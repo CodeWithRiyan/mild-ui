@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { spinnerCases } from "@mild-ui/test-cases/spinner";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Spinner } from "./index";
 
-runComponentCases(spinnerCases, (c) => h(Spinner, caseProps(c)));
+runComponentCases(spinnerCases, rendererFor(spinnerCases));
 
 describe("Spinner", () => {
   it("announces a visually hidden label through role=status", () => {

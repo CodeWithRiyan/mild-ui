@@ -4,8 +4,8 @@
 /// @group components
 
 .mild-divider {
-  --mild-divider-color: var(--mild-border);
-  --mild-divider-size: var(--mild-border-width);
+  --mild-divider-color: var(--mild-divider-border);
+  --mild-divider-size: var(--mild-divider-border-width);
   --mild-divider-style: solid;
 
   box-sizing: border-box;
@@ -13,7 +13,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  color: var(--mild-muted-foreground);
+  color: var(--mild-divider-foreground);
 }
 
 // Orientation
@@ -27,7 +27,7 @@
   align-self: stretch;
   width: 0;
   height: auto;
-  min-height: var(--mild-space-4);
+  min-height: var(--mild-divider-space-4);
   border-left: var(--mild-divider-size) var(--mild-divider-style) var(--mild-divider-color);
 }
 
@@ -44,20 +44,20 @@
 
 // Thickness
 .mild-divider--sm {
-  --mild-divider-size: var(--mild-border-width);
+  --mild-divider-size: var(--mild-divider-border-width);
 }
 .mild-divider--md {
-  --mild-divider-size: calc(var(--mild-border-width) * 2);
+  --mild-divider-size: calc(var(--mild-divider-border-width) * 2);
 }
 .mild-divider--lg {
-  --mild-divider-size: calc(var(--mild-border-width) * 4);
+  --mild-divider-size: calc(var(--mild-divider-border-width) * 4);
 }
 
 // With a label: the line is drawn by ::before / ::after around the label text
 .mild-divider--with-label {
   display: flex;
   align-items: center;
-  gap: var(--mild-space-3);
+  gap: var(--mild-divider-space-3);
   height: auto;
   border: 0;
 
@@ -83,13 +83,13 @@
 
 .mild-divider--label-start::before,
 .mild-divider--label-end::after {
-  flex: 0 0 var(--mild-space-6);
+  flex: 0 0 var(--mild-divider-space-6);
 }
 
 .mild-divider__label {
   flex: 0 0 auto;
-  font-family: var(--mild-font-family-sans);
-  font-size: var(--mild-font-size-sm);
-  line-height: var(--mild-line-height-normal);
+  font-family: var(--mild-divider-font-family-sans);
+  font-size: var(--mild-divider-font-size-sm);
+  line-height: var(--mild-divider-line-height-normal);
   white-space: nowrap;
 }

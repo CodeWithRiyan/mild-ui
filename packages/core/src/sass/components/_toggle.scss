@@ -7,61 +7,61 @@
 
 $toggle-sizes: (
   "sm": (
-    height: var(--mild-space-8),
-    min-width: var(--mild-space-8),
-    padding: 0 var(--mild-space-2-5),
-    font-size: var(--mild-font-size-xs),
+    height: var(--mild-toggle-space-8),
+    min-width: var(--mild-toggle-space-8),
+    padding: 0 var(--mild-toggle-space-2-5),
+    font-size: var(--mild-toggle-font-size-xs),
   ),
   "md": (
-    height: var(--mild-space-10),
-    min-width: var(--mild-space-10),
-    padding: 0 var(--mild-space-3),
-    font-size: var(--mild-font-size-sm),
+    height: var(--mild-toggle-space-10),
+    min-width: var(--mild-toggle-space-10),
+    padding: 0 var(--mild-toggle-space-3),
+    font-size: var(--mild-toggle-font-size-sm),
   ),
   "lg": (
-    height: var(--mild-space-12),
-    min-width: var(--mild-space-12),
-    padding: 0 var(--mild-space-4),
-    font-size: var(--mild-font-size-base),
+    height: var(--mild-toggle-space-12),
+    min-width: var(--mild-toggle-space-12),
+    padding: 0 var(--mild-toggle-space-4),
+    font-size: var(--mild-toggle-font-size-base),
   ),
 );
 
 .mild-toggle {
   @include base.component-base;
-  @include base.focus-ring;
-  @include base.interactive-transitions;
+  @include base.focus-ring("toggle");
+  @include base.interactive-transitions("toggle");
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--mild-space-2);
-  height: var(--mild-space-10);
-  min-width: var(--mild-space-10);
-  padding: 0 var(--mild-space-3);
-  font-size: var(--mild-font-size-sm);
-  font-weight: var(--mild-font-weight-medium);
+  gap: var(--mild-toggle-space-2);
+  height: var(--mild-toggle-space-10);
+  min-width: var(--mild-toggle-space-10);
+  padding: 0 var(--mild-toggle-space-3);
+  font-size: var(--mild-toggle-font-size-sm);
+  font-weight: var(--mild-toggle-font-weight-medium);
   line-height: 1;
   white-space: nowrap;
-  color: var(--mild-foreground);
+  color: var(--mild-toggle-foreground);
   background-color: transparent;
-  border: var(--mild-border-width) solid transparent;
-  border-radius: var(--mild-radius-md);
+  border: var(--mild-toggle-border-width) solid transparent;
+  border-radius: var(--mild-toggle-radius);
   cursor: pointer;
   vertical-align: middle;
 
   svg {
-    width: var(--mild-space-4);
-    height: var(--mild-space-4);
+    width: var(--mild-toggle-space-4);
+    height: var(--mild-toggle-space-4);
   }
 
   &:hover:not([disabled]):not([aria-disabled="true"]) {
-    background-color: var(--mild-muted);
+    background-color: var(--mild-toggle-hover-background);
   }
 
   &[aria-pressed="true"],
   &[data-state="on"] {
-    color: var(--mild-accent-foreground);
-    background-color: var(--mild-accent);
+    color: var(--mild-toggle-pressed-foreground);
+    background-color: var(--mild-toggle-pressed-background);
   }
 
   &[disabled],
@@ -78,13 +78,13 @@ $toggle-sizes: (
 }
 
 .mild-toggle--outline {
-  border-color: var(--mild-border);
+  border-color: var(--mild-toggle-outline-border);
 
   &[aria-pressed="true"],
   &[data-state="on"] {
-    border-color: var(--mild-color-accent);
-    color: var(--mild-color-accent);
-    background-color: var(--mild-color-accent-subtle);
+    border-color: var(--mild-toggle-outline-pressed-border);
+    color: var(--mild-toggle-outline-pressed-foreground);
+    background-color: var(--mild-toggle-outline-pressed-background);
   }
 }
 
@@ -102,7 +102,7 @@ $toggle-sizes: (
 .mild-toggle-group {
   display: inline-flex;
   align-items: center;
-  gap: var(--mild-space-1);
+  gap: var(--mild-toggle-space-1);
   vertical-align: middle;
 
   &[aria-disabled="true"] {
@@ -135,7 +135,7 @@ $toggle-sizes: (
     &:not(:first-child) {
       border-top-left-radius: 0;
       border-bottom-left-radius: 0;
-      margin-left: calc(var(--mild-border-width) * -1);
+      margin-left: calc(var(--mild-toggle-border-width) * -1);
     }
 
     &:not(:last-child) {
@@ -148,7 +148,7 @@ $toggle-sizes: (
     &:not(:first-child) {
       border-top-left-radius: 0;
       border-top-right-radius: 0;
-      margin-top: calc(var(--mild-border-width) * -1);
+      margin-top: calc(var(--mild-toggle-border-width) * -1);
     }
 
     &:not(:last-child) {

@@ -1,6 +1,7 @@
-import * as React from "react";
+// List/List.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { listCases } from "@mild-ui/test-cases/list";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { List, type ListProps } from "./List";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(listCases, (c) => <List {...(c.props as ListProps)}>{c.children}</List>);
+runComponentCases(listCases, rendererFor(listCases));

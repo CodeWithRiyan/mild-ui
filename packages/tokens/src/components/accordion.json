@@ -1,0 +1,146 @@
+{
+  "component": {
+    "accordion": {
+      "$description": "Accordion (.mild-accordion, -item, -trigger, -content). background/border/radius are the container and panel surface, foreground the trigger text.",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "trigger": {
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          }
+        },
+        "icon": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{muted-foreground}"
+          }
+        }
+      },
+      "content": {
+        "bordered": {
+          "background": {
+            "$type": "color",
+            "$value": "{muted}"
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "badge": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.accent-foreground}"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        },
+        "radius": {
+          "$value": "{radius.full}"
+        }
+      },
+      "error": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "readonly": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.gray.50}"
+        }
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "radius-sm": {
+        "$value": "{radius.sm}"
+      },
+      "radius-lg": {
+        "$value": "{radius.lg}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "transition-transform": {
+        "$value": "{transition.transform}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "duration-200": {
+        "$value": "{duration.200}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      },
+      "line-height-relaxed": {
+        "$value": "{line-height.relaxed}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "transition-shadow": {
+        "$value": "{transition.shadow}"
+      },
+      "duration-150": {
+        "$value": "{duration.150}"
+      },
+      "duration-75": {
+        "$value": "{duration.75}"
+      }
+    }
+  }
+}

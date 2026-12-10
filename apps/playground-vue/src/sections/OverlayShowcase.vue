@@ -1,5 +1,6 @@
 <!-- apps/playground-vue/src/sections/OverlayShowcase.vue -->
-<!-- The overlay and disclosure components: dialogs, tooltip, tabs, accordion, collapsible. -->
+<!-- The overlay and disclosure components: dialogs, tooltip, popover, menu, hover card, context
+     menu, portal, tabs, accordion, collapsible. -->
 <script setup lang="ts">
 import { ref, type ComponentPublicInstance } from "vue";
 import {
@@ -28,6 +29,23 @@ import {
   Flex,
   Heading,
   Input,
+  Portal,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuTrigger,
   Stack,
   Tabs,
   TabsContent,
@@ -129,6 +147,51 @@ function closeAlert(): void {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <Flex gap="2" wrap align="center">
+        <Popover>
+          <PopoverTrigger><Button size="sm" variant="outline">Filters</Button></PopoverTrigger>
+          <PopoverContent arrow>
+            <Stack gap="2">
+              <Input aria-label="Customer" placeholder="Any customer" />
+              <PopoverClose><Button size="sm">Apply</Button></PopoverClose>
+            </Stack>
+          </PopoverContent>
+        </Popover>
+        <Menu>
+          <MenuTrigger><Button size="sm" variant="outline">Actions</Button></MenuTrigger>
+          <MenuContent>
+            <MenuItem shortcut="⌘D">Duplicate</MenuItem>
+            <MenuCheckboxItem default-checked>Show grid</MenuCheckboxItem>
+            <MenuSeparator />
+            <MenuItem destructive>Delete</MenuItem>
+          </MenuContent>
+        </Menu>
+        <Text as="span" font-size="sm">
+          Written by
+          <HoverCard>
+            <HoverCardTrigger><a href="#ada">@ada</a></HoverCardTrigger>
+            <HoverCardContent>Ada Lovelace, mathematician.</HoverCardContent>
+          </HoverCard>
+        </Text>
+      </Flex>
+      <ContextMenu>
+        <ContextMenuTrigger outlined>
+          <Text as="p" font-size="sm" color="muted">Right-click here for a context menu.</Text>
+        </ContextMenuTrigger>
+        <ContextMenuContent aria-label="Page actions">
+          <MenuItem>Reload</MenuItem>
+          <MenuItem>Inspect</MenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+
+      <!-- A Portal moves its content elsewhere in the document (here into the box below, by
+           default into <body>). It renders nothing on the server: the note appears once the
+           page is hydrated. -->
+      <div id="overlay-portal-target" class="playground__portal-target" />
+      <Portal to="#overlay-portal-target">
+        <Text as="p" font-size="sm" color="muted">Rendered through a Portal, after hydration.</Text>
+      </Portal>
 
       <Tabs default-value="overview" variant="underline">
         <TabsList aria-label="Account">

@@ -1,6 +1,7 @@
-import * as React from "react";
+// Label/Label.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { labelCases } from "@mild-ui/test-cases/label";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Label, type LabelProps } from "./Label";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(labelCases, (c) => <Label {...(c.props as LabelProps)}>{c.children}</Label>);
+runComponentCases(labelCases, rendererFor(labelCases));

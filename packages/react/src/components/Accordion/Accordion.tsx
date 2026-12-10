@@ -11,6 +11,7 @@ import type { AccordionMultipleProps, AccordionSingleProps } from "../../types";
 import { cn } from "../../utils";
 import { useMachine } from "../../hooks/useMachine";
 import { ChevronDownIcon } from "../icons";
+import { assignRef } from "../../utils/refs";
 
 interface AccordionContextValue {
   value: string[];
@@ -105,8 +106,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>((props
   const composedRef = React.useCallback(
     (element: HTMLDivElement | null) => {
       machine.ref(element);
-      if (typeof ref === "function") ref(element);
-      else if (ref) ref.current = element;
+      assignRef(ref, element);
     },
     [machine, ref],
   );

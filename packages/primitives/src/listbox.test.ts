@@ -550,3 +550,91 @@ describe("createListbox: imperative API", () => {
     expect(listbox.getActiveValue()).toBeNull();
   });
 });
+
+describe("createListbox: driven from another element (a combobox)", () => {
+  it("focusElement owns aria-activedescendant; move, first, last, setActiveValue, selectActive", () => {
+    document.body.innerHTML = `
+      <input />
+      <ul>
+        <li role="option" data-value="a">A</li>
+        <li role="option" data-value="b" hidden>B</li>
+        <li role="option" data-value="c">C</li>
+        <li role="option" data-value="d" aria-disabled="true">D</li>
+      </ul>`;
+    const input = document.querySelector("input")!;
+    const element = document.querySelector("ul")!;
+    const onChange = vi.fn();
+    const listbox = createListbox({
+      element,
+      focusElement: input,
+      keyboard: false,
+      manageSelection: false,
+      onChange,
+    });
+    expect(element.hasAttribute("tabindex")).toBe(false);
+    listbox.first();
+    expect(input.getAttribute("aria-activedescendant")).toBe(element.children[0].id);
+    expect(element.children[0].hasAttribute("data-active")).toBe(true);
+    // The hidden option is skipped, the disabled one too.
+    listbox.move(1);
+    expect(listbox.getActiveValue()).toBe("c");
+    listbox.move(1);
+    expect(listbox.getActiveValue()).toBe("c");
+    listbox.last();
+    expect(listbox.getActiveValue()).toBe("c");
+    // The keyboard is not the listbox's.
+    element.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+    expect(listbox.getActiveValue()).toBe("c");
+    expect(listbox.selectActive()).toBe("c");
+    expect(onChange).toHaveBeenCalledWith("c");
+    // manageSelection: false leaves aria-selected to the caller.
+    expect(element.children[2].hasAttribute("aria-selected")).toBe(false);
+    listbox.setActiveValue("nothing");
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(listbox.selectActive()).toBeNull();
+    listbox.setActiveValue("a");
+    expect(listbox.getActiveValue()).toBe("a");
+    listbox.setActiveValue(null);
+    expect(listbox.getActiveValue()).toBeNull();
+    listbox.destroy();
+  });
+});
+
+describe("createListbox: options that become disabled", () => {
+  it("stop being active, and cannot be selected", () => {
+    document.body.innerHTML = `
+      <ul>
+        <li role="option" data-value="a">A</li>
+        <li role="option" data-value="b">B</li>
+      </ul>`;
+    const element = document.querySelector("ul")!;
+    const listbox = createListbox({ element, value: "a", selectionFollowsFocus: false });
+    listbox.move(1);
+    expect(listbox.getActiveValue()).toBe("b");
+    element.children[1].setAttribute("aria-disabled", "true");
+    expect(listbox.selectActive()).toBeNull();
+    listbox.refresh();
+    // Back on the selected option.
+    expect(listbox.getActiveValue()).toBe("a");
+    element.children[0].setAttribute("aria-disabled", "true");
+    listbox.refresh();
+    expect(listbox.getActiveValue()).toBeNull();
+    listbox.destroy();
+  });
+});
+
+describe("createListbox: focus shows the active option", () => {
+  it("scrolls it into view when the listbox gets focus", () => {
+    document.body.innerHTML = `<ul><li role="option">A</li><li role="option">B</li></ul>`;
+    const element = document.querySelector("ul")!;
+    const scroll = vi.fn();
+    (element.children[1] as HTMLElement).scrollIntoView = scroll;
+    const listbox = createListbox({ element, value: "B" });
+    element.focus();
+    expect(scroll).toHaveBeenCalledWith({ block: "nearest" });
+    listbox.destroy();
+    element.blur();
+    element.focus();
+    expect(scroll).toHaveBeenCalledTimes(1);
+  });
+});

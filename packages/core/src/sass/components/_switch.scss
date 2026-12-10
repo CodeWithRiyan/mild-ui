@@ -15,34 +15,34 @@
 // Track and thumb dimensions per size: the thumb travels (track - thumb - 2 * padding).
 $switch-sizes: (
   "sm": (
-    track-width: var(--mild-space-7),
-    track-height: var(--mild-space-4),
-    thumb: var(--mild-space-3),
-    travel: var(--mild-space-3),
+    track-width: var(--mild-switch-space-7),
+    track-height: var(--mild-switch-space-4),
+    thumb: var(--mild-switch-space-3),
+    travel: var(--mild-switch-space-3),
   ),
   "md": (
-    track-width: var(--mild-space-9),
-    track-height: var(--mild-space-5),
-    thumb: var(--mild-space-4),
-    travel: var(--mild-space-4),
+    track-width: var(--mild-switch-space-9),
+    track-height: var(--mild-switch-space-5),
+    thumb: var(--mild-switch-space-4),
+    travel: var(--mild-switch-space-4),
   ),
   "lg": (
-    track-width: var(--mild-space-11),
-    track-height: var(--mild-space-6),
-    thumb: var(--mild-space-5),
-    travel: var(--mild-space-5),
+    track-width: var(--mild-switch-space-11),
+    track-height: var(--mild-switch-space-6),
+    thumb: var(--mild-switch-space-5),
+    travel: var(--mild-switch-space-5),
   ),
 );
 
 .mild-switch-field {
   display: inline-flex;
   align-items: center;
-  gap: var(--mild-space-2);
+  gap: var(--mild-switch-space-2);
 }
 
 .mild-switch {
   @include base.component-base;
-  @include base.focus-ring;
+  @include base.focus-ring("switch");
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -50,20 +50,20 @@ $switch-sizes: (
   box-sizing: border-box;
   width: map.get(map.get($switch-sizes, "md"), "track-width");
   height: map.get(map.get($switch-sizes, "md"), "track-height");
-  padding: var(--mild-space-0-5);
-  border-radius: var(--mild-radius-full);
-  background-color: var(--mild-color-gray-300);
-  transition: var(--mild-transition-colors);
+  padding: var(--mild-switch-space-0-5);
+  border-radius: var(--mild-switch-radius);
+  background-color: var(--mild-switch-track-fill);
+  transition: var(--mild-switch-transition-colors);
 
   &[data-state="checked"] {
-    background-color: var(--mild-color-accent);
+    background-color: var(--mild-switch-track-checked-fill);
   }
 
   &:hover:not([data-disabled]) {
-    background-color: var(--mild-color-gray-400);
+    background-color: var(--mild-switch-track-hover-fill);
 
     &[data-state="checked"] {
-      background-color: var(--mild-color-accent-hover);
+      background-color: var(--mild-switch-track-checked-hover-fill);
     }
   }
 
@@ -75,7 +75,7 @@ $switch-sizes: (
 
   // Invalid (set by the field primitive while the form field has an error)
   &[aria-invalid="true"] {
-    box-shadow: 0 0 0 var(--mild-border-width) var(--mild-color-red-500);
+    box-shadow: 0 0 0 var(--mild-switch-border-width) var(--mild-switch-invalid-border);
   }
 
   @each $size, $dims in $switch-sizes {
@@ -92,11 +92,11 @@ $switch-sizes: (
   justify-content: center;
   width: map.get(map.get($switch-sizes, "md"), "thumb");
   height: map.get(map.get($switch-sizes, "md"), "thumb");
-  border-radius: var(--mild-radius-full);
-  background-color: var(--mild-color-white);
-  color: var(--mild-color-gray-500);
-  box-shadow: var(--mild-shadow-sm);
-  transition: var(--mild-transition-transform);
+  border-radius: var(--mild-switch-thumb-radius);
+  background-color: var(--mild-switch-thumb-background);
+  color: var(--mild-switch-thumb-foreground);
+  box-shadow: var(--mild-switch-shadow-sm);
+  transition: var(--mild-switch-transition-transform);
   transform: translateX(0);
 
   svg {
@@ -121,17 +121,17 @@ $switch-sizes: (
 }
 
 .mild-switch-label {
-  font-size: var(--mild-font-size-sm);
+  font-size: var(--mild-switch-font-size-sm);
   cursor: pointer;
   user-select: none;
   margin-bottom: 0;
 
   &--sm {
-    font-size: var(--mild-font-size-xs);
+    font-size: var(--mild-switch-font-size-xs);
   }
 
   &--lg {
-    font-size: var(--mild-font-size-base);
+    font-size: var(--mild-switch-font-size-base);
   }
 
   &--disabled {

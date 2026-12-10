@@ -2,12 +2,13 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { dividerCases } from "@mild-ui/test-cases/divider";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { asComponent } from "../../test-utils/render";
 import { Divider } from "./index";
 
-runComponentCases(dividerCases, (c) => h(Divider, caseProps(c)));
+runComponentCases(dividerCases, rendererFor(dividerCases));
 
 describe("Divider", () => {
   it("renders a horizontal separator div by default", () => {

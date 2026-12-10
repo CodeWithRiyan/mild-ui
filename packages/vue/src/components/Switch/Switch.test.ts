@@ -2,12 +2,13 @@ import { defineComponent, h, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { switchCases } from "@mild-ui/test-cases/switch";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Switch } from "./index";
 
-runComponentCases(switchCases, (c) => h(Switch, caseProps(c)));
+runComponentCases(switchCases, rendererFor(switchCases));
 
 describe("Switch (driven by @mild-ui/primitives/switch)", () => {
   it("renders an off, focusable switch with its label", () => {

@@ -1,0 +1,161 @@
+{
+  "component": {
+    "modal": {
+      "$description": "Dialog and AlertDialog (.mild-modal-*). overlay scrims are the translucent backdrops; alert.border is the accent edge of an alert dialog.",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.lg}"
+      },
+      "overlay": {
+        "scrim": {
+          "$type": "color",
+          "$value": "{color.black-alpha.50}"
+        },
+        "dark": {
+          "scrim": {
+            "$type": "color",
+            "$value": "{color.black-alpha.70}"
+          }
+        },
+        "light": {
+          "scrim": {
+            "$type": "color",
+            "$value": "{color.white-alpha.80}"
+          }
+        }
+      },
+      "title": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        }
+      },
+      "description": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "close": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.gray.100}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{foreground}"
+          }
+        },
+        "active": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.gray.200}"
+          }
+        },
+        "radius": {
+          "$value": "{radius.sm}"
+        }
+      },
+      "alert": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        }
+      },
+      "error": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "readonly": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.gray.50}"
+        }
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "duration-200": {
+        "$value": "{duration.200}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "shadow-2xl": {
+        "$value": "{shadow.2xl}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "font-size-lg": {
+        "$value": "{font.size.lg}"
+      },
+      "font-weight-semibold": {
+        "$value": "{font.weight.semibold}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "font-size-xl": {
+        "$value": "{font.size.xl}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "line-height-relaxed": {
+        "$value": "{line-height.relaxed}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "transition-shadow": {
+        "$value": "{transition.shadow}"
+      },
+      "duration-150": {
+        "$value": "{duration.150}"
+      },
+      "duration-75": {
+        "$value": "{duration.75}"
+      }
+    }
+  }
+}

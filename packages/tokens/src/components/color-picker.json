@@ -1,0 +1,102 @@
+{
+  "component": {
+    "color-picker": {
+      "$description": "ColorPicker (.mild-color-picker): a 2D slider (area: white to the hue across, black down), a hue slider and a hex field. thumb.border rings the picked point.",
+      "area": {
+        "white": {
+          "$type": "color",
+          "$value": "{color.white}"
+        },
+        "black": {
+          "$type": "color",
+          "$value": "{color.black}"
+        },
+        "radius": {
+          "$value": "{radius.md}"
+        }
+      },
+      "thumb": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.white}"
+        },
+        "shadow": {
+          "$value": "{shadow.md}"
+        }
+      },
+      "swatch": {
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        },
+        "radius": {
+          "$value": "{radius.sm}"
+        }
+      },
+      "hex": {
+        "background": {
+          "$type": "color",
+          "$value": "{background}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{input}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        },
+        "invalid": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.danger.500}"
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-40": {
+        "$value": "{space.40}"
+      },
+      "space-56": {
+        "$value": "{space.56}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      }
+    }
+  }
+}

@@ -9,82 +9,82 @@
 .mild-text {
   margin: 0;
   color: inherit;
-  font-family: var(--mild-font-family-sans);
+  font-family: var(--mild-text-font-family-sans);
 
   // Default styling
-  font-size: var(--mild-font-size-base);
-  font-weight: var(--mild-font-weight-normal);
-  line-height: var(--mild-line-height-normal);
+  font-size: var(--mild-text-font-size-base);
+  font-weight: var(--mild-text-font-weight-normal);
+  line-height: var(--mild-text-line-height-normal);
 }
 
 // Font size variants
 .mild-text--xs {
-  font-size: var(--mild-font-size-xs);
+  font-size: var(--mild-text-font-size-xs);
 }
 .mild-text--sm {
-  font-size: var(--mild-font-size-sm);
+  font-size: var(--mild-text-font-size-sm);
 }
 .mild-text--md {
-  font-size: var(--mild-font-size-base);
+  font-size: var(--mild-text-font-size-base);
 }
 .mild-text--lg {
-  font-size: var(--mild-font-size-lg);
+  font-size: var(--mild-text-font-size-lg);
 }
 .mild-text--xl {
-  font-size: var(--mild-font-size-xl);
+  font-size: var(--mild-text-font-size-xl);
 }
 .mild-text--2xl {
-  font-size: var(--mild-font-size-2xl);
+  font-size: var(--mild-text-font-size-2xl);
 }
 .mild-text--3xl {
-  font-size: var(--mild-font-size-3xl);
+  font-size: var(--mild-text-font-size-3xl);
 }
 .mild-text--4xl {
-  font-size: var(--mild-font-size-4xl);
+  font-size: var(--mild-text-font-size-4xl);
 }
 .mild-text--5xl {
-  font-size: var(--mild-font-size-5xl);
+  font-size: var(--mild-text-font-size-5xl);
 }
 .mild-text--6xl {
-  font-size: var(--mild-font-size-6xl);
+  font-size: var(--mild-text-font-size-6xl);
 }
 .mild-text--7xl {
-  font-size: var(--mild-font-size-7xl);
+  font-size: var(--mild-text-font-size-7xl);
 }
 .mild-text--8xl {
-  font-size: var(--mild-font-size-8xl);
+  font-size: var(--mild-text-font-size-8xl);
 }
 .mild-text--9xl {
-  font-size: var(--mild-font-size-9xl);
+  font-size: var(--mild-text-font-size-9xl);
 }
 
 // Font weight variants
 .mild-text--thin {
-  font-weight: var(--mild-font-weight-thin);
+  font-weight: var(--mild-text-font-weight-thin);
 }
 .mild-text--extralight {
-  font-weight: var(--mild-font-weight-extralight);
+  font-weight: var(--mild-text-font-weight-extralight);
 }
 .mild-text--light {
-  font-weight: var(--mild-font-weight-light);
+  font-weight: var(--mild-text-font-weight-light);
 }
 .mild-text--normal {
-  font-weight: var(--mild-font-weight-normal);
+  font-weight: var(--mild-text-font-weight-normal);
 }
 .mild-text--medium {
-  font-weight: var(--mild-font-weight-medium);
+  font-weight: var(--mild-text-font-weight-medium);
 }
 .mild-text--semibold {
-  font-weight: var(--mild-font-weight-semibold);
+  font-weight: var(--mild-text-font-weight-semibold);
 }
 .mild-text--bold {
-  font-weight: var(--mild-font-weight-bold);
+  font-weight: var(--mild-text-font-weight-bold);
 }
 .mild-text--extrabold {
-  font-weight: var(--mild-font-weight-extrabold);
+  font-weight: var(--mild-text-font-weight-extrabold);
 }
 .mild-text--black {
-  font-weight: var(--mild-font-weight-black);
+  font-weight: var(--mild-text-font-weight-black);
 }
 
 // Text alignment
@@ -172,20 +172,20 @@
 
 // Color schemes
 .mild-text--primary {
-  color: var(--mild-color-accent);
+  color: var(--mild-text-primary-foreground);
 }
 .mild-text--secondary {
-  color: var(--mild-color-gray-500);
+  color: var(--mild-text-secondary-foreground);
 }
 .mild-text--success {
-  color: var(--mild-color-green-500);
+  color: var(--mild-text-success-foreground);
 }
 .mild-text--warning {
-  color: var(--mild-color-yellow-600);
+  color: var(--mild-text-warning-foreground);
 }
 .mild-text--danger {
-  color: var(--mild-color-red-500);
+  color: var(--mild-text-danger-foreground);
 }
 .mild-text--muted {
-  color: var(--mild-muted-foreground);
+  color: var(--mild-text-muted-foreground);
 }

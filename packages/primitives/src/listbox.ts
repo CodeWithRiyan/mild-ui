@@ -16,8 +16,13 @@
  * default; set `selectionFollowsFocus: false` to require Enter or Space instead.
  *
  * No framework, no dependencies: it drives DOM you already rendered. Options are the descendants
- * of the container with `role="option"`; each one's value comes from `data-value`, falling back to
- * its text content.
+ * of the container with `role="option"` (except hidden ones: a filtered list hides what does not
+ * match); each one's value comes from `data-value`, falling back to its text content.
+ *
+ * A combobox (`./combobox`) builds on it: there the text input keeps focus and owns
+ * `aria-activedescendant` (`focusElement`), handles the keys itself and moves the active option
+ * through `move`, `first`, `last` and `selectActive`; with several values it renders
+ * `aria-selected` itself (`manageSelection: false`).
  */
 
 export interface ListboxOptions {
@@ -35,6 +40,15 @@ export interface ListboxOptions {
   onEscape?: () => void;
   /** Called when the active (`aria-activedescendant`) option changes, with its value. */
   onActiveChange?: (value: string) => void;
+  /**
+   * The element that keeps focus and gets `aria-activedescendant`. Default: the listbox, which
+   * then gets `tabindex="0"`. A combobox passes its input.
+   */
+  focusElement?: HTMLElement;
+  /** Handle the keyboard on the listbox (arrows, Home / End, Enter, typeahead). Default `true`. */
+  keyboard?: boolean;
+  /** Write `aria-selected` on the options from the value. Default `true`. */
+  manageSelection?: boolean;
 }
 
 export interface ListboxInstance {
@@ -45,8 +59,17 @@ export interface ListboxInstance {
   setValue: (value: string | null) => void;
   /** Value of the active (`aria-activedescendant`) option, or `null`. */
   getActiveValue: () => string | null;
-  /** Re-reads the options from the DOM. Call after adding or removing options. */
+  /** Re-reads the options from the DOM. Call after adding, removing, hiding or showing options. */
   refresh: () => void;
+  /** Moves the active option by `step` enabled options (no wrapping). */
+  move: (step: number) => void;
+  /** Makes the first / last enabled option active. */
+  first: () => void;
+  last: () => void;
+  /** Makes the option with this value active (`null`: none). */
+  setActiveValue: (value: string | null) => void;
+  /** Selects the active option (as Enter does). Returns its value, or `null` if none. */
+  selectActive: () => string | null;
   /** Removes listeners. Leaves the DOM attributes in place. */
   destroy: () => void;
 }
@@ -68,6 +91,8 @@ function labelOf(element: HTMLElement): string {
 
 export function createListbox(options: ListboxOptions): ListboxInstance {
   const { element, onChange, onEscape, onActiveChange } = options;
+  const focusElement = options.focusElement ?? element;
+  const manageSelection = options.manageSelection ?? true;
   const selectionFollowsFocus = options.selectionFollowsFocus ?? true;
   const typeaheadTimeout = options.typeaheadTimeout ?? 500;
 
@@ -78,44 +103,67 @@ export function createListbox(options: ListboxOptions): ListboxInstance {
   let searchedAt = 0;
 
   element.setAttribute("role", "listbox");
-  element.setAttribute("tabindex", "0");
+  if (focusElement === element) element.setAttribute("tabindex", "0");
+
+  /** Hidden inside the listbox (filtered out), not just inside a closed popup. */
+  function isHidden(item: HTMLElement): boolean {
+    for (let node: HTMLElement | null = item; node && node !== element; node = node.parentElement) {
+      if (node.hidden) return true;
+    }
+    return false;
+  }
 
   function readItems(): void {
     const previouslyActive = items[activeIndex];
-    items = Array.from(element.querySelectorAll<HTMLElement>('[role="option"]'));
+    items = Array.from(element.querySelectorAll<HTMLElement>('[role="option"]')).filter(
+      (item) => !isHidden(item),
+    );
     for (const item of items) {
       if (!item.id) item.id = `mild-listbox-option-${++idCounter}`;
     }
     // Keep the active option across a refresh if it is still there; otherwise start out active
     // on the selected option, if there is one.
     const kept = previouslyActive ? items.indexOf(previouslyActive) : -1;
-    activeIndex = kept === -1 ? items.findIndex((item) => valueOf(item) === value) : kept;
+    // An option that became disabled stops being active.
+    activeIndex =
+      kept !== -1 && !isDisabled(items[kept])
+        ? kept
+        : items.findIndex((item) => valueOf(item) === value && !isDisabled(item));
   }
 
   function render(): void {
-    for (const item of items) {
-      item.setAttribute("aria-selected", String(valueOf(item) === value));
+    if (manageSelection) {
+      for (const item of items) {
+        item.setAttribute("aria-selected", String(valueOf(item) === value));
+      }
     }
     const active = items[activeIndex];
+    for (const item of items) {
+      if (item === active) item.setAttribute("data-active", "");
+      else item.removeAttribute("data-active");
+    }
     if (active) {
-      element.setAttribute("aria-activedescendant", active.id);
+      focusElement.setAttribute("aria-activedescendant", active.id);
     } else {
-      element.removeAttribute("aria-activedescendant");
+      focusElement.removeAttribute("aria-activedescendant");
     }
   }
 
-  function selectActive(): void {
+  function selectActive(): string | null {
     const active = items[activeIndex];
-    if (!active) return;
+    if (!active || isDisabled(active)) return null;
     value = valueOf(active);
     render();
     onChange?.(value);
+    return value;
   }
 
   function setActive(index: number, select: boolean): void {
     if (index < 0 || index >= items.length) return;
     activeIndex = index;
     render();
+    // Keep the active option in view in a scrolling list (jsdom has no layout, hence the `?.`).
+    items[index].scrollIntoView?.({ block: "nearest" });
     onActiveChange?.(valueOf(items[index]));
     if (select) selectActive();
   }
@@ -201,8 +249,14 @@ export function createListbox(options: ListboxOptions): ListboxInstance {
     setActive(items.indexOf(option), true);
   }
 
-  element.addEventListener("keydown", handleKeyDown);
+  // Focus arriving on a scrolling listbox shows its active option (a long list of minutes).
+  function handleFocus(): void {
+    items[activeIndex]?.scrollIntoView?.({ block: "nearest" });
+  }
+
+  if (options.keyboard ?? true) element.addEventListener("keydown", handleKeyDown);
   element.addEventListener("click", handleClick);
+  if (focusElement === element) element.addEventListener("focus", handleFocus);
   readItems();
   render();
 
@@ -221,9 +275,21 @@ export function createListbox(options: ListboxOptions): ListboxInstance {
       readItems();
       render();
     },
+    move,
+    first: () => setActive(enabledIndex(0, 1), false),
+    last: () => setActive(enabledIndex(items.length - 1, -1), false),
+    setActiveValue: (next) => {
+      const index = next === null ? -1 : items.findIndex((item) => valueOf(item) === next);
+      if (index === -1) {
+        activeIndex = -1;
+        render();
+      } else setActive(index, false);
+    },
+    selectActive,
     destroy: () => {
       element.removeEventListener("keydown", handleKeyDown);
       element.removeEventListener("click", handleClick);
+      element.removeEventListener("focus", handleFocus);
     },
   };
 }

@@ -47,6 +47,8 @@ describe("playground page: server rendering and hydration", () => {
     expect(html).toContain('class="mild-card');
     // Portals (dialogs, toast regions) are not part of the server HTML.
     expect(html).not.toContain('role="dialog"');
+    expect(html).toContain('id="overlay-portal-target"');
+    expect(html).not.toContain("Rendered through a Portal");
 
     // Client: hydrate that exact HTML.
     const container = document.createElement("div");
@@ -62,6 +64,10 @@ describe("playground page: server rendering and hydration", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "mild-ui react playground" }),
     ).toBeInTheDocument();
+    // The Portal's note arrives after hydration, in its target.
+    expect(
+      screen.getByText("Rendered through a Portal, after hydration.").parentElement,
+    ).toHaveAttribute("id", "overlay-portal-target");
     // Hydrated and interactive: the toolbar toggle still works.
     const bold = screen.getByRole("button", { name: "Italic" });
     act(() => bold.click());

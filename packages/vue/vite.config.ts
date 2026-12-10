@@ -47,6 +47,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
+    // Builds what the tests read (dist/index.d.ts) when it is missing or stale.
+    globalSetup: ["./vitest.global-setup.ts"],
     include: ["src/**/*.test.ts"],
     coverage: {
       provider: "v8",

@@ -2,7 +2,8 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { fireEvent, render, screen, within } from "@testing-library/vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { dialogCases } from "@mild-ui/test-cases/dialog";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import {
   Dialog,
@@ -15,15 +16,16 @@ import {
   DialogTitle,
 } from "./index";
 import { Button } from "../Button";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogTitle,
+} from "../AlertDialog";
+import { Tooltip } from "../Tooltip";
+import { ToastProvider, useToast } from "../Toast";
 
-runComponentCases(dialogCases, (c) =>
-  h(Dialog, caseProps<{ open: boolean }>(c), () =>
-    h(DialogContent, () => [
-      h(DialogHeader, () => [h(DialogTitle, () => "Edit profile"), h(DialogCloseButton)]),
-      h(DialogDescription, () => "Make changes."),
-    ]),
-  ),
-);
+runComponentCases(dialogCases, rendererFor(dialogCases));
 
 /** A page with a trigger that opens a dialog; the dialog can open a nested one. */
 function page(
@@ -302,6 +304,115 @@ describe("Dialog (WAI-ARIA dialog pattern)", () => {
     expect(() => render(h(DialogDescription, () => "x"))).toThrow("must be rendered inside");
     expect(() => render(h(DialogCloseButton))).toThrow("must be rendered inside");
     warn.mockRestore();
+  });
+});
+
+describe("Dialog on the overlay stack", () => {
+  /** A dialog that opens an alert dialog, whose cancel button has a tooltip. */
+  function nestedPage(log: string[]) {
+    return defineComponent({
+      setup() {
+        const open = ref(false);
+        const confirm = ref(false);
+        const cancel = ref<{ $el: HTMLElement } | null>(null);
+        return () => [
+          h("button", { type: "button", onClick: () => (open.value = true) }, "Settings"),
+          h(
+            Dialog,
+            {
+              open: open.value,
+              "onUpdate:open": (next: boolean) => {
+                log.push(`dialog ${next}`);
+                open.value = next;
+              },
+            },
+            () =>
+              h(DialogContent, () => [
+                h(DialogTitle, () => "Settings"),
+                h(Button, { onClick: () => (confirm.value = true) }, () => "Delete account"),
+                h(
+                  AlertDialog,
+                  {
+                    open: confirm.value,
+                    leastDestructive: () => cancel.value?.$el,
+                    "onUpdate:open": (next: boolean) => {
+                      log.push(`alert ${next}`);
+                      confirm.value = next;
+                    },
+                  },
+                  () =>
+                    h(AlertDialogContent, () => [
+                      h(AlertDialogTitle, () => "Delete the account?"),
+                      h(AlertDialogFooter, () => [
+                        h(Tooltip, { label: "Keep the account" }, () =>
+                          h(Button, { ref: cancel, variant: "outline" }, () => "Cancel"),
+                        ),
+                        h(Button, { variant: "destructive" }, () => "Delete"),
+                      ]),
+                    ]),
+                ),
+              ]),
+          ),
+        ];
+      },
+    });
+  }
+
+  it("nested overlays close in order with Escape: tooltip, alert dialog, dialog", async () => {
+    const log: string[] = [];
+    render(nestedPage(log));
+    const settings = await openDialog("Settings");
+    const deleteAccount = await openDialog("Delete account");
+    await nextTick();
+
+    // Focus starts on Cancel, whose tooltip shows on focus: three overlays are open.
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+    expect(cancel).toHaveFocus();
+    expect(screen.getByRole("tooltip")).toBeVisible();
+
+    await keyDown("Escape");
+    expect(screen.getByRole("tooltip", { hidden: true })).not.toBeVisible();
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    expect(log).toEqual([]);
+
+    await keyDown("Escape");
+    await nextTick();
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(deleteAccount).toHaveFocus();
+    expect(log).toEqual(["alert false"]);
+
+    await keyDown("Escape");
+    await nextTick();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(settings).toHaveFocus();
+    expect(log).toEqual(["alert false", "dialog false"]);
+    expect(document.body.style.overflow).toBe("");
+  });
+
+  it("an overlay click closes only the topmost dialog", async () => {
+    render(page({ nested: true }));
+    await openDialog();
+    await openDialog("Open inner");
+    const overlays = document.querySelectorAll("[data-dialog-overlay]");
+    await fireEvent.click(overlays[overlays.length - 1]);
+    expect(screen.queryByTestId("inner")).toBeNull();
+    expect(screen.getByTestId("outer")).toBeInTheDocument();
+  });
+
+  it("a click in the toast region is not an outside click", async () => {
+    const WithToast = defineComponent({
+      setup() {
+        const { toast } = useToast();
+        toast({ title: "Saved", duration: null });
+        return () => h(page());
+      },
+    });
+    render(defineComponent({ setup: () => () => h(ToastProvider, () => h(WithToast)) }));
+    await nextTick();
+    await openDialog();
+    await fireEvent.click(screen.getByText("Saved"));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 });
 

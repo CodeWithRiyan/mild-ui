@@ -1,0 +1,25 @@
+// packages/core/src/sass/components/_context-menu.scss
+/// ContextMenu: the area that opens a menu on right click (or the menu key), and the surface of
+/// that menu. Its items are Menu items (.mild-menu__item, styled by _menu.scss); the surface
+/// here re-reads the context-menu tokens so a context menu can be themed on its own.
+/// @group components
+
+.mild-context-menu-trigger {
+  display: block;
+
+  // The optional dashed "drop zone" look used by the stories and examples.
+  &--outlined {
+    padding: var(--mild-context-menu-space-1);
+    color: var(--mild-context-menu-trigger-foreground);
+    border: var(--mild-context-menu-border-width) dashed var(--mild-context-menu-trigger-border);
+    border-radius: var(--mild-context-menu-trigger-radius);
+  }
+}
+
+.mild-context-menu {
+  color: var(--mild-context-menu-foreground);
+  background-color: var(--mild-context-menu-background);
+  border-color: var(--mild-context-menu-border);
+  border-radius: var(--mild-context-menu-radius);
+  box-shadow: var(--mild-context-menu-shadow-lg);
+}

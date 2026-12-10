@@ -16,11 +16,13 @@ import {
   type FieldValues,
 } from "react-hook-form";
 import {
+  Checkbox,
   FormControl,
   FormDescription,
   FormItem as MildFormItem,
   FormLabel,
   FormMessage,
+  useFormField,
   type FieldChildProps,
   type FormItemProps as MildFormItemProps,
 } from "@mild-ui/react";
@@ -142,6 +144,115 @@ export function Field<
             </FormControl>
             {description !== undefined && <FormDescription>{description}</FormDescription>}
             {!hideError && <FormMessage />}
+          </MildFormItem>
+        );
+      }}
+    />
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// CheckboxGroupField: several checkboxes bound to one string[] field
+// ---------------------------------------------------------------------------------------------
+
+export interface CheckboxGroupFieldProps<
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+> {
+  name: TName;
+  control?: Control<TFieldValues>;
+  /** Names the group (a `<legend>`: a group has no single control for a `<label>` to point at). */
+  label: React.ReactNode;
+  options: { value: string; label: React.ReactNode }[];
+  required?: boolean;
+  /** Classes of the element that holds the checkboxes (e.g. a grid). */
+  optionsClassName?: string;
+  className?: string;
+}
+
+/** The group itself: a fieldset named by its legend and described by the field's error. */
+function CheckboxGroupFieldset({
+  label,
+  optionsClassName,
+  children,
+}: {
+  label: React.ReactNode;
+  optionsClassName?: string;
+  children: React.ReactNode;
+}) {
+  const { invalid, required, formMessageId } = useFormField("CheckboxGroupField");
+  return (
+    <fieldset
+      className="m-0 min-w-0 border-0 p-0"
+      aria-describedby={invalid ? formMessageId : undefined}
+    >
+      <legend className="mild-label mb-2 p-0">
+        {label}
+        {required && (
+          <span className="mild-label__marker" aria-hidden="true">
+            *
+          </span>
+        )}
+      </legend>
+      <div className={optionsClassName}>{children}</div>
+    </fieldset>
+  );
+}
+
+/**
+ * A checkbox per option, all bound to one react-hook-form array field. The group is a
+ * `<fieldset>` named by a `<legend>`; the field's error message (a <FormMessage>) describes it.
+ */
+export function CheckboxGroupField<
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+>({
+  name,
+  control,
+  label,
+  options,
+  required,
+  optionsClassName,
+  className,
+}: CheckboxGroupFieldProps<TFieldValues, TName>) {
+  const formContext = useFormContext<TFieldValues>();
+  const finalControl = control ?? formContext?.control;
+  if (!finalControl) {
+    throw new Error(`CheckboxGroupField "${name}" requires a control prop or a surrounding <Form>`);
+  }
+
+  return (
+    <FormField
+      control={finalControl}
+      name={name}
+      render={({ field, fieldState }) => {
+        const selected: string[] = Array.isArray(field.value) ? field.value : [];
+        return (
+          <MildFormItem
+            name={name}
+            error={fieldState.error?.message}
+            required={required}
+            className={className}
+          >
+            <CheckboxGroupFieldset label={label} optionsClassName={optionsClassName}>
+              {options.map((option) => (
+                <Checkbox
+                  key={option.value}
+                  name={name}
+                  value={option.value}
+                  label={option.label}
+                  checked={selected.includes(option.value)}
+                  onCheckedChange={(checked) =>
+                    field.onChange(
+                      checked === true
+                        ? [...selected, option.value]
+                        : selected.filter((value) => value !== option.value),
+                    )
+                  }
+                />
+              ))}
+            </CheckboxGroupFieldset>
+            <FormMessage />
           </MildFormItem>
         );
       }}

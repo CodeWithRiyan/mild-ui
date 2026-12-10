@@ -1,14 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-  Text,
-} from "@mild-ui/react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Text } from "@mild-ui/react";
 
 const meta = {
   title: "Disclosure/Accordion",
@@ -19,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Accordion driven by `@mild-ui/primitives/accordion`: headings wrapping buttons with `aria-expanded`, Arrow/Home/End between headers, `type="single"` or `"multiple"`, controlled through `value` / `onValueChange`. `Collapsible` is a single disclosure. Patterns: [WAI-ARIA APG accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) and [disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/); keyboard tests: `packages/react/src/components/Accordion/Accordion.test.tsx` and `Collapsible/Collapsible.test.tsx`.',
+          'Accordion driven by `@mild-ui/primitives/accordion`: headings wrapping buttons with `aria-expanded`, Arrow/Home/End between headers, `type="single"` or `"multiple"`, controlled through `value` / `onValueChange`. For a single disclosure use `Collapsible` (Disclosure/Collapsible). Pattern: [WAI-ARIA APG accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/); keyboard tests: `packages/react/src/components/Accordion/Accordion.test.tsx`.',
       },
     },
   },
@@ -79,19 +70,5 @@ export const Multiple = {
     >
       {items}
     </Accordion>
-  ),
-} satisfies Story;
-
-export const Single = {
-  name: "Collapsible",
-  render: () => (
-    <Collapsible className="w-96">
-      <CollapsibleTrigger>Show details</CollapsibleTrigger>
-      <CollapsibleContent>
-        <Text as="p">
-          A single disclosure: a button with aria-expanded that shows or hides its content.
-        </Text>
-      </CollapsibleContent>
-    </Collapsible>
   ),
 } satisfies Story;

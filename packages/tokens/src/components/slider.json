@@ -1,0 +1,99 @@
+{
+  "component": {
+    "slider": {
+      "$description": "Slider (.mild-slider): the track, the filled range and the thumbs (also those of RangeSlider). The thumb position and the range ends are runtime properties (--mild-slider-thumb-position, --mild-slider-range-start / -end) written by the component.",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.full}"
+      },
+      "track": {
+        "fill": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "range": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        }
+      },
+      "thumb": {
+        "background": {
+          "$type": "color",
+          "$value": "{background}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        },
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          }
+        }
+      },
+      "disabled": {
+        "fill": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "space-40": {
+        "$value": "{space.40}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "shadow-sm": {
+        "$value": "{shadow.sm}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      }
+    }
+  }
+}

@@ -54,8 +54,13 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
+  /* The canvas follows the mild-ui theme the toolbar picks (<html data-theme>): the story
+     canvas, and on Docs pages each story's preview block (the rest of a Docs page is
+     Storybook's own UI and stays as it is). */
+  body,
+  .docs-story {
+    background-color: var(--mild-background);
+    color: var(--mild-foreground);
     font-feature-settings:
       "rlig" 1,
       "calt" 1;

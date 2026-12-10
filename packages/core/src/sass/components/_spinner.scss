@@ -12,28 +12,28 @@
 
   // Size variants
   &--xs {
-    width: var(--mild-space-3);
-    height: var(--mild-space-3);
+    width: var(--mild-spinner-space-3);
+    height: var(--mild-spinner-space-3);
   }
 
   &--sm {
-    width: var(--mild-space-4);
-    height: var(--mild-space-4);
+    width: var(--mild-spinner-space-4);
+    height: var(--mild-spinner-space-4);
   }
 
   &--md {
-    width: var(--mild-space-6);
-    height: var(--mild-space-6);
+    width: var(--mild-spinner-space-6);
+    height: var(--mild-spinner-space-6);
   }
 
   &--lg {
-    width: var(--mild-space-8);
-    height: var(--mild-space-8);
+    width: var(--mild-spinner-space-8);
+    height: var(--mild-spinner-space-8);
   }
 
   &--xl {
-    width: var(--mild-space-12);
-    height: var(--mild-space-12);
+    width: var(--mild-spinner-space-12);
+    height: var(--mild-spinner-space-12);
   }
 
   // Speed variants
@@ -57,17 +57,17 @@
 
 // Border spinner (default)
 .mild-spinner--border {
-  border: calc(var(--mild-border-width) * 2) solid var(--mild-color-gray-200);
-  border-top-color: var(--mild-color-accent);
+  border: calc(var(--mild-spinner-border-width) * 2) solid var(--mild-spinner-track-fill);
+  border-top-color: var(--mild-spinner-indicator-fill);
   border-radius: 50%;
-  animation: mild-spin var(--mild-duration-1000) linear infinite;
+  animation: mild-spin var(--mild-spinner-duration-1000) linear infinite;
 
   &.mild-spinner--xs {
-    border-width: var(--mild-border-width);
+    border-width: var(--mild-spinner-border-width);
   }
 
   &.mild-spinner--xl {
-    border-width: calc(var(--mild-border-width) * 3);
+    border-width: calc(var(--mild-spinner-border-width) * 3);
   }
 }
 
@@ -80,8 +80,8 @@
     content: "";
     position: absolute;
     border-radius: 50%;
-    background-color: var(--mild-color-accent);
-    animation: mild-dots var(--mild-duration-1000) ease-in-out infinite;
+    background-color: var(--mild-spinner-indicator-fill);
+    animation: mild-dots var(--mild-spinner-duration-1000) ease-in-out infinite;
   }
 
   &::before {
@@ -94,18 +94,18 @@
   }
 
   & {
-    background-color: var(--mild-color-accent);
+    background-color: var(--mild-spinner-indicator-fill);
     border-radius: 50%;
-    animation: mild-dots var(--mild-duration-1000) ease-in-out infinite;
+    animation: mild-dots var(--mild-spinner-duration-1000) ease-in-out infinite;
     animation-delay: -0.25s;
   }
 }
 
 // Pulse spinner
 .mild-spinner--pulse {
-  background-color: var(--mild-color-accent);
+  background-color: var(--mild-spinner-indicator-fill);
   border-radius: 50%;
-  animation: mild-pulse var(--mild-duration-1000) ease-in-out infinite;
+  animation: mild-pulse var(--mild-spinner-duration-1000) ease-in-out infinite;
 }
 
 // Bars spinner
@@ -119,9 +119,9 @@
   &::before,
   &::after {
     content: "";
-    background-color: var(--mild-color-accent);
-    border-radius: var(--mild-radius-sm);
-    animation: mild-bars var(--mild-duration-1000) ease-in-out infinite;
+    background-color: var(--mild-spinner-indicator-fill);
+    border-radius: var(--mild-spinner-bar-radius);
+    animation: mild-bars var(--mild-spinner-duration-1000) ease-in-out infinite;
   }
 
   &::before {
@@ -138,9 +138,9 @@
       left: 40%;
       width: 20%;
       height: 100%;
-      background-color: var(--mild-color-accent);
-      border-radius: var(--mild-radius-sm);
-      animation: mild-bars var(--mild-duration-1000) ease-in-out infinite;
+      background-color: var(--mild-spinner-indicator-fill);
+      border-radius: var(--mild-spinner-bar-radius);
+      animation: mild-bars var(--mild-spinner-duration-1000) ease-in-out infinite;
       animation-delay: -0.2s;
       content: "";
     }

@@ -2,7 +2,8 @@ import { h, nextTick } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { inputGroupCases } from "@mild-ui/test-cases/input-group";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import {
@@ -17,18 +18,7 @@ import {
 import { Input } from "../Input";
 import { FormField } from "../Form";
 
-type Part = "left-addon" | "right-addon" | "left-element" | "right-element";
-
-runComponentCases(inputGroupCases, (c) => {
-  const { parts, ...props } = caseProps<{ parts: Part[] } & Record<string, unknown>>(c);
-  return h(InputGroup, props, () => [
-    parts.includes("left-addon") ? h(InputLeftAddon, () => "https://") : null,
-    parts.includes("left-element") ? h(InputLeftElement, () => "@") : null,
-    h(Input, { placeholder: "site" }),
-    parts.includes("right-element") ? h(InputRightElement, () => "✓") : null,
-    parts.includes("right-addon") ? h(InputRightAddon, () => ".com") : null,
-  ]);
-});
+runComponentCases(inputGroupCases, rendererFor(inputGroupCases));
 
 describe("InputGroup", () => {
   it("detects the sides from its children", () => {

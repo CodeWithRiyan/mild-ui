@@ -299,3 +299,66 @@ describe("createDialog: nested dialogs", () => {
     expect(document.body.style.overflow).toBe("");
   });
 });
+
+describe("createDialog: outside clicks", () => {
+  const click = (target: Element) =>
+    target.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+
+  it("closes on a click outside the dialog when asked, never on a click inside", () => {
+    const { trigger, dialog, buttons } = mount();
+    const onClose = vi.fn();
+    track(createDialog({ element: dialog, onClose, closeOnOutsideClick: true }));
+
+    click(buttons[0]);
+    expect(onClose).not.toHaveBeenCalled();
+    click(trigger);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("ignores outside clicks by default", () => {
+    const { trigger, dialog } = mount();
+    const onClose = vi.fn();
+    track(createDialog({ element: dialog, onClose }));
+
+    click(trigger);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("only the topmost dialog gets the outside click", () => {
+    const outer = mount();
+    const onCloseOuter = vi.fn();
+    track(
+      createDialog({ element: outer.dialog, onClose: onCloseOuter, closeOnOutsideClick: true }),
+    );
+    const inner = mount(1);
+    const onCloseInner = vi.fn();
+    track(
+      createDialog({ element: inner.dialog, onClose: onCloseInner, closeOnOutsideClick: true }),
+    );
+
+    click(outer.buttons[0]);
+    expect(onCloseInner).toHaveBeenCalledTimes(1);
+    expect(onCloseOuter).not.toHaveBeenCalled();
+  });
+});
+
+describe("createDialog: overlays opened above", () => {
+  it("lets focus go into an overlay opened above it (a popover or a menu elsewhere)", async () => {
+    const { createOverlay } = await import("./overlay-stack");
+    const { dialog, buttons } = mount();
+    track(createDialog({ element: dialog }));
+    const popover = document.createElement("div");
+    popover.innerHTML = "<button>In the popover</button>";
+    document.body.append(popover);
+    const above = createOverlay({ element: popover });
+    const inside = popover.querySelector("button")!;
+
+    inside.focus();
+    expect(document.activeElement).toBe(inside);
+    expect(press(inside, "Tab").defaultPrevented).toBe(false);
+
+    above.destroy();
+    inside.focus();
+    expect(document.activeElement).toBe(buttons[0]);
+  });
+});

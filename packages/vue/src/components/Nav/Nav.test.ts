@@ -2,12 +2,13 @@ import { defineComponent, h } from "vue";
 import { fireEvent, render, screen, within } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { navCases } from "@mild-ui/test-cases/nav";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Nav, NavItem, NavLink } from "./index";
 
-runComponentCases(navCases, (c) => h(Nav, caseProps(c)));
+runComponentCases(navCases, rendererFor(navCases));
 
 function createNav(navProps: Record<string, unknown> = {}) {
   return h(Nav, { "aria-label": "Primary", ...navProps }, () => [

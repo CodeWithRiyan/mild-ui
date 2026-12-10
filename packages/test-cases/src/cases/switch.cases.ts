@@ -18,7 +18,7 @@ export const switchCases: ComponentCases = {
     },
     {
       name: "defaultChecked renders on",
-      props: { defaultChecked: true },
+      props: { label: "Wi-Fi", defaultChecked: true },
       query: { role: "switch" },
       expected: {
         attributes: { "aria-checked": "true", "data-state": "checked" },
@@ -26,7 +26,7 @@ export const switchCases: ComponentCases = {
     },
     {
       name: "disabled switch",
-      props: { disabled: true },
+      props: { label: "Wi-Fi", disabled: true },
       query: { role: "switch" },
       expected: { attributes: { "data-disabled": "" } },
     },

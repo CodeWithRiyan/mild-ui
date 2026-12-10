@@ -1,0 +1,100 @@
+{
+  "component": {
+    "segmented-control": {
+      "$description": "SegmentedControl (.mild-segmented-control): background is the bar, item the segments.",
+      "background": {
+        "$type": "color",
+        "$value": "{muted}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "item": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "hover": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{foreground}"
+          }
+        },
+        "checked": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{foreground}"
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{background}"
+          }
+        },
+        "radius": {
+          "$value": "{radius.base}"
+        }
+      },
+      "space-7": {
+        "$value": "{space.7}"
+      },
+      "space-2-5": {
+        "$value": "{space.2-5}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "shadow-sm": {
+        "$value": "{shadow.sm}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "transition-shadow": {
+        "$value": "{transition.shadow}"
+      },
+      "duration-150": {
+        "$value": "{duration.150}"
+      },
+      "duration-75": {
+        "$value": "{duration.75}"
+      }
+    }
+  }
+}

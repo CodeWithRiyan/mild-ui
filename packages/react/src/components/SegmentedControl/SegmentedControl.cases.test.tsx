@@ -1,8 +1,7 @@
-import * as React from "react";
+// SegmentedControl/SegmentedControl.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { segmentedControlCases } from "@mild-ui/test-cases/segmented-control";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { SegmentedControl, type SegmentedControlProps } from "./SegmentedControl";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(segmentedControlCases, (c) => (
-  <SegmentedControl {...(c.props as SegmentedControlProps)} />
-));
+runComponentCases(segmentedControlCases, rendererFor(segmentedControlCases));

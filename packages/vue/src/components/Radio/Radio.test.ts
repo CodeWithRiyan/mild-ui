@@ -2,7 +2,8 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { radioCases } from "@mild-ui/test-cases/radio";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Radio, RadioGroup, RadioGroupItem, useRadioGroup } from "./index";
@@ -17,7 +18,7 @@ function tabIndexes(): string[] {
   return screen.getAllByRole("radio").map((radio) => radio.getAttribute("tabindex") ?? "");
 }
 
-runComponentCases(radioCases, (c) => h(Radio, caseProps(c)));
+runComponentCases(radioCases, rendererFor(radioCases));
 
 describe("Radio (driven by @mild-ui/primitives/radio-group)", () => {
   it("renders a radiogroup whose checked radio is the single tab stop", () => {

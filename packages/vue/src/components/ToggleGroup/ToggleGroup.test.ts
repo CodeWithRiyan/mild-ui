@@ -2,18 +2,13 @@ import { defineComponent, h, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { toggleGroupCases } from "@mild-ui/test-cases/toggle-group";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { ToggleGroup, ToggleGroupItem } from "./index";
 
-runComponentCases(toggleGroupCases, (c) =>
-  h(ToggleGroup, caseProps(c), () => [
-    h(ToggleGroupItem, { value: "left" }, () => "left"),
-    h(ToggleGroupItem, { value: "center" }, () => "center"),
-    h(ToggleGroupItem, { value: "right", disabled: true }, () => "right"),
-  ]),
-);
+runComponentCases(toggleGroupCases, rendererFor(toggleGroupCases));
 
 function renderGroup(props: Record<string, unknown> = {}) {
   return render(

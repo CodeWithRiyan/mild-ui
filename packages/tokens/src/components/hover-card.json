@@ -1,0 +1,62 @@
+{
+  "component": {
+    "hover-card": {
+      "$description": "HoverCard (.mild-hover-card): a preview panel shown while a link is hovered or focused. offset is the gap to the trigger (read by the positioner).",
+      "background": {
+        "$type": "color",
+        "$value": "{popover}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{popover-foreground}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "radius": {
+        "$value": "{radius.lg}"
+      },
+      "arrow": {
+        "background": {
+          "$type": "color",
+          "$value": "{popover}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        }
+      },
+      "offset": {
+        "$value": "{space.2}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "shadow-lg": {
+        "$value": "{shadow.lg}"
+      },
+      "duration-150": {
+        "$value": "{duration.150}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      }
+    }
+  }
+}

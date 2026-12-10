@@ -1,0 +1,63 @@
+{
+  "component": {
+    "input-group": {
+      "$description": "InputGroup (.mild-input-group): addons outside the field and elements overlaid inside it. The group's own --mild-input-group-height/-inset/-font-size/-padding properties are set per size from these.",
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "addon": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{input}"
+        }
+      },
+      "element": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "space-2-5": {
+        "$value": "{space.2-5}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      }
+    }
+  }
+}

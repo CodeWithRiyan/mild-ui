@@ -2,17 +2,13 @@ import { defineComponent, h, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { collapsibleCases } from "@mild-ui/test-cases/collapsible";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./index";
 
-runComponentCases(collapsibleCases, (c) =>
-  h(Collapsible, caseProps(c), () => [
-    h(CollapsibleTrigger, () => "Details"),
-    h(CollapsibleContent, () => "More"),
-  ]),
-);
+runComponentCases(collapsibleCases, rendererFor(collapsibleCases));
 
 function renderCollapsible(
   props: Record<string, unknown> = {},

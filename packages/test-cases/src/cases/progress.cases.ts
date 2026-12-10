@@ -23,7 +23,7 @@ export const progressCases: ComponentCases = {
     },
     {
       name: "indeterminate bar is busy and has no current value",
-      props: { indeterminate: true },
+      props: { label: "Upload", indeterminate: true },
       query: { role: "progressbar" },
       expected: {
         classes: ["mild-progress--indeterminate"],
@@ -33,7 +33,15 @@ export const progressCases: ComponentCases = {
     },
     {
       name: "size, color scheme, stripes and a custom range",
-      props: { value: 3, min: 0, max: 4, size: "lg", colorScheme: "success", striped: true },
+      props: {
+        label: "Upload",
+        value: 3,
+        min: 0,
+        max: 4,
+        size: "lg",
+        colorScheme: "success",
+        striped: true,
+      },
       query: { role: "progressbar" },
       expected: {
         classes: ["mild-progress--lg", "mild-progress--success", "mild-progress--striped"],
@@ -42,7 +50,7 @@ export const progressCases: ComponentCases = {
     },
     {
       name: "custom className is merged",
-      props: { value: 10, className: "custom-progress" },
+      props: { label: "Upload", value: 10, className: "custom-progress" },
       query: { role: "progressbar" },
       expected: { classes: ["mild-progress", "custom-progress"] },
     },

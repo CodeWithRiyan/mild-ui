@@ -1,0 +1,45 @@
+{
+  "component": {
+    "tooltip": {
+      "$description": "Tooltip (.mild-tooltip): inverted, foreground on background. The component's own --mild-tooltip-offset is set from space-2.",
+      "background": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "space-2-5": {
+        "$value": "{space.2-5}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "shadow-md": {
+        "$value": "{shadow.md}"
+      },
+      "duration-150": {
+        "$value": "{duration.150}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      }
+    }
+  }
+}

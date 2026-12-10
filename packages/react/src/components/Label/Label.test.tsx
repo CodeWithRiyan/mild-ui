@@ -72,3 +72,22 @@ describe("Label", () => {
     expect(clicks).toBe(1);
   });
 });
+
+describe("Label on other custom controls", () => {
+  it("focuses a custom control it does not activate (no checkbox, radio or switch role)", () => {
+    render(
+      <>
+        <Label htmlFor="combo">Country</Label>
+        <div id="combo" role="combobox" tabIndex={0} aria-expanded="false" aria-controls="x" />
+      </>,
+    );
+    const combo = screen.getByRole("combobox");
+    let clicked = false;
+    combo.addEventListener("click", () => {
+      clicked = true;
+    });
+    fireEvent.click(screen.getByText("Country"));
+    expect(document.activeElement).toBe(combo);
+    expect(clicked).toBe(false);
+  });
+});

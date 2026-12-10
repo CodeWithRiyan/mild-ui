@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { Badge, Tag } from "@mild-ui/vue";
-import { ref } from "vue";
+import { Badge } from "@mild-ui/vue";
 
 const meta: Meta<typeof Badge> = {
   title: "Data Display/Badge",
@@ -11,7 +10,7 @@ const meta: Meta<typeof Badge> = {
     docs: {
       description: {
         component:
-          "Small inline status label (`Badge`, static text) and a removable label (`Tag`, whose close button is a real button named after the label).",
+          "Small inline status label (static text). For a removable label use `Tag` (Data Display/Tag).",
       },
     },
   },
@@ -50,25 +49,6 @@ export const Variants: Story = {
         <Badge variant="outline" color-scheme="warning" pill>Beta</Badge>
         <Badge variant="solid" color-scheme="danger" size="sm">3</Badge>
         <Badge color-scheme="info" size="lg">Info</Badge>
-      </div>
-    `,
-  }),
-};
-
-export const Tags: Story = {
-  name: "Tag",
-  render: () => ({
-    components: { Tag },
-    setup() {
-      const tags = ref(["Design", "Engineering", "Research"]);
-      const remove = (tag: string) => (tags.value = tags.value.filter((t) => t !== tag));
-      return { tags, remove };
-    },
-    template: `
-      <div class="flex flex-wrap gap-2">
-        <Tag v-for="tag in tags" :key="tag" closable color-scheme="primary" @close="remove(tag)">{{ tag }}</Tag>
-        <Tag variant="solid" pill>Static</Tag>
-        <Tag closable disabled>Disabled</Tag>
       </div>
     `,
   }),

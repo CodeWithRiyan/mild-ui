@@ -96,6 +96,9 @@ export function useMachine<
     if (element.current) {
       instance.current?.destroy();
       build(element.current);
+      // The new instance starts from its defaults: push the current state into it now rather
+      // than on the next render.
+      if (instance.current) latest.current.sync?.(instance.current, latest.current.options);
     }
   }, deps);
 

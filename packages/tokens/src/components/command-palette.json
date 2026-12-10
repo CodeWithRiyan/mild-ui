@@ -1,0 +1,124 @@
+{
+  "component": {
+    "command-palette": {
+      "$description": "CommandPalette (.mild-command-palette): a dialog panel with a search field and the list of commands. option is a command (active: the one the keyboard is on), group.label a group's heading, shortcut the key hint, empty the no-results message.",
+      "background": {
+        "$type": "color",
+        "$value": "{popover}"
+      },
+      "content": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{popover-foreground}"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "radius": {
+        "$value": "{radius.lg}"
+      },
+      "search": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{muted-foreground}"
+      },
+      "option": {
+        "radius": {
+          "$value": "{radius.md}"
+        },
+        "active": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{accent-foreground}"
+          }
+        },
+        "disabled": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{muted-foreground}"
+          }
+        }
+      },
+      "group": {
+        "label": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{muted-foreground}"
+          }
+        }
+      },
+      "shortcut": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        }
+      },
+      "empty": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "space-16": {
+        "$value": "{space.16}"
+      },
+      "space-96": {
+        "$value": "{space.96}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "shadow-2xl": {
+        "$value": "{shadow.2xl}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { ButtonGroup, CloseButton, IconButton } from "@mild-ui/react";
+import { ButtonGroup, IconButton } from "@mild-ui/react";
 import { Bold, Italic, Search, Underline } from "lucide-react";
 
 const meta = {
@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A square button that shows one glyph (`icon`). `label` is its accessible name (there is no visible text), applied as `aria-label`; the glyph itself is hidden from assistive technology. `CloseButton` is a ghost IconButton with an X.",
+          "A square button that shows one glyph (`icon`). `label` is its accessible name (there is no visible text), applied as `aria-label`; the glyph itself is hidden from assistive technology. `CloseButton` (Components/CloseButton) is a ghost IconButton with an X.",
       },
     },
   },
@@ -45,17 +45,6 @@ export const Variants = {
       <IconButton label="Search" variant="ghost" round icon={<Search size={16} />} />
       <IconButton label="Search" size="sm" icon={<Search size={14} />} />
       <IconButton label="Search" size="lg" loading icon={<Search size={20} />} />
-    </div>
-  ),
-} satisfies Story;
-
-export const Close = {
-  name: "CloseButton",
-  render: () => (
-    <div className="flex items-center gap-3">
-      <CloseButton />
-      <CloseButton size="sm" label="Dismiss notification" />
-      <CloseButton variant="outline" round />
     </div>
   ),
 } satisfies Story;

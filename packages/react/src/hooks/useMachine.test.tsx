@@ -134,3 +134,35 @@ describe("useMachine", () => {
     expect(created[before].destroy).not.toHaveBeenCalled();
   });
 });
+
+describe("useMachine edge cases", () => {
+  it("skips the sync when a callback fires after the instance is gone", () => {
+    created.length = 0;
+    const sync = vi.fn();
+    const onPing = vi.fn();
+    function Synced() {
+      const { ref } = useMachine(createFake, { label: "a", onPing }, sync);
+      return <div ref={ref} />;
+    }
+    const { unmount } = render(<Synced />);
+    const [instance] = created;
+    sync.mockClear();
+    unmount();
+
+    instance.ping("late");
+    expect(onPing).toHaveBeenCalledWith("late");
+    expect(sync).not.toHaveBeenCalled();
+  });
+
+  it("does not recreate on a deps change while no element is attached", () => {
+    created.length = 0;
+    function Maybe({ show, dep }: { show: boolean; dep: number }) {
+      const { ref } = useMachine(createFake, { label: "a" }, undefined, [dep]);
+      return show ? <div ref={ref} /> : null;
+    }
+    const { rerender } = render(<Maybe show dep={1} />);
+    rerender(<Maybe show={false} dep={2} />);
+    expect(created).toHaveLength(1);
+    expect(created[0].destroy).toHaveBeenCalledTimes(1);
+  });
+});

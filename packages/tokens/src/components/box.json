@@ -1,0 +1,7 @@
+{
+  "component": {
+    "box": {
+      "$description": "Box (.mild-box) is layout only and paints no surface, so it has no tokens; its style props write utility values inline."
+    }
+  }
+}

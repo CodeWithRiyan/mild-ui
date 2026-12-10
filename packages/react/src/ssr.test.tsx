@@ -138,6 +138,123 @@ const catalogue: Record<string, React.ReactElement> = {
       </UI.AlertDialogContent>
     </UI.AlertDialog>
   ),
+  Slider: <UI.Slider aria-label="Volume" defaultValue={30} showValue name="volume" />,
+  RangeSlider: <UI.RangeSlider aria-label="Price" defaultValue={[20, 80]} />,
+  Rating: <UI.Rating defaultValue={3} />,
+  NumberInput: (
+    <UI.NumberInput aria-label="Amount" defaultValue={1500} locale="id-ID" name="amount" />
+  ),
+  PinInput: <UI.PinInput defaultValue="12" name="code" />,
+  Calendar: <UI.Calendar defaultValue="2025-01-15" locale="en-US" />,
+  DatePicker: (
+    <UI.DatePicker aria-label="Due" defaultValue="2025-01-15" locale="en-US" name="due" />
+  ),
+  DateRangePicker: (
+    <UI.DateRangePicker
+      aria-label="Stay"
+      defaultValue={{ start: "2025-03-03", end: "2025-03-08" }}
+      locale="en-US"
+      name="stay"
+    />
+  ),
+  TimePicker: <UI.TimePicker defaultValue="09:30" name="at" />,
+  Combobox: (
+    <UI.Combobox
+      aria-label="Fruit"
+      options={[
+        { value: "apple", label: "Apple", group: "Fruit" },
+        { value: "carrot", label: "Carrot" },
+      ]}
+      defaultValue="apple"
+      name="fruit"
+    />
+  ),
+  MultiSelect: (
+    <UI.MultiSelect
+      aria-label="Fruits"
+      options={[{ value: "apple", label: "Apple" }]}
+      defaultValue={["apple"]}
+      name="fruits"
+    />
+  ),
+  TagsInput: <UI.TagsInput aria-label="Skills" defaultValue={["react"]} name="skills" />,
+  // Open: a dialog, so nothing on the server; it mounts once hydrated.
+  CommandPalette: <UI.CommandPalette items={[{ value: "home", label: "Go home" }]} defaultOpen />,
+  Drawer: (
+    <UI.Drawer open onOpenChange={() => {}}>
+      <UI.DrawerContent>
+        <UI.DialogTitle>drawer</UI.DialogTitle>
+      </UI.DrawerContent>
+    </UI.Drawer>
+  ),
+  CopyButton: <UI.CopyButton value="npm i @mild-ui/react" />,
+  ColorPicker: <UI.ColorPicker defaultValue="#3366cc" name="color" />,
+  FileUpload: <UI.FileUpload accept=".pdf" maxSize={1024} progress={{}} />,
+  DateTimePicker: (
+    <UI.DateTimePicker
+      defaultValue={new Date("2025-01-15T02:30:00.000Z")}
+      timeZone="Asia/Jakarta"
+      locale="en-US"
+      name="starts"
+    />
+  ),
+  Portal: (
+    <UI.Portal>
+      <span data-portal-content="">portal</span>
+    </UI.Portal>
+  ),
+  Popover: (
+    <UI.Popover>
+      <UI.PopoverTrigger>
+        <UI.Button>Filters</UI.Button>
+      </UI.PopoverTrigger>
+      <UI.PopoverContent arrow>
+        <UI.PopoverClose>
+          <UI.Button>Done</UI.Button>
+        </UI.PopoverClose>
+      </UI.PopoverContent>
+    </UI.Popover>
+  ),
+  HoverCard: (
+    <UI.HoverCard>
+      <UI.HoverCardTrigger>
+        <a href="/people/ada">@ada</a>
+      </UI.HoverCardTrigger>
+      <UI.HoverCardContent>Ada Lovelace</UI.HoverCardContent>
+    </UI.HoverCard>
+  ),
+  Menu: (
+    <UI.Menu>
+      <UI.MenuTrigger>
+        <UI.Button>Actions</UI.Button>
+      </UI.MenuTrigger>
+      <UI.MenuContent>
+        <UI.MenuLabel>File</UI.MenuLabel>
+        <UI.MenuItem shortcut="F2">Rename</UI.MenuItem>
+        <UI.MenuSub>
+          <UI.MenuSubTrigger>Share</UI.MenuSubTrigger>
+          <UI.MenuSubContent>
+            <UI.MenuItem>Email</UI.MenuItem>
+          </UI.MenuSubContent>
+        </UI.MenuSub>
+        <UI.MenuSeparator />
+        <UI.MenuGroup label="View">
+          <UI.MenuCheckboxItem defaultChecked>Grid</UI.MenuCheckboxItem>
+        </UI.MenuGroup>
+        <UI.MenuRadioGroup defaultValue="a">
+          <UI.MenuRadioItem value="a">A</UI.MenuRadioItem>
+        </UI.MenuRadioGroup>
+      </UI.MenuContent>
+    </UI.Menu>
+  ),
+  ContextMenu: (
+    <UI.ContextMenu>
+      <UI.ContextMenuTrigger>area</UI.ContextMenuTrigger>
+      <UI.ContextMenuContent aria-label="Actions">
+        <UI.MenuItem>Rename</UI.MenuItem>
+      </UI.ContextMenuContent>
+    </UI.ContextMenu>
+  ),
   Tooltip: (
     <UI.Tooltip label="tip">
       <button type="button">b</button>
@@ -227,7 +344,7 @@ const componentNames = Object.keys(UI).filter(
     !name.startsWith("Theme") &&
     !name.startsWith("ColorMode") &&
     // Compound parts are exercised through their root.
-    !/^(Dialog|AlertDialog|Tabs|Accordion|Collapsible|Card|Form|Select|Radio|Input|Toggle|Breadcrumb|Nav|List|Grid|Skeleton|Stat|Tag|Toast|Avatar|Table)[A-Z]/.test(
+    !/^(Dialog|AlertDialog|Drawer|Popover|HoverCard|Menu|ContextMenu|Tabs|Accordion|Collapsible|Card|Form|Select|Radio|Input|Toggle|Breadcrumb|Nav|List|Grid|Skeleton|Stat|Tag|Toast|Avatar|Table)[A-Z]/.test(
       name,
     ) &&
     ![
@@ -243,7 +360,14 @@ const componentNames = Object.keys(UI).filter(
     ].includes(name),
 );
 
-const PORTAL_ONLY = new Set(["Dialog", "AlertDialog"]);
+/** Portal-based components, and what they mount in the body once hydrated. */
+const PORTAL_ONLY: Record<string, string> = {
+  Dialog: "[role='dialog']",
+  Drawer: ".mild-drawer",
+  CommandPalette: ".mild-command-palette",
+  AlertDialog: "[role='alertdialog']",
+  Portal: "[data-portal-content]",
+};
 
 let container: HTMLDivElement;
 let root: Root | null = null;
@@ -309,11 +433,12 @@ describe("server rendering and hydration", () => {
     (name, element) => {
       const html = serverRenderAndHydrate(element);
       // Portal-based components render nothing on the server and mount once hydrated.
-      if (PORTAL_ONLY.has(name)) {
+      if (name in PORTAL_ONLY) {
         expect(html).toBe("");
-        expect(
-          document.body.querySelector("[role='dialog'], [role='alertdialog']"),
-        ).toBeInTheDocument();
+        const mounted = document.body.querySelector(PORTAL_ONLY[name]);
+        expect(mounted).toBeInTheDocument();
+        // In the body, not in the hydrated container.
+        expect(container.contains(mounted)).toBe(false);
       } else {
         expect(html.length, `${name} rendered nothing`).toBeGreaterThan(0);
       }
@@ -355,6 +480,90 @@ describe("server rendering and hydration", () => {
     );
     expect(html).not.toContain('role="dialog"');
     expect(errors).toEqual([]);
+  });
+
+  it("popovers, hover cards and menus render their trigger on the server and mount after hydration", () => {
+    const html = serverRenderAndHydrate(
+      <>
+        <UI.Popover defaultOpen>
+          <UI.PopoverTrigger>
+            <UI.Button>Filters</UI.Button>
+          </UI.PopoverTrigger>
+          <UI.PopoverContent>Filter panel</UI.PopoverContent>
+        </UI.Popover>
+        <UI.Menu>
+          <UI.MenuTrigger>
+            <UI.Button>Actions</UI.Button>
+          </UI.MenuTrigger>
+          <UI.MenuContent>
+            <UI.MenuItem>Rename</UI.MenuItem>
+          </UI.MenuContent>
+        </UI.Menu>
+      </>,
+    );
+    expect(html).toContain('aria-haspopup="dialog"');
+    expect(html).toContain('aria-expanded="true"');
+    expect(html).toContain('aria-haspopup="menu"');
+    expect(html).not.toContain("Filter panel");
+    expect(html).not.toContain('role="menu"');
+    expect(errors).toEqual([]);
+    expect(warnings).toEqual([]);
+    expect(document.body.querySelector("[role='dialog']")).toHaveTextContent("Filter panel");
+    expect(document.body.querySelector("[role='menu']")).toHaveAttribute("hidden");
+  });
+
+  it("value inputs render their state on the server: positions, the locale's text, the code", () => {
+    const html = serverRenderAndHydrate(
+      <>
+        <UI.Slider aria-label="Volume" defaultValue={30} />
+        <UI.NumberInput aria-label="Amount" defaultValue={1500} locale="id-ID" />
+        <UI.PinInput defaultValue="12" />
+        <UI.Rating defaultValue={2} readOnly />
+      </>,
+    );
+    expect(html).toContain('aria-valuenow="30"');
+    expect(html).toContain("--mild-slider-thumb-position:30%");
+    expect(html).toContain('value="1.500"');
+    expect(html).toContain('autoComplete="one-time-code"');
+    expect(html).toContain('aria-label="Rated 2 out of 5"');
+    expect(errors).toEqual([]);
+    expect(warnings).toEqual([]);
+  });
+
+  it("date components read no zone while hydrating: today and the runtime's zone come after", () => {
+    const runtime = new Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const html = serverRenderAndHydrate(
+      <>
+        <UI.Calendar locale="en-US" />
+        <UI.DateTimePicker locale="en-US" />
+      </>,
+    );
+    expect(html).not.toContain("aria-current");
+    expect(html).toContain("UTC (GMT)");
+    expect(errors).toEqual([]);
+    expect(warnings).toEqual([]);
+    expect(container.querySelector('[aria-current="date"]')).toBeInTheDocument();
+    expect(container.querySelector(".mild-date-time-picker__zone")?.textContent).toContain(runtime);
+  });
+
+  it("a Portal renders nothing on the server, unless disabled (then its children in place)", () => {
+    const html = serverRenderAndHydrate(
+      <>
+        <UI.Portal>
+          <span data-moved="">moved</span>
+        </UI.Portal>
+        <UI.Portal disabled>
+          <span data-in-place="">in place</span>
+        </UI.Portal>
+      </>,
+    );
+    expect(html).not.toContain("moved");
+    expect(html).toContain("in place");
+    expect(errors).toEqual([]);
+    expect(warnings).toEqual([]);
+    expect(container.querySelector("[data-in-place]")).toBeInTheDocument();
+    const moved = document.body.querySelector("[data-moved]");
+    expect(moved?.parentElement).toBe(document.body);
   });
 
   it("the theme provider renders the default mode on the server even when a mode is stored", () => {
