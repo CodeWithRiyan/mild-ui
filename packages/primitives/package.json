@@ -1,6 +1,6 @@
 {
   "name": "@mild-ui/primitives",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Framework-agnostic, accessible UI primitives for mild-ui: checkbox, radio group, switch, listbox, toggle group, tabs, accordion, dialog, tooltip, popover, hover card, menu, slider, number input, PIN input, calendar, time field, combobox, tags input, color picker, file upload, clipboard, hotkey, toast timer and field, plus the overlay stack, a positioner and cached Intl formatters",
   "keywords": [
     "accessibility",

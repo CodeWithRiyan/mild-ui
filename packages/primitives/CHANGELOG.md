@@ -1,5 +1,59 @@
 # @mild-ui/primitives
 
+## 1.3.0
+
+### Minor Changes
+
+- cd57177: Combobox, MultiSelect, TagsInput, CommandPalette, Drawer, CopyButton, ColorPicker and FileUpload; the TimePicker's list of hours and minutes, and its time range.
+
+  - `@mild-ui/primitives/combobox` (new): `createCombobox`, the WAI-ARIA combobox pattern with list autocomplete, built on `./listbox`: the input keeps focus and owns `aria-activedescendant`; Down Arrow opens the list (on the selected or the first option) and moves, Up Arrow opens on the last and moves back, Alt+Down Arrow opens, Enter picks, Escape closes and then clears, typing opens and filters (`matchesQuery`: every word, any case or accent, keywords); `allowCustomValue`, `autoHighlight`, `multiple` (toggles, `aria-multiselectable`, `onBackspaceEmpty`) and `inline` (always shown).
+  - `@mild-ui/primitives/listbox`: `focusElement` (another element keeps focus and owns `aria-activedescendant`), `keyboard: false`, `manageSelection: false`, and `move`, `first`, `last`, `setActiveValue`, `selectActive`; hidden options are skipped, an option that becomes disabled stops being active, the active option is scrolled into view (`data-active` marks it).
+  - New primitives: `tags-input` (`createTagsInput`, `mergeTags`, `splitTags`), `color-picker` (`createColorArea`, a 2D slider, and hex / RGB / HSV conversions), `file-upload` (`validateFiles` with messages, `createDropZone`, `createFileList` with Delete / Backspace and focus moved on), `clipboard` (`copyText`, `createCopyButton`, `ClipboardError` with "unavailable" / "blocked") and `hotkey` (`createHotkey` for Ctrl+K / ⌘K).
+  - `@mild-ui/primitives/time-field`: `min` and `max` times; the minute is pulled into the range of the hour, and locked (`aria-readonly`) when only one is possible; `settleTime`, `timeRanges`, `isTimeInRange`.
+  - `TimePicker` (React and Vue): a button opens the hours and the minutes as two listboxes in a popover (an hour, then a minute). **The time now runs from 00:00 to 12:00 by default** (`min`, `max`): the hours go to 12 and at 12 the minute is 00 and cannot change, so 12:59 cannot be picked. Pass `max="23:59"` for the whole day, as before (`minTime` / `maxTime` on `DateTimePicker`). A value outside the range is shown and marked invalid.
+  - `Combobox`, `MultiSelect`, `TagsInput`, `CommandPalette`, `Drawer` (+ `DrawerContent`), `CopyButton`, `ColorPicker` and `FileUpload` in React and Vue, with shared DOM cases and keyboard contracts.
+  - `@mild-ui/core`: `_combobox.scss`, `_multi-select.scss`, `_tags-input.scss`, `_command-palette.scss`, `_drawer.scss`, `_copy-button.scss`, `_color-picker.scss` and `_file-upload.scss`, each reading only its own tokens; the time picker's list.
+  - `@mild-ui/tokens`: `--mild-combobox-*`, `--mild-multi-select-*`, `--mild-tags-input-*`, `--mild-command-palette-*`, `--mild-drawer-*`, `--mild-copy-button-*`, `--mild-color-picker-*`, `--mild-file-upload-*`, and the time picker's list.
+
+- cd57177: Calendar, DatePicker, DateRangePicker, TimePicker and DateTimePicker.
+
+  - `@mild-ui/primitives/calendar` (new): plain dates (`{ year, month, day }`) counted in integer days since 1970, so no date math depends on the runtime's time zone (`addDays`, `addMonths`, `compareDates`, `dayOfWeek`, `monthGrid` with Monday-first weeks, `toISODate` / `parseISODate`, `clampDate`, `isDateUnavailable`); names and parsing in the locale through `./intl` (`monthLabel`, `weekdayNames`, `formatPlainDate`, `datePlaceholder`, `parsePlainDate` in the locale's field order with any separators); IANA time zones (`todayIn`, `zonedDateTime`, `toInstant` with daylight-saving gaps moved forward and overlaps taking the earlier instant, `timeZoneOffsetLabel`); and `createCalendar`, the keyboard of the WAI-ARIA date picker grid (roving tab stop, arrows, PageUp / PageDown with Shift for years, Home / End, Enter / Space, min / max and disabled days).
+  - `@mild-ui/primitives/time-field` (new): `createTimeField`, an hour and a minute spinbutton, 24-hour: arrows wrap (`minuteStep`), PageUp / PageDown, Home / End, typed digits move on to the next segment, Backspace empties; `parseTime` / `formatTime`.
+  - `Calendar`, `DatePicker` (a field typed in the locale's order plus a calendar in a dialog), `DateRangePicker`, `TimePicker` and `DateTimePicker` (an instant shown on the clock of `timeZone`, with the zone's name) in React and Vue (`onValueChange` in React, `v-model` in Vue). Dates are ISO strings, times "HH:mm", the DateTimePicker's value a `Date`. Nothing reads the runtime's time zone while server-rendering or hydrating (UTC until then), so the server and the browser agree in every zone.
+  - `@mild-ui/core`: `_calendar.scss`, `_date-picker.scss`, `_date-range-picker.scss`, `_time-picker.scss` and `_date-time-picker.scss`, each reading only its own tokens.
+  - `@mild-ui/tokens`: `--mild-calendar-*`, `--mild-date-picker-*`, `--mild-date-range-picker-*`, `--mild-time-picker-*` and `--mild-date-time-picker-*`.
+  - `pnpm test:timezones` runs the date and time tests in eleven time zones (UTC+14 to UTC-11, half- and quarter-hour offsets, daylight saving, and Indonesia's WIB, WITA and WIT); `e2e/interactions/dates.spec.ts` does the same in a browser.
+
+- cd57177: Overlay stack, positioner, Intl helpers and `Portal`.
+
+  - `@mild-ui/primitives/overlay-stack` (new): the open overlays in the order they opened. Escape and outside clicks go to the top overlay only, the page scroll lock is counted across overlays, and each overlay returns focus to its trigger when it closes. Shared through `globalThis`, so two copies of the package still share one stack. Elements marked `data-mild-overlay-branch` (the toast region) never count as outside.
+  - `@mild-ui/primitives/positioner` (new): `computePosition` places a floating element on a side and alignment of a reference, flips it when it does not fit, shifts it inside the viewport and returns the arrow offset (pure geometry, no DOM); `placeElement` and `autoPlace` measure and write it.
+  - `@mild-ui/primitives/intl` (new): cached `Intl` formatters: `formatNumber`, `formatCurrency`, `formatDate` (with a required IANA `timeZone`), `parseNumber`, plus `getNumberFormat` / `getDateTimeFormat`.
+  - `createDialog` joins the overlay stack (new option `closeOnOutsideClick`); `createTooltip` joins it while open (Escape and outside clicks hide it) and places the tooltip with the positioner (new options `placement`, `offset`, `padding`, `arrow`, `position`; new methods `update` and `setPlacement`). `dialog` and `tooltip` now import these two modules; every other primitive is still a single module.
+  - `Portal` (new, React and Vue): React renders its children into `document.body` (or `container`) with `createPortal`; Vue teleports its content (`to`, default `"body"`) behind a mounted guard. Both render nothing on the server and mount the content once hydrated; `disabled` renders it in place.
+  - `Dialog`, `AlertDialog` and `Tooltip` (React and Vue) use the overlay stack: nested overlays close one at a time from the top with Escape (a tooltip inside a dialog first, then the dialog), and an overlay click closes the topmost dialog only. Dialogs render through `Portal`. `Tooltip` flips to the other side when there is no room and stays inside the viewport.
+  - `@mild-ui/core`: a tooltip placed by the positioner (`[data-side]`) drops the CSS placement offsets.
+
+- cd57177: Popover, HoverCard, Menu and ContextMenu.
+
+  - `@mild-ui/primitives/popover` (new): `createPopover`, a non-modal dialog anchored to its trigger (`aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`): focus moves in, Escape and outside clicks close it (through the overlay stack), optional focus trap, focus back to the trigger.
+  - `@mild-ui/primitives/hover-card` (new): `createHoverCard`, a supplementary preview that opens after 700 ms of hover or on focus and closes 300 ms after the pointer leaves. It adds no ARIA relation to its trigger: it must never hold the only copy of important content.
+  - `@mild-ui/primitives/menu` (new): `createMenu`, the WAI-ARIA menu button and menu patterns: ArrowUp / ArrowDown (wrapping), Home / End, typeahead, Enter and Space (Space keeps checkbox and radio items open), submenus with ArrowRight / ArrowLeft, Escape, Tab; checkbox and radio items; disabled items stay focusable; a context-menu mode that opens at the pointer (`contextTarget`, `openAt`) or at the focused element with the menu key / Shift+F10.
+  - `@mild-ui/primitives/positioner`: `placeElement` also takes a rectangle (a pointer position); new `watchMoves` (follows layout shifts, once per animation frame) and `cssLength`. The tooltip, popover, hover card and menu follow their trigger through layout shifts.
+  - `@mild-ui/primitives/overlay-stack`: `containsAbove`; a dialog's focus trap now lets focus into an overlay opened above it (a popover or a menu opened from the dialog).
+  - `Popover`, `HoverCard`, `Menu` (with `MenuItem`, `MenuCheckboxItem`, `MenuRadioGroup` / `MenuRadioItem`, `MenuGroup`, `MenuLabel`, `MenuSeparator`, `MenuSub` / `MenuSubTrigger` / `MenuSubContent`) and `ContextMenu` in React and Vue. `onOpenChange` in React is `update:open` (`v-model:open`) in Vue; their content renders through `Portal`.
+  - `@mild-ui/core`: `_popover.scss`, `_hover-card.scss`, `_menu.scss` and `_context-menu.scss`, each reading only its own tokens.
+  - `@mild-ui/tokens`: `--mild-popover-*`, `--mild-hover-card-*`, `--mild-menu-*` and `--mild-context-menu-*` component tokens.
+
+- cd57177: Slider, RangeSlider, Rating, NumberInput and PinInput.
+
+  - `@mild-ui/primitives/slider` (new): `createSlider`, one or more thumbs (`role="slider"` with `aria-valuenow` / `aria-valuetext` / `aria-valuemin` / `aria-valuemax`); `min`, `max` and `step` with clamping and snapping (`snapToStep`, `percentOf`, `valueAtRatio`); arrows move one step, PageUp / PageDown ten (`largeStep`), Home / End to the ends; pressing and dragging the track. With two thumbs each is bounded by the other (they never cross; `minStepsBetween`).
+  - `@mild-ui/primitives/number-input` (new): `createNumberInput`, a `role="spinbutton"` text field: ArrowUp / ArrowDown one step, PageUp / PageDown ten, Home / End to min / max, increase and decrease buttons; the text is parsed and formatted in the locale with `./intl` ("1.500" is fifteen hundred in id-ID), with currency and percent formats read back.
+  - `@mild-ui/primitives/pin-input` (new): `createPinInput`, one box per character: typing moves forward, Backspace on an empty box moves back and clears it, paste (and an autofilled code) spreads the characters, `autocomplete="one-time-code"` and `inputmode="numeric"`, `onComplete`.
+  - `Slider`, `RangeSlider`, `Rating` (a radio group of stars, or `readOnly` an image of the value), `NumberInput` and `PinInput` in React and Vue (`onValueChange` in React, `v-model` in Vue).
+  - `@mild-ui/core`: `_slider.scss`, `_range-slider.scss`, `_rating.scss`, `_number-input.scss` and `_pin-input.scss`, each reading only its own tokens.
+  - `@mild-ui/tokens`: `--mild-slider-*`, `--mild-range-slider-*`, `--mild-rating-*`, `--mild-number-input-*` and `--mild-pin-input-*`.
+
 ## 1.2.0
 
 ## 1.1.0
