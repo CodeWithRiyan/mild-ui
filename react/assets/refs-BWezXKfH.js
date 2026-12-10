@@ -1,0 +1,1 @@
+import{r}from"./index-B0WjJBI_.js";function i(t,n=r.version){return Number(n.split(".")[0])>=19?t.props.ref??null:t.ref??null}function o(t,n){typeof t=="function"?t(n):t&&(t.current=n)}export{o as a,i as g};

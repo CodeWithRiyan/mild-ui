@@ -1,0 +1,1 @@
+import{r as t}from"./index-B0WjJBI_.js";function p(s,l,n){const[u,c]=t.useState(l),[a,i]=t.useReducer(e=>e+1,0),r=s!==void 0,d=r?s:u,o=t.useRef({isControlled:r,onChange:n});o.current={isControlled:r,onChange:n};const f=t.useCallback(e=>{o.current.isControlled?i():c(e),o.current.onChange?.(e)},[]);return[d,f,a]}export{p as u};

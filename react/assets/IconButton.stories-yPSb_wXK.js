@@ -1,0 +1,15 @@
+import{j as e}from"./jsx-runtime-DSvmvvsx.js";import{I as o}from"./IconButton-CSckWhDa.js";import{B as r,I as i}from"./italic-CgfXfMzu.js";import{U as l}from"./underline-LVO-LRdD.js";import{S as t}from"./search-BCaW7rQP.js";import{a as c}from"./Button-Dd0M_4nK.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./cn-BaF2GUMg.js";import"./createLucideIcon-DYphhiRx.js";import"./refs-BWezXKfH.js";const j={title:"Components/IconButton",component:o,tags:["autodocs"],parameters:{layout:"centered",docs:{description:{component:"A square button that shows one glyph (`icon`). `label` is its accessible name (there is no visible text), applied as `aria-label`; the glyph itself is hidden from assistive technology. `CloseButton` (Components/CloseButton) is a ghost IconButton with an X."}}},argTypes:{label:{control:"text"},variant:{control:"select",options:["primary","secondary","outline","ghost","link","destructive"]},size:{control:"select",options:["xs","sm","md","lg","xl"]},round:{control:"boolean"},disabled:{control:"boolean"},loading:{control:"boolean"},icon:{control:!1},onClick:{action:"click"}},args:{label:"Search",icon:e.jsx(t,{size:16})}},a={},s={render:()=>e.jsxs("div",{className:"flex items-center gap-3",children:[e.jsx(o,{label:"Search",icon:e.jsx(t,{size:16})}),e.jsx(o,{label:"Search",variant:"outline",icon:e.jsx(t,{size:16})}),e.jsx(o,{label:"Search",variant:"ghost",round:!0,icon:e.jsx(t,{size:16})}),e.jsx(o,{label:"Search",size:"sm",icon:e.jsx(t,{size:14})}),e.jsx(o,{label:"Search",size:"lg",loading:!0,icon:e.jsx(t,{size:20})})]})},n={render:()=>e.jsxs(c,{attached:!0,variant:"outline",size:"sm","aria-label":"Formatting",children:[e.jsx(o,{label:"Bold",icon:e.jsx(r,{size:14})}),e.jsx(o,{label:"Italic",icon:e.jsx(i,{size:14})}),e.jsx(o,{label:"Underline",icon:e.jsx(l,{size:14})})]})};a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:"{} satisfies Story",...a.parameters?.docs?.source}}};s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  render: () => <div className="flex items-center gap-3">
+      <IconButton label="Search" icon={<Search size={16} />} />
+      <IconButton label="Search" variant="outline" icon={<Search size={16} />} />
+      <IconButton label="Search" variant="ghost" round icon={<Search size={16} />} />
+      <IconButton label="Search" size="sm" icon={<Search size={14} />} />
+      <IconButton label="Search" size="lg" loading icon={<Search size={20} />} />
+    </div>
+} satisfies Story`,...s.parameters?.docs?.source}}};n.parameters={...n.parameters,docs:{...n.parameters?.docs,source:{originalSource:`{
+  render: () => <ButtonGroup attached variant="outline" size="sm" aria-label="Formatting">
+      <IconButton label="Bold" icon={<Bold size={14} />} />
+      <IconButton label="Italic" icon={<Italic size={14} />} />
+      <IconButton label="Underline" icon={<Underline size={14} />} />
+    </ButtonGroup>
+} satisfies Story`,...n.parameters?.docs?.source}}};const I=["Default","Variants","InAButtonGroup"];export{a as Default,n as InAButtonGroup,s as Variants,I as __namedExportsOrder,j as default};

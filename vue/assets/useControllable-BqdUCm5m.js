@@ -1,0 +1,1 @@
+import{c as n,r as u}from"./vue.esm-bundler-BK_0-O8C.js";function c(o,r,l){const t=u(r);return{value:n(()=>{const e=o();return e===void 0?t.value:e}),set:e=>{o()===void 0&&(t.value=e),l(e)}}}export{c as u};

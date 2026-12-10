@@ -1,0 +1,1 @@
+import{r as e}from"./index-B0WjJBI_.js";const f=()=>()=>{};function r(){return e.useSyncExternalStore(f,()=>!0,()=>!1)}function c(t,s){(typeof window>"u"?e.useEffect:e.useLayoutEffect)(t,s)}export{r as a,c as u};

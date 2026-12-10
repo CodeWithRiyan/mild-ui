@@ -1,0 +1,8 @@
+import{j as s}from"./jsx-runtime-DSvmvvsx.js";import{C as t}from"./CloseButton-CCQ0VFKO.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./icons-4NOrAozn.js";import"./IconButton-CSckWhDa.js";import"./Button-Dd0M_4nK.js";import"./cn-BaF2GUMg.js";import"./refs-BWezXKfH.js";const u={title:"Components/CloseButton",component:t,tags:["autodocs"],parameters:{layout:"centered",docs:{description:{component:'A ghost `IconButton` with an X glyph, for dismissing dialogs, alerts and toasts. Its accessible name defaults to "Close"; pass `label` to say what it closes.'}}},argTypes:{label:{control:"text"},variant:{control:"select",options:["primary","secondary","outline","ghost","link","destructive"]},size:{control:"select",options:["xs","sm","md","lg","xl"]},round:{control:"boolean"},disabled:{control:"boolean"},onClick:{action:"click"}},args:{}},o={},e={render:()=>s.jsxs("div",{className:"flex items-center gap-3",children:[s.jsx(t,{}),s.jsx(t,{size:"sm",label:"Dismiss notification"}),s.jsx(t,{variant:"outline",round:!0}),s.jsx(t,{disabled:!0})]})};o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:"{} satisfies Story",...o.parameters?.docs?.source}}};e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:`{
+  render: () => <div className="flex items-center gap-3">
+      <CloseButton />
+      <CloseButton size="sm" label="Dismiss notification" />
+      <CloseButton variant="outline" round />
+      <CloseButton disabled />
+    </div>
+} satisfies Story`,...e.parameters?.docs?.source}}};const x=["Default","Variants"];export{o as Default,e as Variants,x as __namedExportsOrder,u as default};
