@@ -64,8 +64,10 @@
     });
   }
 
-  var date = document.querySelector("[data-build-date]");
-  if (date && document.documentElement.dataset.buildDate) {
-    date.textContent = "on " + document.documentElement.dataset.buildDate;
+  // The deploy stamps data-build-date on <html> itself, so match only the footer's span:
+  // a bare [data-build-date] selector returns <html> and replaces the whole page.
+  var date = document.querySelector("span[data-build-date]");
+  if (date && root.dataset.buildDate) {
+    date.textContent = "on " + root.dataset.buildDate;
   }
 })();
