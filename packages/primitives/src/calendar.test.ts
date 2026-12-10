@@ -199,6 +199,8 @@ describe("time zones", () => {
     expect(timeZoneOffsetLabel("Asia/Jakarta", instant)).toBe("GMT+7");
     expect(timeZoneOffsetLabel("America/St_Johns", instant)).toBe("GMT-3:30");
     expect(timeZoneOffsetLabel("UTC", instant)).toBe("GMT");
+    // ICU 78 (Node 22.23+, 25) writes a zero offset as "GMT+0"; every zone at zero reads "GMT".
+    expect(timeZoneOffsetLabel("Europe/London", instant)).toBe("GMT");
     expect(timeZoneOffsetLabel("Europe/Paris")).toMatch(/^GMT\+[12]$/);
   });
 });

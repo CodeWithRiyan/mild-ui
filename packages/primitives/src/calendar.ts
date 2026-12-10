@@ -340,12 +340,17 @@ export function toInstant(date: PlainDate, time: PlainTime, timeZone: string): n
   return candidates.find((instant) => shown(instant) === wall) ?? Math.max(first, second);
 }
 
+/** Zero-offset labels some ICU versions write instead of "GMT". */
+const ZERO_OFFSET_LABELS: ReadonlySet<string> = new Set(["GMT+0", "GMT-0"]);
+
 /** "GMT+7", "GMT-3:30", "GMT" for an instant in `timeZone`. */
 export function timeZoneOffsetLabel(timeZone: string, instant: number = Date.now()): string {
   const part = getDateTimeFormat("en-US", { timeZone, timeZoneName: "shortOffset" })
     .formatToParts(instant)
     .find((entry) => entry.type === "timeZoneName");
-  return part?.value ?? "GMT";
+  const label = part?.value ?? "GMT";
+  // ICU 78 writes a zero offset as "GMT+0" where older ICU writes "GMT": keep one label everywhere.
+  return ZERO_OFFSET_LABELS.has(label) ? "GMT" : label;
 }
 
 // ---------------------------------------------------------------------------------------------
