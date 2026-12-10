@@ -1,0 +1,7 @@
+{
+  "component": {
+    "stack": {
+      "$description": "Stack (.mild-stack) is layout only and paints no surface, so it has no tokens."
+    }
+  }
+}

@@ -11,7 +11,8 @@ Pure CSS/SCSS design system with Tailwind-like utilities - framework agnostic, n
 - **Tailwind-like utilities** with `mild-` prefix (no conflicts!)
 - **Design tokens** as CSS custom properties
 - **Component styles** for React/Vue packages
-- **Dark/Light themes** with automatic switching
+- **Dark/Light themes** with automatic switching, and a **high-contrast** theme
+- **Component tokens**: every component reads only its own `--mild-<component>-*` custom properties
 - **Responsive design** with mobile-first approach
 - **No runtime dependencies** - pure CSS/SCSS only
 
@@ -119,6 +120,23 @@ Automatic dark mode support:
 <html data-theme="dark">
 ```
 
+### High contrast
+
+`<html data-theme="high-contrast">` switches to a black-on-white theme: pure black text and borders, a darker brand accent, and darker success, danger and warning shades. Every foreground/background pair of the semantic and component tokens is checked against WCAG AA (4.5:1) in this theme by `packages/react/src/theme-contrast.test.ts`. It is in the full stylesheet (and `@mild-ui/core/themes/high-contrast` on its own), comes from `packages/tokens/src/semantics/high-contrast.json`, and wins over the `prefers-color-scheme: dark` defaults, so it also applies on a dark OS.
+
+### Component tokens
+
+Each component partial (`src/sass/components/_<name>.scss`) reads only its own tokens, `var(--mild-<name>-*)`: `--mild-button-solid-primary-background`, `--mild-input-focus`, `--mild-card-radius`, and so on. They are declared in `:root` (and again on every `[data-theme]` element) and point at the semantic and primitive tokens, so they follow the theme; override one to restyle a single component without touching the others:
+
+```css
+:root {
+  --mild-card-radius: var(--mild-radius-xl);
+  --mild-input-focus: var(--mild-color-green-600);
+}
+```
+
+The tokens are defined in `@mild-ui/tokens` (`src/components/<name>.json`, see its README for the naming scheme). `src/sass/tokens/_components.scss` and `src/sass/themes/high-contrast.scss` are generated from it by `scripts/sync-tokens.js`, which `pnpm build` runs; `pnpm lint` fails if they are out of date.
+
 ## Package Exports
 
 - `@mild-ui/core/css` - Full CSS (utilities + components)
@@ -128,14 +146,15 @@ Automatic dark mode support:
 - `@mild-ui/core/css/utilities/min` - Minified utilities
 - `@mild-ui/core/scss` - Main SCSS entry point
 - `@mild-ui/core/scss/utilities` - Utilities SCSS only
-- `@mild-ui/core/scss/tokens/*` - Individual Sass token modules (`colors`, `spacing`, `typography`, `radius`, `elevation`, `breakpoints`, `animation`, `dimensions`) with their functions, e.g. `@use "@mild-ui/core/scss/tokens/colors" as colors;` then `colors.mild-color("yellow", 600)`
+- `@mild-ui/core/scss/tokens/*` - Individual Sass token modules (`colors`, `spacing`, `typography`, `radius`, `elevation`, `breakpoints`, `animation`, `dimensions`, `components`) with their functions and mixins, e.g. `@use "@mild-ui/core/scss/tokens/colors" as colors;` then `colors.mild-color("yellow", 600)`
 - `@mild-ui/core/themes/light` - Light theme CSS
 - `@mild-ui/core/themes/dark` - Dark theme CSS
+- `@mild-ui/core/themes/high-contrast` - High-contrast theme CSS
 - `@mild-ui/core/tokens` - Design tokens JSON
 
 ## Component styles are written in tokens
 
-`src/sass/components/**/*.scss` is linted with [Stylelint](https://stylelint.io/) (`stylelint.config.mjs`, run by the root `pnpm lint`): no hex, `rgb()`/`rgba()`/`hsl()`, named colors or `px` literals — only `var(--mild-*)` tokens and Sass token functions. Literals live in `src/sass/tokens/` and the `:root` block of `index.scss`. The two agreed exceptions (px in `@media` features, and the accordion's `max-height` transition ceiling) are written in the config with their reasons.
+`src/sass/components/**/*.scss` is linted with [Stylelint](https://stylelint.io/) (`stylelint.config.mjs`, run by the root `pnpm lint`): no hex, `rgb()`/`rgba()`/`hsl()`, named colors or `px` literals — only the component's own `var(--mild-<name>-*)` tokens (rule `mild/component-tokens-only`) and Sass token functions. Literals live in `src/sass/tokens/` and the `:root` block of `index.scss`. The two agreed exceptions (px in `@media` features, and the accordion's `max-height` transition ceiling) are written in the config with their reasons.
 
 ## Documentation
 

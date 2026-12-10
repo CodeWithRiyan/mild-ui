@@ -43,3 +43,8 @@ pnpm-debug.log*
 *.sln
 *.sw?
 site/assets/mild-ui.min.css
+
+# Playwright (e2e/): results, report, and the template builds of e2e/templates
+e2e/.results
+e2e/.report
+e2e/.work

@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { skeletonCases } from "@mild-ui/test-cases/skeleton";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Skeleton, SkeletonText } from "./index";
 
-runComponentCases(skeletonCases, (c) => h(Skeleton, caseProps(c)));
+runComponentCases(skeletonCases, rendererFor(skeletonCases));
 
 describe("Skeleton", () => {
   it("renders a hidden placeholder with token dimensions", () => {

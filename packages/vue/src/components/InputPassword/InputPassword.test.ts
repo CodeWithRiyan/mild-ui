@@ -2,11 +2,12 @@ import { defineComponent, h, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { inputPasswordCases } from "@mild-ui/test-cases/input-password";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { InputPassword } from "./index";
 
-runComponentCases(inputPasswordCases, (c) => h(InputPassword, caseProps(c)));
+runComponentCases(inputPasswordCases, rendererFor(inputPasswordCases));
 
 describe("InputPassword", () => {
   it("toggles between password and text with an announced pressed state", async () => {

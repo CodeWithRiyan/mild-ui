@@ -1,0 +1,19 @@
+{
+  "component": {
+    "range-slider": {
+      "$description": "RangeSlider (.mild-range-slider): a Slider with two thumbs; its track, thumbs and sizes are the slider's. Only the filled range between the thumbs has its own colour here.",
+      "range": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        }
+      },
+      "thumb": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        }
+      }
+    }
+  }
+}

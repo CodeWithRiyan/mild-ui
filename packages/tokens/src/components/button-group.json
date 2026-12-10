@@ -1,0 +1,13 @@
+{
+  "component": {
+    "button-group": {
+      "$description": "ButtonGroup (.mild-button-group) only lays buttons out; the buttons keep their own tokens.",
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      }
+    }
+  }
+}

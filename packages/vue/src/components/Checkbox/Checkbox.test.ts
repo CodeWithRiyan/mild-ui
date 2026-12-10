@@ -2,12 +2,13 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { checkboxCases } from "@mild-ui/test-cases/checkbox";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Checkbox } from "./index";
 
-runComponentCases(checkboxCases, (c) => h(Checkbox, caseProps(c)));
+runComponentCases(checkboxCases, rendererFor(checkboxCases));
 
 describe("Checkbox (driven by @mild-ui/primitives/checkbox)", () => {
   it("renders an unchecked, focusable checkbox with its label", () => {

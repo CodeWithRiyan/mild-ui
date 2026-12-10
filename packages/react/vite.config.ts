@@ -64,6 +64,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
+    // Builds what the tests read (tokens.json, dist/index.d.mts) when it is missing or stale.
+    globalSetup: ["./vitest.global-setup.ts"],
     // Type-level tests (`expectTypeOf`) live in *.test-d.tsx and are checked with tsc.
     typecheck: {
       enabled: true,
@@ -75,9 +77,27 @@ export default defineConfig({
       // Per-package coverage: only this package's sources count here; the shared
       // @mild-ui/test-cases package reports its own coverage from its own run.
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.stories.tsx", "src/test-setup.ts"],
+      // Types (and type-level tests) carry no runtime code, test-utils are test code.
+      exclude: [
+        "src/**/*.test.{ts,tsx}",
+        "src/**/*.test-d.tsx",
+        "src/**/*.stories.tsx",
+        "src/test-setup.ts",
+        "src/test-utils/**",
+        "src/types/**",
+        "src/**/*.types.ts",
+      ],
       reportsDirectory: "./coverage",
-      reporter: ["text", "html", "lcov"],
+      reporter: ["text", "html", "lcov", "json-summary"],
+      // `pnpm test:coverage` fails below these. The same gate as @mild-ui/vue: per file, not
+      // package-wide, so one well-tested component can't hide a thin one.
+      thresholds: {
+        perFile: true,
+        lines: 90,
+        branches: 90,
+        functions: 90,
+        statements: 90,
+      },
     },
     alias: [
       // Tests run before any build, so resolve the primitives from source (see tsconfig paths).

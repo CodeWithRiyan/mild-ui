@@ -2,11 +2,12 @@ import { defineComponent, h } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { linkCases } from "@mild-ui/test-cases/link";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Link } from "./index";
 
-runComponentCases(linkCases, (c) => h(Link, caseProps(c), () => c.children));
+runComponentCases(linkCases, rendererFor(linkCases));
 
 describe("Link", () => {
   it("renders an anchor with the href", () => {

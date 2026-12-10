@@ -1,0 +1,106 @@
+// packages/core/src/sass/components/_number-input.scss
+/// NumberInput: a text field (role="spinbutton") with increase / decrease buttons.
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-number-input {
+  --mild-number-input-height: var(--mild-number-input-space-10);
+
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  width: 100%;
+  height: var(--mild-number-input-height);
+  color: var(--mild-number-input-foreground);
+  background-color: var(--mild-number-input-background);
+  border: var(--mild-number-input-border-width) solid var(--mild-number-input-border);
+  border-radius: var(--mild-number-input-radius);
+  transition: var(--mild-number-input-transition-colors);
+
+  &:focus-within {
+    border-color: var(--mild-number-input-focus);
+    outline: var(--mild-number-input-outline-width) solid var(--mild-number-input-ring);
+    outline-offset: var(--mild-number-input-ring-offset-width);
+  }
+
+  &--sm {
+    --mild-number-input-height: var(--mild-number-input-space-8);
+
+    font-size: var(--mild-number-input-font-size-xs);
+  }
+
+  &--lg {
+    --mild-number-input-height: var(--mild-number-input-space-12);
+
+    font-size: var(--mild-number-input-font-size-base);
+  }
+
+  &[data-invalid] {
+    border-color: var(--mild-number-input-invalid-border);
+  }
+
+  &[data-disabled] {
+    background-color: var(--mild-number-input-disabled-background);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.mild-number-input__field {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--mild-number-input-space-3);
+  font: inherit;
+  font-size: var(--mild-number-input-font-size-sm);
+  line-height: var(--mild-number-input-line-height-normal);
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+
+  &::placeholder {
+    color: var(--mild-number-input-placeholder);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mild-number-input__stepper {
+  display: flex;
+  flex-direction: column;
+  border-left: var(--mild-number-input-border-width) solid var(--mild-number-input-border);
+}
+
+.mild-number-input__button {
+  @include base.component-base;
+
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: var(--mild-number-input-space-8);
+  color: var(--mild-number-input-button-foreground);
+
+  svg {
+    width: var(--mild-number-input-space-3);
+    height: var(--mild-number-input-space-3);
+  }
+
+  & + & {
+    border-top: var(--mild-number-input-border-width) solid var(--mild-number-input-border);
+  }
+
+  &:hover:not([aria-disabled="true"]) {
+    color: var(--mild-number-input-button-hover-foreground);
+    background-color: var(--mild-number-input-button-hover-background);
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

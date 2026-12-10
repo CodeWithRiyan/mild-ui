@@ -1,0 +1,94 @@
+// packages/core/src/sass/components/_tags-input.scss
+/// TagsInput: a field of tags (the Tag component) and a text input, and the status under it that
+/// says why a tag was not added.
+/// @group components
+
+.mild-tags-input {
+  --mild-tags-input-height: var(--mild-tags-input-space-10);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--mild-tags-input-space-1);
+  width: 100%;
+  font-size: var(--mild-tags-input-font-size-sm);
+
+  &--sm {
+    --mild-tags-input-height: var(--mild-tags-input-space-8);
+
+    font-size: var(--mild-tags-input-font-size-xs);
+  }
+
+  &--lg {
+    --mild-tags-input-height: var(--mild-tags-input-space-12);
+
+    font-size: var(--mild-tags-input-font-size-base);
+  }
+}
+
+.mild-tags-input__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mild-tags-input-space-1);
+  min-height: var(--mild-tags-input-height);
+  padding: 0 var(--mild-tags-input-space-3);
+  color: var(--mild-tags-input-foreground);
+  background-color: var(--mild-tags-input-background);
+  border: var(--mild-tags-input-border-width) solid var(--mild-tags-input-border);
+  border-radius: var(--mild-tags-input-radius);
+  transition: var(--mild-tags-input-transition-colors);
+
+  &:focus-within {
+    border-color: var(--mild-tags-input-focus);
+    outline: var(--mild-tags-input-outline-width) solid var(--mild-tags-input-ring);
+    outline-offset: var(--mild-tags-input-ring-offset-width);
+  }
+
+  [data-invalid] > & {
+    border-color: var(--mild-tags-input-invalid-border);
+  }
+
+  [data-disabled] > & {
+    background-color: var(--mild-tags-input-disabled-background);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.mild-tags-input__tags {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mild-tags-input__input {
+  flex: 1;
+  min-width: var(--mild-tags-input-space-24);
+  height: calc(var(--mild-tags-input-height) - var(--mild-tags-input-border-width) * 2);
+  padding: 0;
+  font: inherit;
+  line-height: var(--mild-tags-input-line-height-normal);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+
+  &::placeholder {
+    color: var(--mild-tags-input-placeholder);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mild-tags-input__message {
+  margin: 0;
+  font-size: var(--mild-tags-input-font-size-xs);
+  color: var(--mild-tags-input-message-foreground);
+
+  &:empty {
+    display: none;
+  }
+}

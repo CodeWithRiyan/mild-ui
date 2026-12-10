@@ -2,109 +2,66 @@
 /// Badge component styling: a small inline status label.
 /// @group components
 
-@use "sass:map";
-
-$badge-colors: (
-  "gray": (
-    solid-bg: var(--mild-color-gray-600),
-    subtle-bg: var(--mild-color-gray-100),
-    fg: var(--mild-color-gray-700),
-    border: var(--mild-color-gray-300),
-  ),
-  "primary": (
-    solid-bg: var(--mild-color-accent),
-    subtle-bg: var(--mild-color-accent-subtle),
-    fg: var(--mild-color-accent),
-    border: var(--mild-color-accent),
-  ),
-  "success": (
-    solid-bg: var(--mild-color-green-600),
-    subtle-bg: var(--mild-color-green-50),
-    fg: var(--mild-color-green-700),
-    border: var(--mild-color-green-500),
-  ),
-  "warning": (
-    solid-bg: var(--mild-color-yellow-500),
-    subtle-bg: var(--mild-color-yellow-50),
-    fg: var(--mild-color-yellow-800),
-    border: var(--mild-color-yellow-500),
-  ),
-  "danger": (
-    solid-bg: var(--mild-color-red-600),
-    subtle-bg: var(--mild-color-red-50),
-    fg: var(--mild-color-red-700),
-    border: var(--mild-color-red-500),
-  ),
-  "info": (
-    solid-bg: var(--mild-color-blue-600),
-    subtle-bg: var(--mild-color-blue-50),
-    fg: var(--mild-color-blue-700),
-    border: var(--mild-color-blue-500),
-  ),
-);
+$badge-colors: ("gray", "primary", "success", "warning", "danger", "info");
 
 .mild-badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--mild-space-1);
-  padding: var(--mild-space-0-5) var(--mild-space-2);
-  font-size: var(--mild-font-size-xs);
-  font-weight: var(--mild-font-weight-semibold);
-  line-height: var(--mild-line-height-normal);
-  letter-spacing: var(--mild-letter-spacing-wide);
+  gap: var(--mild-badge-space-1);
+  padding: var(--mild-badge-space-0-5) var(--mild-badge-space-2);
+  font-size: var(--mild-badge-font-size-xs);
+  font-weight: var(--mild-badge-font-weight-semibold);
+  line-height: var(--mild-badge-line-height-normal);
+  letter-spacing: var(--mild-badge-letter-spacing-wide);
   text-transform: uppercase;
   white-space: nowrap;
   vertical-align: middle;
-  border: var(--mild-border-width) solid transparent;
-  border-radius: var(--mild-radius-sm);
+  border: var(--mild-badge-border-width) solid transparent;
+  border-radius: var(--mild-badge-radius);
 }
 
 // Sizes
 .mild-badge--sm {
-  padding: 0 var(--mild-space-1-5);
-  font-size: var(--mild-font-size-xs);
+  padding: 0 var(--mild-badge-space-1-5);
+  font-size: var(--mild-badge-font-size-xs);
 }
 
 .mild-badge--md {
-  padding: var(--mild-space-0-5) var(--mild-space-2);
+  padding: var(--mild-badge-space-0-5) var(--mild-badge-space-2);
 }
 
 .mild-badge--lg {
-  padding: var(--mild-space-1) var(--mild-space-2-5);
-  font-size: var(--mild-font-size-sm);
+  padding: var(--mild-badge-space-1) var(--mild-badge-space-2-5);
+  font-size: var(--mild-badge-font-size-sm);
 }
 
 .mild-badge--pill {
-  border-radius: var(--mild-radius-full);
+  border-radius: var(--mild-badge-pill-radius);
 }
 
 // Variant x color
-@each $color, $props in $badge-colors {
+@each $color in $badge-colors {
   .mild-badge--solid.mild-badge--#{$color} {
-    color: var(--mild-color-white);
-    background-color: map.get($props, solid-bg);
+    color: var(--mild-badge-solid-#{$color}-foreground);
+    background-color: var(--mild-badge-solid-#{$color}-background);
   }
 
   .mild-badge--subtle.mild-badge--#{$color} {
-    color: map.get($props, fg);
-    background-color: map.get($props, subtle-bg);
+    color: var(--mild-badge-subtle-#{$color}-foreground);
+    background-color: var(--mild-badge-subtle-#{$color}-background);
   }
 
   .mild-badge--outline.mild-badge--#{$color} {
-    color: map.get($props, fg);
+    color: var(--mild-badge-outline-#{$color}-foreground);
     background-color: transparent;
-    border-color: map.get($props, border);
+    border-color: var(--mild-badge-outline-#{$color}-border);
   }
-}
-
-.mild-badge--solid.mild-badge--warning {
-  color: var(--mild-color-yellow-900);
 }
 
 // A leading status dot
 .mild-badge__dot {
-  width: var(--mild-space-1-5);
-  height: var(--mild-space-1-5);
-  border-radius: var(--mild-radius-full);
+  width: var(--mild-badge-space-1-5);
+  height: var(--mild-badge-space-1-5);
+  border-radius: var(--mild-badge-dot-radius);
   background-color: currentColor;
 }

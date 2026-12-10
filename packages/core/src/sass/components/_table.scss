@@ -24,7 +24,7 @@
 .mild-table-container {
   width: 100%;
   overflow-x: auto;
-  border-radius: var(--mild-radius-md);
+  border-radius: var(--mild-table-radius);
 
   &[data-sticky-header] {
     overflow-y: auto;
@@ -35,49 +35,49 @@
   width: 100%;
   border-collapse: collapse;
   border-spacing: 0;
-  font-size: var(--mild-font-size-sm);
-  line-height: var(--mild-line-height-normal);
-  color: var(--mild-foreground);
+  font-size: var(--mild-table-font-size-sm);
+  line-height: var(--mild-table-line-height-normal);
+  color: var(--mild-table-foreground);
   text-align: left;
 
   &--outline {
-    border: var(--mild-border-width) solid var(--mild-border);
-    border-radius: var(--mild-radius-md);
+    border: var(--mild-table-border-width) solid var(--mild-table-border);
+    border-radius: var(--mild-table-radius);
   }
 
   &--striped .mild-table__body .mild-table__row:nth-child(even) {
-    background-color: var(--mild-muted);
+    background-color: var(--mild-table-row-striped-background);
   }
 
   &--hoverable .mild-table__body .mild-table__row:hover {
-    background-color: var(--mild-color-accent-subtle);
+    background-color: var(--mild-table-row-hover-background);
   }
 
   &--sticky-header .mild-table__header .mild-table__head {
     position: sticky;
     top: 0;
     z-index: 1;
-    background-color: var(--mild-background);
+    background-color: var(--mild-table-head-sticky-background);
   }
 
   // Sizes: cell padding
   &--sm .mild-table__head,
   &--sm .mild-table__cell {
-    padding: var(--mild-space-1-5) var(--mild-space-2);
-    font-size: var(--mild-font-size-xs);
+    padding: var(--mild-table-space-1-5) var(--mild-table-space-2);
+    font-size: var(--mild-table-font-size-xs);
   }
 
   &--lg .mild-table__head,
   &--lg .mild-table__cell {
-    padding: var(--mild-space-4) var(--mild-space-5);
-    font-size: var(--mild-font-size-base);
+    padding: var(--mild-table-space-4) var(--mild-table-space-5);
+    font-size: var(--mild-table-font-size-base);
   }
 }
 
 .mild-table__caption {
-  padding: var(--mild-space-2) var(--mild-space-3);
-  font-size: var(--mild-font-size-sm);
-  color: var(--mild-muted-foreground);
+  padding: var(--mild-table-space-2) var(--mild-table-space-3);
+  font-size: var(--mild-table-font-size-sm);
+  color: var(--mild-table-caption-foreground);
   text-align: left;
   caption-side: top;
 
@@ -88,9 +88,9 @@
 
 .mild-table__head,
 .mild-table__cell {
-  padding: var(--mild-space-3) var(--mild-space-4);
+  padding: var(--mild-table-space-3) var(--mild-table-space-4);
   vertical-align: middle;
-  border-bottom: var(--mild-border-width) solid var(--mild-border);
+  border-bottom: var(--mild-table-border-width) solid var(--mild-table-border);
 
   &--center {
     text-align: center;
@@ -107,29 +107,29 @@
 }
 
 .mild-table__head {
-  font-weight: var(--mild-font-weight-semibold);
-  color: var(--mild-muted-foreground);
+  font-weight: var(--mild-table-font-weight-semibold);
+  color: var(--mild-table-head-foreground);
   white-space: nowrap;
-  background-color: var(--mild-muted);
+  background-color: var(--mild-table-head-background);
 
   &[aria-sort="ascending"],
   &[aria-sort="descending"] {
-    color: var(--mild-foreground);
+    color: var(--mild-table-head-sorted-foreground);
   }
 }
 
 .mild-table__footer .mild-table__cell {
-  font-weight: var(--mild-font-weight-semibold);
-  background-color: var(--mild-muted);
+  font-weight: var(--mild-table-font-weight-semibold);
+  background-color: var(--mild-table-footer-background);
   border-bottom: 0;
 }
 
 .mild-table__row {
-  transition: var(--mild-transition-colors);
+  transition: var(--mild-table-transition-colors);
 
   &[aria-selected="true"],
   &[data-selected] {
-    background-color: var(--mild-color-accent-subtle);
+    background-color: var(--mild-table-row-selected-background);
   }
 
   .mild-table__body &:last-child .mild-table__cell {
@@ -141,10 +141,10 @@
 // through the th's aria-sort.
 .mild-table__sort {
   @include base.component-base;
-  @include base.focus-ring;
+  @include base.focus-ring("table");
   display: inline-flex;
   align-items: center;
-  gap: var(--mild-space-1);
+  gap: var(--mild-table-space-1);
   padding: 0;
   font: inherit;
   color: inherit;
@@ -152,10 +152,10 @@
   cursor: pointer;
   background: none;
   border: 0;
-  border-radius: var(--mild-radius-sm);
+  border-radius: var(--mild-table-sort-radius);
 
   &:hover {
-    color: var(--mild-foreground);
+    color: var(--mild-table-sort-hover-foreground);
   }
 }
 
@@ -163,11 +163,11 @@
   display: inline-flex;
   flex-shrink: 0;
   opacity: 0.4;
-  transition: var(--mild-transition-transform);
+  transition: var(--mild-table-transition-transform);
 
   svg {
-    width: var(--mild-space-3-5);
-    height: var(--mild-space-3-5);
+    width: var(--mild-table-space-3-5);
+    height: var(--mild-table-space-3-5);
   }
 
   &[data-direction="ascending"],
@@ -181,7 +181,7 @@
 }
 
 .mild-table__selection {
-  width: var(--mild-space-10);
+  width: var(--mild-table-space-10);
   padding-right: 0;
 }
 
@@ -194,7 +194,7 @@
 }
 
 .mild-data-table__empty {
-  padding: var(--mild-space-8) var(--mild-space-4);
-  color: var(--mild-muted-foreground);
+  padding: var(--mild-table-space-8) var(--mild-table-space-4);
+  color: var(--mild-table-empty-foreground);
   text-align: center;
 }

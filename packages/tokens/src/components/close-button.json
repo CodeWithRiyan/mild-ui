@@ -1,0 +1,17 @@
+{
+  "component": {
+    "close-button": {
+      "$description": "CloseButton (.mild-close-button): the icon color on top of the ghost button it is built from.",
+      "foreground": {
+        "$type": "color",
+        "$value": "{muted-foreground}"
+      },
+      "hover": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        }
+      }
+    }
+  }
+}

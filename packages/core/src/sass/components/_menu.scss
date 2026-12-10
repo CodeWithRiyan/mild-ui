@@ -1,0 +1,138 @@
+// packages/core/src/sass/components/_menu.scss
+/// Menu: the menu surface (role="menu"), its items (menuitem, menuitemcheckbox,
+/// menuitemradio), group labels, separators and submenus. Placed by the positioner of
+/// @mild-ui/primitives/menu (`left` / `top`, `data-side`), fixed in a portal. The focused item
+/// is the highlighted one: the primitive moves focus to items with the keyboard and the pointer.
+/// @group components
+
+.mild-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  min-width: 10rem;
+  max-height: calc(100vh - var(--mild-menu-space-4));
+  overflow-y: auto;
+  padding: var(--mild-menu-space-1);
+  font-size: var(--mild-menu-font-size-sm);
+  line-height: var(--mild-menu-line-height-normal);
+  color: var(--mild-menu-foreground);
+  background-color: var(--mild-menu-background);
+  border: var(--mild-menu-border-width) solid var(--mild-menu-border);
+  border-radius: var(--mild-menu-radius);
+  box-shadow: var(--mild-menu-shadow-lg);
+  outline: none;
+  animation: mild-menu-in var(--mild-menu-duration-150) var(--mild-menu-easing-out);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.mild-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--mild-menu-space-2);
+  padding: var(--mild-menu-space-1-5) var(--mild-menu-space-2);
+  border-radius: var(--mild-menu-item-radius);
+  cursor: default;
+  user-select: none;
+  outline: none;
+
+  &:focus,
+  &[aria-expanded="true"] {
+    color: var(--mild-menu-item-highlighted-foreground);
+    background-color: var(--mild-menu-item-highlighted-background);
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+  }
+
+  // Checkbox and radio items leave room for the indicator.
+  &--inset,
+  &[role="menuitemcheckbox"],
+  &[role="menuitemradio"] {
+    padding-left: var(--mild-menu-space-8);
+  }
+
+  &--destructive {
+    color: var(--mild-menu-item-destructive-foreground);
+  }
+}
+
+// The check of a checkbox item, the dot of a radio item.
+.mild-menu__indicator {
+  position: absolute;
+  left: var(--mild-menu-space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mild-menu-space-4);
+  height: var(--mild-menu-space-4);
+  color: var(--mild-menu-indicator-foreground);
+
+  svg {
+    width: var(--mild-menu-space-3-5);
+    height: var(--mild-menu-space-3-5);
+  }
+}
+
+.mild-menu__shortcut {
+  margin-left: auto;
+  padding-left: var(--mild-menu-space-4);
+  font-size: var(--mild-menu-font-size-xs);
+  color: var(--mild-menu-shortcut-foreground);
+  letter-spacing: 0.05em;
+}
+
+// The chevron of an item that opens a submenu.
+.mild-menu__chevron {
+  display: inline-flex;
+  margin-left: auto;
+
+  svg {
+    width: var(--mild-menu-space-4);
+    height: var(--mild-menu-space-4);
+  }
+}
+
+// A group of items (role="group"), named by its label.
+.mild-menu__group {
+  display: flex;
+  flex-direction: column;
+}
+
+// The item that opens a submenu: its chevron sits at the end.
+.mild-menu__sub-trigger {
+  padding-right: var(--mild-menu-space-1-5);
+}
+
+.mild-menu__label {
+  padding: var(--mild-menu-space-1-5) var(--mild-menu-space-2);
+  font-size: var(--mild-menu-font-size-xs);
+  font-weight: var(--mild-menu-font-weight-medium);
+  color: var(--mild-menu-label-foreground);
+}
+
+.mild-menu__separator {
+  height: var(--mild-menu-border-width);
+  margin: var(--mild-menu-space-1) calc(var(--mild-menu-space-1) * -1);
+  background-color: var(--mild-menu-separator-fill);
+}
+
+@keyframes mild-menu-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mild-menu {
+    animation: none;
+  }
+}

@@ -1,0 +1,86 @@
+// packages/core/src/sass/components/_popover.scss
+/// Popover: a floating panel anchored to its trigger (role="dialog"). The positioner of
+/// @mild-ui/primitives/popover writes `left` / `top` and `data-side`; the panel is fixed, so it
+/// escapes any clipping container (the components render it in a portal).
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-popover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  min-width: 8rem;
+  max-width: min(24rem, calc(100vw - var(--mild-popover-space-4)));
+  padding: var(--mild-popover-space-4);
+  font-size: var(--mild-popover-font-size-sm);
+  line-height: var(--mild-popover-line-height-normal);
+  color: var(--mild-popover-content-foreground);
+  background-color: var(--mild-popover-background);
+  border: var(--mild-popover-border-width) solid var(--mild-popover-border);
+  border-radius: var(--mild-popover-radius);
+  box-shadow: var(--mild-popover-shadow-md);
+  animation: mild-popover-in var(--mild-popover-duration-150) var(--mild-popover-easing-out);
+
+  @include base.focus-ring("popover");
+
+  &[hidden] {
+    display: none;
+  }
+
+  // Focus lands on the panel itself when it has nothing tabbable: no ring for that.
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+// The arrow is a rotated square half-covered by the panel, pointing at the trigger. The
+// positioner sets its `left` (top / bottom) or `top` (left / right) and `data-side`.
+.mild-popover__arrow {
+  position: absolute;
+  width: var(--mild-popover-space-2);
+  height: var(--mild-popover-space-2);
+  background-color: var(--mild-popover-arrow-background);
+  border: var(--mild-popover-border-width) solid var(--mild-popover-arrow-border);
+  transform: rotate(45deg);
+
+  &[data-side="bottom"] {
+    top: calc(var(--mild-popover-space-1) * -1);
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  &[data-side="top"] {
+    bottom: calc(var(--mild-popover-space-1) * -1);
+    border-top: 0;
+    border-left: 0;
+  }
+
+  &[data-side="right"] {
+    left: calc(var(--mild-popover-space-1) * -1);
+    border-top: 0;
+    border-right: 0;
+  }
+
+  &[data-side="left"] {
+    right: calc(var(--mild-popover-space-1) * -1);
+    border-bottom: 0;
+    border-left: 0;
+  }
+}
+
+@keyframes mild-popover-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mild-popover {
+    animation: none;
+  }
+}

@@ -1,7 +1,14 @@
 import * as React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { Select } from "./Select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectRoot,
+  SelectTrigger,
+  SelectValue,
+} from "./Select";
 
 const options = [
   { value: "us", label: "United States" },
@@ -215,5 +222,87 @@ describe("Select (driven by @mild-ui/primitives/listbox)", () => {
     expect(trigger).toHaveTextContent("Mexico");
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(document.activeElement).toBe(trigger);
+  });
+});
+
+describe("Select parts", () => {
+  function Parts(props: React.ComponentProps<typeof SelectRoot> & { triggerProps?: object }) {
+    const { triggerProps, ...rootProps } = props;
+    return (
+      <SelectRoot {...rootProps}>
+        <SelectTrigger {...triggerProps}>
+          <SelectValue placeholder="Pick" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a">Alpha</SelectItem>
+          <SelectItem value="b">Beta</SelectItem>
+        </SelectContent>
+      </SelectRoot>
+    );
+  }
+
+  it("throws a helpful error for a part outside <SelectRoot>", () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() => render(<SelectValue />)).toThrow(
+      "<SelectValue> must be used inside <Select> or <SelectRoot>",
+    );
+    consoleError.mockRestore();
+  });
+
+  it("supports a controlled open state and a controlled value", () => {
+    const onOpenChange = vi.fn();
+    const onValueChange = vi.fn();
+    render(<Parts open value="a" onOpenChange={onOpenChange} onValueChange={onValueChange} />);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("option", { name: "Beta" }));
+    expect(onValueChange).toHaveBeenCalledWith("b");
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+    // Both stay where the parent keeps them.
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+    expect(screen.getByRole("combobox")).toHaveTextContent("Alpha");
+  });
+
+  it("does not open a disabled root even from an enabled trigger", () => {
+    render(<Parts disabled triggerProps={{ disabled: false }} />);
+    fireEvent.click(screen.getByRole("combobox"));
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("lets the trigger's own handlers cancel opening, and ignores other keys", () => {
+    render(
+      <Parts
+        triggerProps={{
+          onClick: (event: React.MouseEvent) => event.preventDefault(),
+          onKeyDown: (event: React.KeyboardEvent) => {
+            if (event.key === "Enter") event.preventDefault();
+          },
+        }}
+      />,
+    );
+    const trigger = screen.getByRole("combobox");
+    fireEvent.click(trigger);
+    fireEvent.keyDown(trigger, { key: "Enter" });
+    fireEvent.keyDown(trigger, { key: "a" });
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("stays open on a click inside it, and closes when Tab leaves the listbox", () => {
+    render(<Parts defaultOpen />);
+    const listbox = screen.getByRole("listbox");
+    fireEvent.pointerDown(listbox);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+
+    fireEvent.keyDown(listbox, { key: "Tab" });
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+
+  it("keeps the known labels when an item registers the same label again", () => {
+    render(
+      <React.StrictMode>
+        <Parts defaultValue="b" />
+      </React.StrictMode>,
+    );
+    expect(screen.getByRole("combobox")).toHaveTextContent("Beta");
   });
 });

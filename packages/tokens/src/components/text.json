@@ -1,0 +1,115 @@
+{
+  "component": {
+    "text": {
+      "$description": "Text (.mild-text): one foreground per color scheme, plus the type scale.",
+      "primary": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        }
+      },
+      "secondary": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.gray.500}"
+        }
+      },
+      "success": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.success.500}"
+        }
+      },
+      "warning": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.warning.600}"
+        }
+      },
+      "danger": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "muted": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "font-family-sans": {
+        "$value": "{font.family.sans}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "font-weight-normal": {
+        "$value": "{font.weight.normal}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-size-lg": {
+        "$value": "{font.size.lg}"
+      },
+      "font-size-xl": {
+        "$value": "{font.size.xl}"
+      },
+      "font-size-2xl": {
+        "$value": "{font.size.2xl}"
+      },
+      "font-size-3xl": {
+        "$value": "{font.size.3xl}"
+      },
+      "font-size-4xl": {
+        "$value": "{font.size.4xl}"
+      },
+      "font-size-5xl": {
+        "$value": "{font.size.5xl}"
+      },
+      "font-size-6xl": {
+        "$value": "{font.size.6xl}"
+      },
+      "font-size-7xl": {
+        "$value": "{font.size.7xl}"
+      },
+      "font-size-8xl": {
+        "$value": "{font.size.8xl}"
+      },
+      "font-size-9xl": {
+        "$value": "{font.size.9xl}"
+      },
+      "font-weight-thin": {
+        "$value": "{font.weight.thin}"
+      },
+      "font-weight-extralight": {
+        "$value": "{font.weight.extralight}"
+      },
+      "font-weight-light": {
+        "$value": "{font.weight.light}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "font-weight-semibold": {
+        "$value": "{font.weight.semibold}"
+      },
+      "font-weight-bold": {
+        "$value": "{font.weight.bold}"
+      },
+      "font-weight-extrabold": {
+        "$value": "{font.weight.extrabold}"
+      },
+      "font-weight-black": {
+        "$value": "{font.weight.black}"
+      }
+    }
+  }
+}

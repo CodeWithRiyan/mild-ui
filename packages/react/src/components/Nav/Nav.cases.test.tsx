@@ -1,6 +1,7 @@
-import * as React from "react";
+// Nav/Nav.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { navCases } from "@mild-ui/test-cases/nav";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Nav, type NavProps } from "./Nav";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(navCases, (c) => <Nav {...(c.props as NavProps)} />);
+runComponentCases(navCases, rendererFor(navCases));

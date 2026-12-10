@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import * as MildUI from "./index";
 
-// 54 components
+// 77 components
 const COMPONENT_EXPORTS = [
   "Accordion",
   "Alert",
@@ -42,6 +42,29 @@ const COMPONENT_EXPORTS = [
   "Link",
   "List",
   "Map",
+  "Menu",
+  "ContextMenu",
+  "Popover",
+  "HoverCard",
+  "Portal",
+  "Slider",
+  "RangeSlider",
+  "Rating",
+  "NumberInput",
+  "PinInput",
+  "Calendar",
+  "DatePicker",
+  "DateRangePicker",
+  "TimePicker",
+  "DateTimePicker",
+  "Combobox",
+  "MultiSelect",
+  "TagsInput",
+  "CommandPalette",
+  "Drawer",
+  "CopyButton",
+  "ColorPicker",
+  "FileUpload",
   "Progress",
   "Radio",
   "ScrollArea",
@@ -127,6 +150,8 @@ const COMPOUND_EXPORTS = [
   "DialogBody",
   "DialogFooter",
   "DialogCloseButton",
+  // Drawer
+  "DrawerContent",
   // AlertDialog
   "AlertDialogContent",
   "AlertDialogHeader",
@@ -160,6 +185,29 @@ const COMPOUND_EXPORTS = [
   "CardBody",
   "CardFooter",
   "CardMedia",
+  // Popover
+  "PopoverTrigger",
+  "PopoverContent",
+  "PopoverClose",
+  // HoverCard
+  "HoverCardTrigger",
+  "HoverCardContent",
+  // Menu
+  "MenuTrigger",
+  "MenuContent",
+  "MenuItem",
+  "MenuCheckboxItem",
+  "MenuRadioGroup",
+  "MenuRadioItem",
+  "MenuGroup",
+  "MenuLabel",
+  "MenuSeparator",
+  "MenuSub",
+  "MenuSubTrigger",
+  "MenuSubContent",
+  // ContextMenu
+  "ContextMenuTrigger",
+  "ContextMenuContent",
   // Tag
   "TagCloseButton",
   // Stat

@@ -1,0 +1,151 @@
+{
+  "component": {
+    "file-upload": {
+      "$description": "FileUpload (.mild-file-upload): a drop zone (dragging: while files are over it), the button, the rules, the error messages and the list of files.",
+      "dropzone": {
+        "background": {
+          "$type": "color",
+          "$value": "{background}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{input}"
+        },
+        "dragging": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          }
+        }
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "hint": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "button": {
+        "background": {
+          "$type": "color",
+          "$value": "{background}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{input}"
+        },
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{accent-foreground}"
+          }
+        }
+      },
+      "error": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.danger.600}"
+        }
+      },
+      "item": {
+        "background": {
+          "$type": "color",
+          "$value": "{background}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        }
+      },
+      "size": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "remove": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{accent-foreground}"
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      }
+    }
+  }
+}

@@ -19,7 +19,7 @@ export const circularProgressCases: ComponentCases = {
     },
     {
       name: "indeterminate ring is busy",
-      props: { indeterminate: true, size: "xl", colorScheme: "warning" },
+      props: { label: "Storage", indeterminate: true, size: "xl", colorScheme: "warning" },
       query: { role: "progressbar" },
       expected: {
         classes: [
@@ -33,13 +33,13 @@ export const circularProgressCases: ComponentCases = {
     },
     {
       name: "showValue prints the percentage in the middle",
-      props: { value: 50, showValue: true },
+      props: { label: "Storage", value: 50, showValue: true },
       query: { role: "progressbar" },
       parts: [{ query: { selector: ".mild-circular-progress__label" }, text: "50%" }],
     },
     {
       name: "custom className is merged",
-      props: { value: 1, className: "custom-ring" },
+      props: { label: "Storage", value: 1, className: "custom-ring" },
       query: { role: "progressbar" },
       expected: { classes: ["mild-circular-progress", "custom-ring"] },
     },

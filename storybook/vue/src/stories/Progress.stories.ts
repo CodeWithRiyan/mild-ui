@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
-import { CircularProgress, Progress } from "@mild-ui/vue";
+import { Progress } from "@mild-ui/vue";
 
 const meta: Meta<typeof Progress> = {
   title: "Feedback/Progress",
@@ -10,7 +10,7 @@ const meta: Meta<typeof Progress> = {
     docs: {
       description: {
         component:
-          'Linear (`Progress`) and ring-shaped (`CircularProgress`) progress indicators with `role="progressbar"`. Without a `value`, or with `indeterminate`, they animate and announce themselves as busy.',
+          'Linear progress indicator with `role="progressbar"`. Without a `value`, or with `indeterminate`, it animates and announces itself as busy. For a ring, see `CircularProgress` (Feedback/CircularProgress).',
       },
     },
   },
@@ -51,21 +51,6 @@ export const Variants: Story = {
         <Progress :value="60" label="Success" color-scheme="success" show-value />
         <Progress :value="80" label="Striped" striped animated color-scheme="warning" size="lg" />
         <Progress indeterminate label="Working" />
-      </div>
-    `,
-  }),
-};
-
-export const Circular: Story = {
-  name: "CircularProgress",
-  render: () => ({
-    components: { CircularProgress },
-    template: `
-      <div class="flex items-center gap-6">
-        <CircularProgress :value="25" label="Storage" />
-        <CircularProgress :value="65" label="Done" show-value color-scheme="success" size="lg" />
-        <CircularProgress indeterminate label="Working" size="xl" color-scheme="warning" />
-        <CircularProgress :value="100" label="Complete" :thickness="0.2">✓</CircularProgress>
       </div>
     `,
   }),

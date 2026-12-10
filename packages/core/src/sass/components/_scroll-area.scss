@@ -3,9 +3,9 @@
 /// @group components
 
 .mild-scroll-area {
-  --mild-scrollbar-size: var(--mild-space-2);
-  --mild-scrollbar-thumb: var(--mild-color-gray-300);
-  --mild-scrollbar-track: transparent;
+  --mild-scroll-area-scrollbar-size: var(--mild-scroll-area-space-2);
+  --mild-scroll-area-scrollbar-thumb: var(--mild-scroll-area-thumb-fill);
+  --mild-scroll-area-scrollbar-track: transparent;
 
   position: relative;
   box-sizing: border-box;
@@ -13,29 +13,29 @@
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: var(--mild-scrollbar-thumb) var(--mild-scrollbar-track);
+  scrollbar-color: var(--mild-scroll-area-scrollbar-thumb) var(--mild-scroll-area-scrollbar-track);
 
   &:focus-visible {
-    outline: var(--mild-outline-width) solid var(--mild-ring);
-    outline-offset: calc(var(--mild-ring-offset-width) * -1);
+    outline: var(--mild-scroll-area-outline-width) solid var(--mild-scroll-area-ring);
+    outline-offset: calc(var(--mild-scroll-area-ring-offset-width) * -1);
   }
 
   &::-webkit-scrollbar {
-    width: var(--mild-scrollbar-size);
-    height: var(--mild-scrollbar-size);
+    width: var(--mild-scroll-area-scrollbar-size);
+    height: var(--mild-scroll-area-scrollbar-size);
   }
 
   &::-webkit-scrollbar-track {
-    background: var(--mild-scrollbar-track);
+    background: var(--mild-scroll-area-scrollbar-track);
   }
 
   &::-webkit-scrollbar-thumb {
-    background: var(--mild-scrollbar-thumb);
-    border-radius: var(--mild-radius-full);
+    background: var(--mild-scroll-area-scrollbar-thumb);
+    border-radius: var(--mild-scroll-area-thumb-radius);
   }
 
   &::-webkit-scrollbar-thumb:hover {
-    background: var(--mild-color-gray-400);
+    background: var(--mild-scroll-area-thumb-hover-fill);
   }
 }
 
@@ -70,11 +70,11 @@
 }
 
 .mild-scroll-area--hover {
-  --mild-scrollbar-thumb: transparent;
+  --mild-scroll-area-scrollbar-thumb: transparent;
 
   &:hover,
   &:focus-visible {
-    --mild-scrollbar-thumb: var(--mild-color-gray-300);
+    --mild-scroll-area-scrollbar-thumb: var(--mild-scroll-area-thumb-fill);
   }
 }
 

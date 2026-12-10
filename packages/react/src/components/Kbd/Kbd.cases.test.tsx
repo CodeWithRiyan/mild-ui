@@ -1,6 +1,7 @@
-import * as React from "react";
+// Kbd/Kbd.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { kbdCases } from "@mild-ui/test-cases/kbd";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Kbd, type KbdProps } from "./Kbd";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(kbdCases, (c) => <Kbd {...(c.props as KbdProps)}>{c.children}</Kbd>);
+runComponentCases(kbdCases, rendererFor(kbdCases));

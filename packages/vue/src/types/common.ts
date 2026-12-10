@@ -3,9 +3,9 @@
 export type Size = "xs" | "sm" | "md" | "lg" | "xl";
 export type ColorScheme = "primary" | "secondary" | "success" | "warning" | "error" | "info";
 export type Variant = "solid" | "outline" | "ghost" | "link";
-export type ColorMode = "light" | "dark" | "system";
-/** A color mode with `"system"` resolved against the OS preference. */
-export type ResolvedColorMode = "light" | "dark";
+export type ColorMode = "light" | "dark" | "high-contrast" | "system";
+/** A color mode with `"system"` resolved against the OS preference (which is light or dark). */
+export type ResolvedColorMode = "light" | "dark" | "high-contrast";
 
 // Theme configuration
 export interface ThemeConfig {

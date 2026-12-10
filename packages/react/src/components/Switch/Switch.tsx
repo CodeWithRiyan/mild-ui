@@ -6,6 +6,7 @@ import { switchLabelVariants, switchThumbVariants, switchVariants } from "../../
 import { cn } from "../../utils";
 import { useMachine } from "../../hooks/useMachine";
 import { Label } from "../Label";
+import { assignRef } from "../../utils/refs";
 
 export interface SwitchProps extends Omit<
   SwitchCoreProps,
@@ -65,8 +66,7 @@ const Switch = React.forwardRef<HTMLSpanElement, SwitchProps>((props, ref) => {
   const composedRef = React.useCallback(
     (element: HTMLSpanElement | null) => {
       machine.ref(element);
-      if (typeof ref === "function") ref(element);
-      else if (ref) ref.current = element;
+      assignRef(ref, element);
     },
     [machine, ref],
   );

@@ -8,8 +8,10 @@
 //   useTheme()        -> { theme, ...colorMode }
 //   useColorMode()    -> the color-mode slice of the same context
 //
-// The resolved mode is written to <html data-theme="light|dark"> (what the core stylesheet keys
-// on) and to <html style="color-scheme">, so native controls and scrollbars follow as well.
+// The resolved mode is written to <html data-theme="light|dark|high-contrast"> (what the core
+// stylesheet keys on) and to <html style="color-scheme">, so native controls and scrollbars follow
+// as well. "high-contrast" is never picked by "system" (the OS only reports light or dark); it is
+// chosen explicitly, like "light" and "dark".
 import { computed, onBeforeUnmount, onMounted, ref, watch, watchEffect } from "vue";
 import type { ColorMode, ResolvedColorMode } from "../types";
 import type { ThemeProviderProps } from "../types/theme";
@@ -23,6 +25,7 @@ import {
   COLOR_MODE_ATTRIBUTE,
   DEFAULT_STORAGE_KEY,
   RESOLVED_ATTRIBUTE,
+  colorSchemeOf,
   isColorMode,
 } from "./color-mode";
 import { provideTheme, type ThemeContextValue } from "./context";
@@ -117,7 +120,7 @@ onMounted(() => {
     const root = document.documentElement;
     root.setAttribute(RESOLVED_ATTRIBUTE, resolvedColorMode.value);
     root.setAttribute(COLOR_MODE_ATTRIBUTE, colorMode.value);
-    root.style.colorScheme = resolvedColorMode.value;
+    root.style.colorScheme = colorSchemeOf(resolvedColorMode.value);
   });
 });
 
@@ -147,6 +150,7 @@ const context: ThemeContextValue = {
   toggleColorMode,
   isDark: computed(() => resolvedColorMode.value === "dark"),
   isLight: computed(() => resolvedColorMode.value === "light"),
+  isHighContrast: computed(() => resolvedColorMode.value === "high-contrast"),
   isSystem: computed(() => colorMode.value === "system"),
 };
 

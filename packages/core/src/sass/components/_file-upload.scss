@@ -1,0 +1,174 @@
+// packages/core/src/sass/components/_file-upload.scss
+/// FileUpload: a drop zone (data-dragging while files are over it) with its button and rules,
+/// the error messages, and the list of files (one tab stop) with their progress bars.
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mild-file-upload-space-3);
+  font-size: var(--mild-file-upload-font-size-sm);
+  color: var(--mild-file-upload-foreground);
+
+  &--sm {
+    font-size: var(--mild-file-upload-font-size-xs);
+  }
+
+  &--lg {
+    font-size: var(--mild-file-upload-font-size-base);
+  }
+}
+
+.mild-file-upload__dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mild-file-upload-space-2);
+  padding: var(--mild-file-upload-space-6) var(--mild-file-upload-space-4);
+  text-align: center;
+  background-color: var(--mild-file-upload-dropzone-background);
+  border: calc(var(--mild-file-upload-border-width) * 2) dashed
+    var(--mild-file-upload-dropzone-border);
+  border-radius: var(--mild-file-upload-radius);
+  transition: var(--mild-file-upload-transition-colors);
+
+  &[data-dragging] {
+    background-color: var(--mild-file-upload-dropzone-dragging-background);
+    border-color: var(--mild-file-upload-dropzone-dragging-border);
+  }
+
+  &[data-disabled] {
+    opacity: 0.6;
+  }
+}
+
+.mild-file-upload__icon {
+  width: var(--mild-file-upload-space-8);
+  height: var(--mild-file-upload-space-8);
+  color: var(--mild-file-upload-hint-foreground);
+}
+
+.mild-file-upload__hint,
+.mild-file-upload__rules {
+  margin: 0;
+  color: var(--mild-file-upload-hint-foreground);
+}
+
+.mild-file-upload__rules {
+  font-size: var(--mild-file-upload-font-size-xs);
+}
+
+.mild-file-upload__button {
+  @include base.component-base;
+  @include base.focus-ring("file-upload");
+
+  height: var(--mild-file-upload-space-10);
+  padding: 0 var(--mild-file-upload-space-4);
+  font-weight: var(--mild-file-upload-font-weight-medium);
+  color: var(--mild-file-upload-button-foreground);
+  background-color: var(--mild-file-upload-button-background);
+  border: var(--mild-file-upload-border-width) solid var(--mild-file-upload-button-border);
+  border-radius: var(--mild-file-upload-radius);
+
+  &:hover:not(:disabled) {
+    color: var(--mild-file-upload-button-hover-foreground);
+    background-color: var(--mild-file-upload-button-hover-background);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mild-file-upload__errors {
+  color: var(--mild-file-upload-error-foreground);
+
+  p {
+    margin: 0;
+  }
+
+  &:empty {
+    display: none;
+  }
+}
+
+.mild-file-upload__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mild-file-upload-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.mild-file-upload__item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--mild-file-upload-space-1) var(--mild-file-upload-space-3);
+  padding: var(--mild-file-upload-space-2) var(--mild-file-upload-space-3);
+  background-color: var(--mild-file-upload-item-background);
+  border: var(--mild-file-upload-border-width) solid var(--mild-file-upload-item-border);
+  border-radius: var(--mild-file-upload-radius);
+
+  @include base.focus-ring("file-upload");
+}
+
+.mild-file-upload__name {
+  overflow: hidden;
+  font-weight: var(--mild-file-upload-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mild-file-upload__size {
+  font-size: var(--mild-file-upload-font-size-xs);
+  color: var(--mild-file-upload-size-foreground);
+}
+
+// The progress bar takes the row under the name.
+.mild-file-upload__item .mild-progress-field {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.mild-file-upload__remove {
+  @include base.component-base;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mild-file-upload-space-8);
+  height: var(--mild-file-upload-space-8);
+  color: var(--mild-file-upload-remove-foreground);
+  border-radius: var(--mild-file-upload-radius);
+
+  svg {
+    width: var(--mild-file-upload-space-4);
+    height: var(--mild-file-upload-space-4);
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--mild-file-upload-remove-hover-foreground);
+    background-color: var(--mild-file-upload-remove-hover-background);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// The file input is hidden: the button opens it.
+.mild-file-upload__input[hidden] {
+  display: none;
+}
+
+.mild-file-upload__progress {
+  width: 100%;
+}

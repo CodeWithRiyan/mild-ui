@@ -14,6 +14,10 @@ export default tseslint.config(
       "**/coverage/**",
       "**/node_modules/**",
       "**/.storybook/**",
+      // Playwright output and the template builds of e2e/templates (copies with node_modules).
+      "e2e/.work/**",
+      "e2e/.results/**",
+      "e2e/.report/**",
     ],
   },
   js.configs.recommended,

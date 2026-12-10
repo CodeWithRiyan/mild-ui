@@ -1,6 +1,7 @@
-import * as React from "react";
+// Radio/Radio.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { radioCases } from "@mild-ui/test-cases/radio";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Radio, type RadioProps } from "./Radio";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(radioCases, (c) => <Radio {...(c.props as RadioProps)} />);
+runComponentCases(radioCases, rendererFor(radioCases));

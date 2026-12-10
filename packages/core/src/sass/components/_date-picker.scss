@@ -1,0 +1,106 @@
+// packages/core/src/sass/components/_date-picker.scss
+/// DatePicker: a text field for a date and a button that opens a Calendar in a popover.
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-date-picker {
+  --mild-date-picker-height: var(--mild-date-picker-space-10);
+
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--mild-date-picker-height);
+  font-size: var(--mild-date-picker-font-size-sm);
+  color: var(--mild-date-picker-foreground);
+  background-color: var(--mild-date-picker-background);
+  border: var(--mild-date-picker-border-width) solid var(--mild-date-picker-border);
+  border-radius: var(--mild-date-picker-radius);
+  transition: var(--mild-date-picker-transition-colors);
+
+  &:focus-within {
+    border-color: var(--mild-date-picker-focus);
+    outline: var(--mild-date-picker-outline-width) solid var(--mild-date-picker-ring);
+    outline-offset: var(--mild-date-picker-ring-offset-width);
+  }
+
+  &--sm {
+    --mild-date-picker-height: var(--mild-date-picker-space-8);
+
+    font-size: var(--mild-date-picker-font-size-xs);
+  }
+
+  &--lg {
+    --mild-date-picker-height: var(--mild-date-picker-space-12);
+
+    font-size: var(--mild-date-picker-font-size-base);
+  }
+
+  &[data-invalid] {
+    border-color: var(--mild-date-picker-invalid-border);
+  }
+
+  &[data-disabled] {
+    background-color: var(--mild-date-picker-disabled-background);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.mild-date-picker__field {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--mild-date-picker-space-3);
+  font: inherit;
+  line-height: var(--mild-date-picker-line-height-normal);
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+
+  &::placeholder {
+    color: var(--mild-date-picker-placeholder);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mild-date-picker__trigger {
+  @include base.component-base;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mild-date-picker-height);
+  color: var(--mild-date-picker-button-foreground);
+  border-left: var(--mild-date-picker-border-width) solid var(--mild-date-picker-border);
+  border-start-end-radius: var(--mild-date-picker-radius);
+  border-end-end-radius: var(--mild-date-picker-radius);
+
+  svg {
+    width: var(--mild-date-picker-space-4);
+    height: var(--mild-date-picker-space-4);
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--mild-date-picker-button-hover-foreground);
+    background-color: var(--mild-date-picker-button-hover-background);
+  }
+
+  &:focus-visible {
+    outline: var(--mild-date-picker-outline-width) solid var(--mild-date-picker-ring);
+    outline-offset: calc(var(--mild-date-picker-outline-width) * -1);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// The popover around the calendar: a tighter padding than a popover's default.
+.mild-date-picker__popover {
+  padding: var(--mild-date-picker-space-3);
+}

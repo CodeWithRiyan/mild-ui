@@ -4,3 +4,7 @@ coverage
 pnpm-lock.yaml
 *.min.css
 node_modules
+e2e/__screenshots__
+e2e/.work
+e2e/.results
+e2e/.report

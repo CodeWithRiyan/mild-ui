@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/vue3";
 import {
   AlertDialog,
+  AlertDialogBody,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
+  AlertDialogHeader,
   AlertDialogTitle,
   Button,
   Dialog,
@@ -16,6 +18,7 @@ import {
   DialogTitle,
   Input,
   Label,
+  Tooltip,
 } from "@mild-ui/vue";
 import { ref } from "vue";
 
@@ -28,7 +31,7 @@ const meta: Meta<typeof Dialog> = {
     docs: {
       description: {
         component:
-          'Modal dialog (`v-model:open`). While open it renders in a teleport under an overlay, traps focus, locks the page scroll, closes on Escape (and on the overlay) and returns focus to the trigger. `AlertDialog` is `role="alertdialog"`: the overlay does not close it and focus starts on the least destructive action. Behaviour from `@mild-ui/primitives/dialog`, per the [WAI-ARIA APG dialog (modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) and [alert dialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/) patterns; keyboard and focus tests: `packages/vue/src/components/Dialog/Dialog.test.ts` and `AlertDialog/AlertDialog.test.ts`.',
+          "Modal dialog (`v-model:open`). While open it renders in a teleport under an overlay, traps focus, locks the page scroll, closes on Escape (and on the overlay) and returns focus to the trigger. For destructive confirmations use `AlertDialog` (Overlay/AlertDialog). Dialogs, alert dialogs and tooltips share one overlay stack: Escape and overlay clicks go to the topmost one only (see the Nested story). Behaviour from `@mild-ui/primitives/dialog`, per the [WAI-ARIA APG dialog (modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) pattern; keyboard and focus tests: `packages/vue/src/components/Dialog/Dialog.test.ts`.",
       },
     },
   },
@@ -89,31 +92,67 @@ export const Default: Story = {
   }),
 };
 
-export const Alert: Story = {
-  name: "AlertDialog",
+/** A dialog that opens an alert dialog, with tooltips in both: three overlays on one stack. */
+export const Nested: Story = {
   render: () => ({
     components: {
       AlertDialog,
+      AlertDialogBody,
       AlertDialogContent,
-      AlertDialogTitle,
       AlertDialogDescription,
       AlertDialogFooter,
+      AlertDialogHeader,
+      AlertDialogTitle,
       Button,
+      Dialog,
+      DialogBody,
+      DialogCloseButton,
+      DialogContent,
+      DialogDescription,
+      DialogFooter,
+      DialogHeader,
+      DialogTitle,
+      Tooltip,
     },
     setup() {
       const open = ref(false);
+      const confirm = ref(false);
       const cancel = ref<{ $el: HTMLElement } | null>(null);
-      return { open, cancel };
+      return { open, confirm, cancel };
     },
     template: `
-      <Button variant="destructive" @click="open = true">Delete project</Button>
-      <AlertDialog v-model:open="open" :least-destructive="() => cancel?.$el">
+      <Button @click="open = true">Open settings</Button>
+      <Dialog v-model:open="open" size="sm">
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Settings</DialogTitle>
+            <DialogCloseButton />
+          </DialogHeader>
+          <DialogBody>
+            <DialogDescription>
+              Open the confirmation, then press Escape repeatedly. Each press closes the topmost overlay only: the tooltip on Cancel, the alert dialog, the tooltip on Delete account (focus is back on it), then this dialog.
+            </DialogDescription>
+          </DialogBody>
+          <DialogFooter>
+            <Tooltip label="Asks before deleting">
+              <Button variant="destructive" @click="confirm = true">Delete account</Button>
+            </Tooltip>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <AlertDialog v-model:open="confirm" :least-destructive="() => cancel?.$el">
         <AlertDialogContent>
-          <AlertDialogTitle>Delete project?</AlertDialogTitle>
-          <AlertDialogDescription>This cannot be undone. All data will be removed.</AlertDialogDescription>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete the account?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogBody>
+            <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+          </AlertDialogBody>
           <AlertDialogFooter>
-            <Button ref="cancel" variant="outline" @click="open = false">Cancel</Button>
-            <Button variant="destructive" @click="open = false">Delete</Button>
+            <Tooltip label="Keep the account">
+              <Button ref="cancel" variant="outline" @click="confirm = false">Cancel</Button>
+            </Tooltip>
+            <Button variant="destructive" @click="confirm = false">Delete</Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

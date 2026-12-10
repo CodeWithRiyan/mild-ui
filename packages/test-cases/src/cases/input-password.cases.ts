@@ -6,7 +6,7 @@ export const inputPasswordCases: ComponentCases = {
   cases: [
     {
       name: "default renders a password input with a show toggle",
-      props: {},
+      props: { "aria-label": "Password" },
       query: { selector: "input" },
       expected: {
         classes: ["mild-input-password"],
@@ -22,7 +22,7 @@ export const inputPasswordCases: ComponentCases = {
     },
     {
       name: "error state",
-      props: { error: true },
+      props: { "aria-label": "Password", error: true },
       query: { selector: "input" },
       expected: {
         classes: ["mild-input-password--error"],
@@ -31,7 +31,7 @@ export const inputPasswordCases: ComponentCases = {
     },
     {
       name: "disabled input",
-      props: { isDisabled: true },
+      props: { "aria-label": "Password", isDisabled: true },
       query: { selector: "input" },
       expected: {
         classes: ["mild-input-password--disabled"],

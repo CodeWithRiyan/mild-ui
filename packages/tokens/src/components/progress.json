@@ -1,0 +1,85 @@
+{
+  "component": {
+    "progress": {
+      "$description": "Progress (.mild-progress): bar and track fills per color scheme; the component's own --mild-progress-color is set from the bar fills.",
+      "radius": {
+        "$value": "{radius.full}"
+      },
+      "bar": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        }
+      },
+      "track": {
+        "fill": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "success": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.success.500}"
+        }
+      },
+      "warning": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.warning.500}"
+        }
+      },
+      "danger": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "info": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.blue.500}"
+        }
+      },
+      "stripe": {
+        "overlay": {
+          "$type": "color",
+          "$value": "{color.white-alpha.20}"
+        }
+      },
+      "label": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "duration-300": {
+        "$value": "{duration.300}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "duration-1000": {
+        "$value": "{duration.1000}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "@mild-ui/primitives",
   "version": "1.2.0",
-  "description": "Framework-agnostic, accessible UI primitives for mild-ui: checkbox, radio group, switch, listbox, toggle group, tabs, accordion, dialog, tooltip, toast timer and field",
+  "description": "Framework-agnostic, accessible UI primitives for mild-ui: checkbox, radio group, switch, listbox, toggle group, tabs, accordion, dialog, tooltip, popover, hover card, menu, slider, number input, PIN input, calendar, time field, combobox, tags input, color picker, file upload, clipboard, hotkey, toast timer and field, plus the overlay stack, a positioner and cached Intl formatters",
   "keywords": [
     "accessibility",
     "a11y",
@@ -72,6 +72,74 @@
     "./toast": {
       "types": "./dist/toast.d.ts",
       "default": "./dist/toast.js"
+    },
+    "./popover": {
+      "types": "./dist/popover.d.ts",
+      "default": "./dist/popover.js"
+    },
+    "./hover-card": {
+      "types": "./dist/hover-card.d.ts",
+      "default": "./dist/hover-card.js"
+    },
+    "./menu": {
+      "types": "./dist/menu.d.ts",
+      "default": "./dist/menu.js"
+    },
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "default": "./dist/slider.js"
+    },
+    "./number-input": {
+      "types": "./dist/number-input.d.ts",
+      "default": "./dist/number-input.js"
+    },
+    "./pin-input": {
+      "types": "./dist/pin-input.d.ts",
+      "default": "./dist/pin-input.js"
+    },
+    "./combobox": {
+      "types": "./dist/combobox.d.ts",
+      "default": "./dist/combobox.js"
+    },
+    "./tags-input": {
+      "types": "./dist/tags-input.d.ts",
+      "default": "./dist/tags-input.js"
+    },
+    "./color-picker": {
+      "types": "./dist/color-picker.d.ts",
+      "default": "./dist/color-picker.js"
+    },
+    "./file-upload": {
+      "types": "./dist/file-upload.d.ts",
+      "default": "./dist/file-upload.js"
+    },
+    "./clipboard": {
+      "types": "./dist/clipboard.d.ts",
+      "default": "./dist/clipboard.js"
+    },
+    "./hotkey": {
+      "types": "./dist/hotkey.d.ts",
+      "default": "./dist/hotkey.js"
+    },
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "default": "./dist/calendar.js"
+    },
+    "./time-field": {
+      "types": "./dist/time-field.d.ts",
+      "default": "./dist/time-field.js"
+    },
+    "./overlay-stack": {
+      "types": "./dist/overlay-stack.d.ts",
+      "default": "./dist/overlay-stack.js"
+    },
+    "./positioner": {
+      "types": "./dist/positioner.d.ts",
+      "default": "./dist/positioner.js"
+    },
+    "./intl": {
+      "types": "./dist/intl.d.ts",
+      "default": "./dist/intl.js"
     },
     "./package.json": "./package.json"
   },

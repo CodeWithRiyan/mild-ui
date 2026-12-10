@@ -15,6 +15,7 @@ import { useMachine } from "../../hooks/useMachine";
 import { useHydrated } from "../../hooks/useHydrated";
 import { CloseButton } from "../CloseButton";
 import { StatusIcon } from "../icons";
+import { assignRef } from "../../utils/refs";
 
 export interface ToastContextValue {
   /** Shows a toast and returns its id. */
@@ -155,6 +156,8 @@ export const ToastRegion = React.forwardRef<HTMLDivElement, ToastRegionProps>(
       role="region"
       aria-label={label}
       data-placement={placement}
+      // A click on a toast is not an outside click of an open dialog (see the overlay stack).
+      data-mild-overlay-branch=""
       className={cn("mild-toast-region", `mild-toast-region--${placement}`, className)}
       {...rest}
     >
@@ -208,8 +211,7 @@ export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
     const composedRef = React.useCallback(
       (element: HTMLDivElement | null) => {
         machine.ref(element);
-        if (typeof ref === "function") ref(element);
-        else if (ref) ref.current = element;
+        assignRef(ref, element);
       },
       [machine, ref],
     );

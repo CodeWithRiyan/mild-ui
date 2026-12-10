@@ -2,11 +2,12 @@ import { h } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { closeButtonCases } from "@mild-ui/test-cases/close-button";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { CloseButton } from "./index";
 
-runComponentCases(closeButtonCases, (c) => h(CloseButton, caseProps(c)));
+runComponentCases(closeButtonCases, rendererFor(closeButtonCases));
 
 describe("CloseButton", () => {
   it("is a ghost icon button named Close with an X glyph", async () => {

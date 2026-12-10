@@ -1,0 +1,72 @@
+{
+  "component": {
+    "code": {
+      "$description": "Code (.mild-code): subtle, solid and outline variants; block.radius is the code block.",
+      "radius": {
+        "$value": "{radius.sm}"
+      },
+      "subtle": {
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        }
+      },
+      "solid": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.accent-foreground}"
+        }
+      },
+      "outline": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        }
+      },
+      "font-family-mono": {
+        "$value": "{font.family.mono}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "block": {
+        "radius": {
+          "$value": "{radius.md}"
+        }
+      }
+    }
+  }
+}

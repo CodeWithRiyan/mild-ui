@@ -6,12 +6,13 @@ import { render, screen, within } from "@testing-library/vue";
 import { fireEvent as dtl } from "@testing-library/dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { toastCases } from "@mild-ui/test-cases/toast";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Toast, ToastProvider, ToastRegion, useToast, type ToastContextValue } from "./index";
 import type { ToastOptions } from "../../types/toast";
 
-runComponentCases(toastCases, (c) => h(Toast, caseProps(c), () => c.children));
+runComponentCases(toastCases, rendererFor(toastCases));
 
 /** Exposes the toast API to the test. */
 let api: ToastContextValue;

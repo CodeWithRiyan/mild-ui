@@ -1,0 +1,50 @@
+{
+  "component": {
+    "image": {
+      "$description": "Image (.mild-image, .mild-image-frame): frame.background shows while loading, fallback is the placeholder after an error; radius-* are the radius modifiers.",
+      "frame": {
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "fallback": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "space-16": {
+        "$value": "{space.16}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "radius-none": {
+        "$value": "{radius.none}"
+      },
+      "radius-sm": {
+        "$value": "{radius.sm}"
+      },
+      "radius-md": {
+        "$value": "{radius.md}"
+      },
+      "radius-lg": {
+        "$value": "{radius.lg}"
+      },
+      "radius-xl": {
+        "$value": "{radius.xl}"
+      },
+      "radius-full": {
+        "$value": "{radius.full}"
+      }
+    }
+  }
+}

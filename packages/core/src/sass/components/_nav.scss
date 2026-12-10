@@ -3,8 +3,8 @@
 /// @group components
 
 .mild-nav {
-  font-size: var(--mild-font-size-sm);
-  line-height: var(--mild-line-height-normal);
+  font-size: var(--mild-nav-font-size-sm);
+  line-height: var(--mild-nav-line-height-normal);
   max-width: 100%;
 
   &--horizontal {
@@ -19,18 +19,18 @@
   }
 
   &--underline.mild-nav--horizontal {
-    border-bottom: var(--mild-border-width) solid var(--mild-border);
+    border-bottom: var(--mild-nav-border-width) solid var(--mild-nav-border);
   }
 
   &--underline.mild-nav--vertical {
-    border-left: var(--mild-border-width) solid var(--mild-border);
+    border-left: var(--mild-nav-border-width) solid var(--mild-nav-border);
   }
 }
 
 .mild-nav__list {
   display: flex;
   align-items: stretch;
-  gap: var(--mild-space-1);
+  gap: var(--mild-nav-space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -56,32 +56,32 @@
   display: inline-flex;
   align-items: center;
   flex: 1;
-  padding: var(--mild-space-2) var(--mild-space-3);
-  color: var(--mild-muted-foreground);
-  font-weight: var(--mild-font-weight-medium);
+  padding: var(--mild-nav-space-2) var(--mild-nav-space-3);
+  color: var(--mild-nav-link-foreground);
+  font-weight: var(--mild-nav-font-weight-medium);
   white-space: nowrap;
   text-decoration: none;
-  border: var(--mild-border-width) solid transparent;
-  border-radius: var(--mild-radius-md);
-  transition: var(--mild-transition-colors);
+  border: var(--mild-nav-border-width) solid transparent;
+  border-radius: var(--mild-nav-radius);
+  transition: var(--mild-nav-transition-colors);
 
   &:hover {
-    color: var(--mild-foreground);
+    color: var(--mild-nav-link-hover-foreground);
   }
 
   &:focus-visible {
-    outline: var(--mild-outline-width) solid var(--mild-ring);
-    outline-offset: var(--mild-ring-offset-width);
+    outline: var(--mild-nav-outline-width) solid var(--mild-nav-ring);
+    outline-offset: var(--mild-nav-ring-offset-width);
   }
 
   &--active,
   &--active:hover {
-    color: var(--mild-foreground);
+    color: var(--mild-nav-link-active-foreground);
   }
 
   &--disabled,
   &--disabled:hover {
-    color: var(--mild-muted-foreground);
+    color: var(--mild-nav-link-disabled-foreground);
     opacity: 0.5;
     cursor: not-allowed;
   }
@@ -89,15 +89,15 @@
 
 .mild-nav--pills {
   .mild-nav-link:hover:not(.mild-nav-link--disabled) {
-    background-color: var(--mild-accent);
-    color: var(--mild-accent-foreground);
+    background-color: var(--mild-nav-pills-hover-background);
+    color: var(--mild-nav-pills-hover-foreground);
   }
 
   .mild-nav-link--active,
   .mild-nav-link--active:hover {
     // primary-700 (not the accent): white on the accent shade is below 4.5:1.
-    background-color: var(--mild-color-primary-700);
-    color: var(--mild-color-white);
+    background-color: var(--mild-nav-pills-active-background);
+    color: var(--mild-nav-pills-active-foreground);
   }
 }
 
@@ -108,17 +108,17 @@
 
   &.mild-nav--horizontal .mild-nav-link {
     // Overlaps the nav's bottom border so the active bar replaces it without shifting layout.
-    margin-bottom: calc(-1 * var(--mild-border-width));
-    border-bottom: calc(var(--mild-border-width) * 2) solid transparent;
+    margin-bottom: calc(-1 * var(--mild-nav-border-width));
+    border-bottom: calc(var(--mild-nav-border-width) * 2) solid transparent;
   }
 
   &.mild-nav--vertical .mild-nav-link {
-    margin-left: calc(-1 * var(--mild-border-width));
-    border-left: calc(var(--mild-border-width) * 2) solid transparent;
+    margin-left: calc(-1 * var(--mild-nav-border-width));
+    border-left: calc(var(--mild-nav-border-width) * 2) solid transparent;
   }
 
   .mild-nav-link--active {
-    border-color: var(--mild-color-accent);
+    border-color: var(--mild-nav-underline-active-border);
     border-top-color: transparent;
     border-right-color: transparent;
   }
@@ -135,7 +135,7 @@
 @media (prefers-contrast: high) {
   .mild-nav-link--active {
     text-decoration: underline;
-    text-underline-offset: var(--mild-space-1);
+    text-underline-offset: var(--mild-nav-space-1);
   }
 
   .mild-nav--pills .mild-nav-link--active {

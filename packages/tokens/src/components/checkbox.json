@@ -1,0 +1,103 @@
+{
+  "component": {
+    "checkbox": {
+      "$description": "Checkbox (.mild-checkbox): the box. checked.foreground is the check mark, drawn on checked.background.",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.sm}"
+      },
+      "checked": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.accent-foreground}"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        },
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.accent-hover}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.accent-hover}"
+          }
+        }
+      },
+      "hover": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.accent-soft}"
+        }
+      },
+      "invalid": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "error": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "readonly": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.gray.50}"
+        }
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      }
+    }
+  }
+}

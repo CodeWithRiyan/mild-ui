@@ -1,0 +1,183 @@
+{
+  "component": {
+    "select": {
+      "$description": "Select (.mild-select-*): background, foreground, border and focus are the trigger; content is the listbox, item its options.",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{input}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "hover": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.accent-soft}"
+        }
+      },
+      "error": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "disabled": {
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "placeholder": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "icon": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "content": {
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{popover}"
+        },
+        "radius": {
+          "$value": "{radius.md}"
+        }
+      },
+      "item": {
+        "highlighted": {
+          "background": {
+            "$type": "color",
+            "$value": "{accent}"
+          }
+        },
+        "selected": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          }
+        },
+        "radius": {
+          "$value": "{radius.sm}"
+        }
+      },
+      "label": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "separator": {
+        "fill": {
+          "$type": "color",
+          "$value": "{border}"
+        }
+      },
+      "readonly": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.gray.50}"
+        }
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "transition-transform": {
+        "$value": "{transition.transform}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "shadow-lg": {
+        "$value": "{shadow.lg}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "space-3-5": {
+        "$value": "{space.3-5}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "transition-shadow": {
+        "$value": "{transition.shadow}"
+      },
+      "duration-150": {
+        "$value": "{duration.150}"
+      },
+      "duration-75": {
+        "$value": "{duration.75}"
+      }
+    }
+  }
+}

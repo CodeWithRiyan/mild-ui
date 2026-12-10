@@ -1,0 +1,63 @@
+// packages/core/src/sass/components/_rating.scss
+/// Rating: a radio group of stars (or, read-only, an image of them), filled up to the value.
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-rating {
+  --mild-rating-star-size: var(--mild-rating-space-6);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mild-rating-space-0-5);
+  color: var(--mild-rating-foreground);
+
+  &--sm {
+    --mild-rating-star-size: var(--mild-rating-space-4);
+  }
+
+  &--lg {
+    --mild-rating-star-size: var(--mild-rating-space-8);
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+  }
+}
+
+.mild-rating__star {
+  @include base.component-base;
+  @include base.focus-ring("rating");
+
+  display: inline-flex;
+  padding: 0;
+  color: var(--mild-rating-star-empty);
+  border-radius: var(--mild-rating-radius);
+  transition: var(--mild-rating-transition-colors);
+
+  svg {
+    width: var(--mild-rating-star-size);
+    height: var(--mild-rating-star-size);
+  }
+
+  &[data-filled] {
+    color: var(--mild-rating-star-filled);
+
+    svg {
+      fill: currentColor;
+    }
+  }
+
+  &[data-highlighted] {
+    color: var(--mild-rating-star-hover);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  // Read-only stars are an image: no pointer, no focus.
+  .mild-rating--readonly & {
+    cursor: default;
+  }
+}

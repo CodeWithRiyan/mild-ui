@@ -23,7 +23,7 @@ export const textareaCases: ComponentCases = {
     },
     {
       name: "filled small textarea without resize handle",
-      props: { variant: "filled", size: "sm", resize: "none", rows: 5 },
+      props: { "aria-label": "Message", variant: "filled", size: "sm", resize: "none", rows: 5 },
       query: { role: "textbox" },
       expected: {
         classes: ["mild-textarea--filled", "mild-textarea--sm", "mild-textarea--resize-none"],
@@ -33,13 +33,19 @@ export const textareaCases: ComponentCases = {
     },
     {
       name: "auto-resize textarea",
-      props: { autoResize: true },
+      props: { "aria-label": "Message", autoResize: true },
       query: { role: "textbox" },
       expected: { classes: ["mild-textarea--auto-resize"] },
     },
     {
       name: "invalid, required, read-only and disabled states reach the DOM",
-      props: { isInvalid: true, isRequired: true, isReadOnly: true, isDisabled: true },
+      props: {
+        "aria-label": "Message",
+        isInvalid: true,
+        isRequired: true,
+        isReadOnly: true,
+        isDisabled: true,
+      },
       query: { selector: "textarea" },
       expected: {
         classes: [
@@ -53,7 +59,7 @@ export const textareaCases: ComponentCases = {
     },
     {
       name: "custom className is merged",
-      props: { className: "custom-textarea" },
+      props: { "aria-label": "Message", className: "custom-textarea" },
       query: { role: "textbox" },
       expected: { classes: ["mild-textarea", "custom-textarea"] },
     },

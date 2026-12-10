@@ -1,0 +1,25 @@
+// packages/core/src/sass/components/_date-time-picker.scss
+/// DateTimePicker: a DatePicker, a TimePicker and the time zone they are read in, side by side
+/// (wrapping on narrow screens).
+/// @group components
+
+.mild-date-time-picker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mild-date-time-picker-space-2);
+  font-size: var(--mild-date-time-picker-font-size-sm);
+}
+
+.mild-date-time-picker__date {
+  width: var(--mild-date-time-picker-space-40);
+}
+
+.mild-date-time-picker__zone {
+  font-size: var(--mild-date-time-picker-font-size-xs);
+  color: var(--mild-date-time-picker-zone-foreground);
+}
+
+.mild-date-time-picker__time {
+  flex: none;
+}

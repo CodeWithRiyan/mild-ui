@@ -56,13 +56,13 @@
   },
   "accent": {
     "$type": "color",
-    "$value": "{color.gray.900}",
-    "$description": "New theme, not present in @mild-ui/core. A solid near-black block instead of a subtle tint, so the accented state stays unambiguous."
+    "$value": "{color.gray.300}",
+    "$description": "Hover and pressed surfaces (accordion rows, select options, the filled input, pressed toggles) draw foreground and muted-foreground text on accent, not just accent-foreground. Those are pure black in this theme, so accent is a light gray that keeps every one of them readable (14.25:1 with black), still one step darker than muted so the state shows. It used to be color.gray.900, which left that text at 1.18:1; see packages/react/src/theme-contrast.test.ts."
   },
   "accent-foreground": {
     "$type": "color",
-    "$value": "#ffffff",
-    "$description": "New theme, not present in @mild-ui/core. 17.74:1 on accent."
+    "$value": "#000000",
+    "$description": "Black on the light accent above: 14.25:1."
   },
   "destructive": {
     "$type": "color",
@@ -73,5 +73,206 @@
     "$type": "color",
     "$value": "#ffffff",
     "$description": "New theme, not present in @mild-ui/core. 6.47:1 on destructive."
+  },
+  "color": {
+    "$description": "Palette shades this theme moves. The brand accent (color.accent and its states) and the success, danger/error and warning shades that components use as text on white or as fills behind white text are 2.28:1 to 3.76:1 in the default palette, so high contrast maps them to the dark end of the same hue. Fills that carry dark text (warning-500) keep their shade.",
+    "accent": {
+      "$type": "color",
+      "$value": "{color.primary.800}",
+      "$description": "7.56:1 with white, 6.59:1 on accent-muted (the hover tint), 4.54:1 on accent-soft (the pressed tint)."
+    },
+    "accent-hover": {
+      "$type": "color",
+      "$value": "{color.primary.900}",
+      "$description": "Hover shade of accent, 9.46:1 with white."
+    },
+    "accent-active": {
+      "$type": "color",
+      "$value": "{color.primary.950}",
+      "$description": "Pressed shade of accent, 13.88:1 with white."
+    },
+    "success": {
+      "$description": "500/600/700 are fills behind white text and text on white or on success-50/100 tints.",
+      "500": {
+        "$type": "color",
+        "$value": "{color.green.800}",
+        "$description": "7.13:1 with white, 6.49:1 on success-100."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.green.900}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.green.950}"
+      }
+    },
+    "danger": {
+      "$description": "500/600/700 are fills behind white text and text on white or on the 50/100 tints.",
+      "500": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "6.47:1 with white, 5.30:1 on danger-100."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.red.800}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.red.900}"
+      }
+    },
+    "error": {
+      "$description": "500/600/700 are fills behind white text and text on white or on the 50/100 tints. Same shades as danger.",
+      "500": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "6.47:1 with white, 5.30:1 on danger-100."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.red.800}"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.red.900}"
+      }
+    },
+    "warning": {
+      "$description": "Only 600, the warning text color (outline, ghost and link buttons, Heading, Text, toast icons). 500 stays: it is a fill behind dark text.",
+      "600": {
+        "$type": "color",
+        "$value": "{color.yellow.800}",
+        "$description": "6.85:1 on white, 6.38:1 on warning-100."
+      }
+    }
+  },
+  "component": {
+    "$description": "Component tokens this theme overrides where the semantic shades above cannot serve both of a token's uses: info fills and icons (info is the blue primitive palette, which the primary palette also aliases), the gray solid button, the secondary button text, and the solid warning button, whose hover and pressed fills carry dark text and so have to stay light.",
+    "alert": {
+      "solid": {
+        "info": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.blue.800}",
+            "$description": "7.56:1 with white."
+          }
+        }
+      }
+    },
+    "badge": {
+      "solid": {
+        "info": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.blue.800}"
+          }
+        }
+      }
+    },
+    "tag": {
+      "solid": {
+        "info": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.blue.800}"
+          }
+        }
+      }
+    },
+    "toast": {
+      "info": {
+        "icon": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.blue.800}"
+          }
+        }
+      }
+    },
+    "button": {
+      "solid": {
+        "gray": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.gray.600}",
+            "$description": "7.56:1 with white (gray-400 is 2.54:1)."
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.gray.600}"
+          },
+          "hover": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.gray.700}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{color.gray.700}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.gray.800}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{color.gray.800}"
+            }
+          }
+        },
+        "warning": {
+          "hover": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.warning.400}",
+              "$description": "Lighter than the resting warning-500 here: the text on it is dark."
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{color.warning.400}"
+            }
+          },
+          "active": {
+            "background": {
+              "$type": "color",
+              "$value": "{color.warning.300}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{color.warning.300}"
+            }
+          }
+        }
+      },
+      "outline": {
+        "secondary": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.gray.600}",
+            "$description": "gray-500 is 4.39:1 on the pressed gray-100 fill."
+          }
+        }
+      },
+      "ghost": {
+        "secondary": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.gray.600}"
+          }
+        }
+      },
+      "link": {
+        "secondary": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.gray.600}"
+          }
+        }
+      }
+    }
   }
 }

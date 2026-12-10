@@ -1,6 +1,7 @@
-import * as React from "react";
+// Flex/Flex.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { flexCases } from "@mild-ui/test-cases/flex";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Flex, type FlexProps } from "./Flex";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(flexCases, (c) => <Flex {...(c.props as FlexProps)}>{c.children}</Flex>);
+runComponentCases(flexCases, rendererFor(flexCases));

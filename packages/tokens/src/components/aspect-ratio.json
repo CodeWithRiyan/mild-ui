@@ -1,0 +1,7 @@
+{
+  "component": {
+    "aspect-ratio": {
+      "$description": "AspectRatio (.mild-aspect-ratio) is layout only and paints no surface, so it has no tokens. Its one property, --mild-aspect-ratio, is written inline by the component."
+    }
+  }
+}

@@ -1,0 +1,63 @@
+// packages/core/src/sass/components/_pin-input.scss
+/// PinInput: one box per character of a code.
+/// @group components
+
+.mild-pin-input {
+  --mild-pin-input-box-size: var(--mild-pin-input-space-10);
+
+  display: inline-flex;
+  gap: var(--mild-pin-input-space-2);
+
+  &--sm {
+    --mild-pin-input-box-size: var(--mild-pin-input-space-8);
+  }
+
+  &--lg {
+    --mild-pin-input-box-size: var(--mild-pin-input-space-12);
+  }
+}
+
+.mild-pin-input__field {
+  width: var(--mild-pin-input-box-size);
+  height: var(--mild-pin-input-box-size);
+  padding: 0;
+  font-family: var(--mild-pin-input-font-family-mono);
+  font-size: var(--mild-pin-input-font-size-lg);
+  font-weight: var(--mild-pin-input-font-weight-semibold);
+  text-align: center;
+  color: var(--mild-pin-input-foreground);
+  background-color: var(--mild-pin-input-background);
+  border: var(--mild-pin-input-border-width) solid var(--mild-pin-input-border);
+  border-radius: var(--mild-pin-input-radius);
+  caret-color: var(--mild-pin-input-focus);
+  transition: var(--mild-pin-input-transition-colors);
+
+  .mild-pin-input--sm & {
+    font-size: var(--mild-pin-input-font-size-sm);
+  }
+
+  &::placeholder {
+    color: var(--mild-pin-input-placeholder);
+  }
+
+  // Set by the primitive on boxes that hold a character.
+  &[data-filled] {
+    border-color: var(--mild-pin-input-filled-border);
+  }
+
+  &:focus {
+    border-color: var(--mild-pin-input-focus);
+    outline: var(--mild-pin-input-outline-width) solid var(--mild-pin-input-ring);
+    outline-offset: var(--mild-pin-input-ring-offset-width);
+  }
+
+  &:disabled {
+    background-color: var(--mild-pin-input-disabled-background);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  [data-invalid] > & {
+    border-color: var(--mild-pin-input-invalid-border);
+  }
+}

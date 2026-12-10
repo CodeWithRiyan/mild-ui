@@ -1,0 +1,17 @@
+{
+  "border-width": {
+    "$type": "dimension",
+    "$value": "1px",
+    "$description": "Hairline border width. Source: --mild-border-width in the :root block of packages/core/src/sass/index.scss."
+  },
+  "outline-width": {
+    "$type": "dimension",
+    "$value": "2px",
+    "$description": "Width of the keyboard focus ring. Source: --mild-outline-width in packages/core/src/sass/index.scss."
+  },
+  "ring-offset-width": {
+    "$type": "dimension",
+    "$value": "2px",
+    "$description": "Gap between a component and its focus ring. Source: --mild-ring-offset-width in packages/core/src/sass/index.scss."
+  }
+}

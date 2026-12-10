@@ -2,21 +2,13 @@ import { defineComponent, h, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { tabsCases } from "@mild-ui/test-cases/tabs";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./index";
 
-runComponentCases(tabsCases, (c) =>
-  h(Tabs, caseProps(c), () => [
-    h(TabsList, () => [
-      h(TabsTrigger, { value: "one" }, () => "One"),
-      h(TabsTrigger, { value: "two" }, () => "Two"),
-    ]),
-    h(TabsContent, { value: "one" }, () => "Panel one"),
-    h(TabsContent, { value: "two" }, () => "Panel two"),
-  ]),
-);
+runComponentCases(tabsCases, rendererFor(tabsCases));
 
 function renderTabs(props: Record<string, unknown> = {}) {
   return render(

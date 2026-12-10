@@ -2,23 +2,13 @@ import { defineComponent, h, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { accordionCases } from "@mild-ui/test-cases/accordion";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./index";
 
-runComponentCases(accordionCases, (c) =>
-  h(Accordion, caseProps(c), () => [
-    h(AccordionItem, { value: "a" }, () => [
-      h(AccordionTrigger, () => "Item A"),
-      h(AccordionContent, () => "Body A"),
-    ]),
-    h(AccordionItem, { value: "b" }, () => [
-      h(AccordionTrigger, () => "Item B"),
-      h(AccordionContent, () => "Body B"),
-    ]),
-  ]),
-);
+runComponentCases(accordionCases, rendererFor(accordionCases));
 
 function renderAccordion(props: Record<string, unknown> = {}) {
   return render(

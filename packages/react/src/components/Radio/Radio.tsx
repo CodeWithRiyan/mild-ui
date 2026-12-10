@@ -6,6 +6,7 @@ import { radioVariants, radioLabelVariants } from "../../utils/radio";
 import { cn } from "../../utils";
 import { useMachine } from "../../hooks/useMachine";
 import { DotIcon } from "../icons";
+import { assignRef } from "../../utils/refs";
 
 interface RadioGroupContextValue {
   value: string | null;
@@ -76,8 +77,7 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>((props, ref
   const composedRef = React.useCallback(
     (element: HTMLDivElement | null) => {
       machine.ref(element);
-      if (typeof ref === "function") ref(element);
-      else if (ref) ref.current = element;
+      assignRef(ref, element);
     },
     [machine, ref],
   );
@@ -137,8 +137,7 @@ const RadioGroupItem = React.forwardRef<HTMLSpanElement, RadioGroupItemProps>((p
   const composedRef = React.useCallback(
     (element: HTMLSpanElement | null) => {
       radioRef.current = element;
-      if (typeof ref === "function") ref(element);
-      else if (ref) ref.current = element;
+      assignRef(ref, element);
     },
     [ref],
   );

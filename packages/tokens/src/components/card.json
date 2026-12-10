@@ -1,0 +1,141 @@
+{
+  "component": {
+    "card": {
+      "$description": "Card (.mild-card and its header, title, description, content, footer, media and overlay parts). The card's text color is the semantic --mild-card-foreground role itself (semantics/light.json and the other themes), which is already inside the --mild-card-* namespace, so there is no card.foreground token: it would have the same CSS name. Overlay start/end are the gradient stops of the image overlay.",
+      "background": {
+        "$type": "color",
+        "$value": "{card}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "radius": {
+        "$value": "{radius.lg}"
+      },
+      "filled": {
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        }
+      },
+      "title": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        }
+      },
+      "description": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "overlay": {
+        "start": {
+          "$type": "color",
+          "$value": "{color.black-alpha.0}"
+        },
+        "end": {
+          "$type": "color",
+          "$value": "{color.black-alpha.60}"
+        },
+        "dark": {
+          "start": {
+            "$type": "color",
+            "$value": "{color.black-alpha.30}"
+          },
+          "end": {
+            "$type": "color",
+            "$value": "{color.black-alpha.80}"
+          }
+        },
+        "light": {
+          "start": {
+            "$type": "color",
+            "$value": "{color.white-alpha.10}"
+          },
+          "end": {
+            "$type": "color",
+            "$value": "{color.white-alpha.70}"
+          }
+        }
+      },
+      "error": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "readonly": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.gray.50}"
+        }
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "shadow-sm": {
+        "$value": "{shadow.sm}"
+      },
+      "shadow-lg": {
+        "$value": "{shadow.lg}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "shadow-md": {
+        "$value": "{shadow.md}"
+      },
+      "transition-all": {
+        "$value": "{transition.all}"
+      },
+      "space-px": {
+        "$value": "{space.px}"
+      },
+      "font-size-lg": {
+        "$value": "{font.size.lg}"
+      },
+      "font-weight-semibold": {
+        "$value": "{font.weight.semibold}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "line-height-tight": {
+        "$value": "{line-height.tight}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "font-size-xl": {
+        "$value": "{font.size.xl}"
+      },
+      "font-size-2xl": {
+        "$value": "{font.size.2xl}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "line-height-relaxed": {
+        "$value": "{line-height.relaxed}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      }
+    }
+  }
+}

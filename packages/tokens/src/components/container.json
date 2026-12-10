@@ -1,0 +1,25 @@
+{
+  "component": {
+    "container": {
+      "$description": "Container (.mild-container) is layout only and paints no surface: its tokens are the max widths (one per size) and the side padding.",
+      "breakpoint-lg": {
+        "$value": "{breakpoint.lg}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "breakpoint-sm": {
+        "$value": "{breakpoint.sm}"
+      },
+      "breakpoint-md": {
+        "$value": "{breakpoint.md}"
+      },
+      "breakpoint-xl": {
+        "$value": "{breakpoint.xl}"
+      },
+      "breakpoint-2xl": {
+        "$value": "{breakpoint.2xl}"
+      }
+    }
+  }
+}

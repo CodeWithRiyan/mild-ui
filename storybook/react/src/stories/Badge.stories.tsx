@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { useState } from "react";
-import { Badge, Tag } from "@mild-ui/react";
+import { Badge } from "@mild-ui/react";
 
 const meta = {
   title: "Data Display/Badge",
@@ -11,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Small inline status label (`Badge`, static text) and a removable label (`Tag`, whose close button is a real button named after the label).",
+          "Small inline status label (static text). For a removable label use `Tag` (Data Display/Tag).",
       },
     },
   },
@@ -53,32 +52,4 @@ export const Variants = {
       </Badge>
     </div>
   ),
-} satisfies Story;
-
-function TagsDemo() {
-  const [tags, setTags] = useState(["Design", "Engineering", "Research"]);
-  return (
-    <div className="flex flex-wrap gap-2">
-      {tags.map((tag) => (
-        <Tag
-          key={tag}
-          colorScheme="primary"
-          onClose={() => setTags((current) => current.filter((t) => t !== tag))}
-        >
-          {tag}
-        </Tag>
-      ))}
-      <Tag variant="solid" pill>
-        Static
-      </Tag>
-      <Tag onClose={() => undefined} disabled>
-        Disabled
-      </Tag>
-    </div>
-  );
-}
-
-export const Tags = {
-  name: "Tag",
-  render: () => <TagsDemo />,
 } satisfies Story;

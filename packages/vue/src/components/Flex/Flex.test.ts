@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { flexCases } from "@mild-ui/test-cases/flex";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Flex } from "./index";
 
-runComponentCases(flexCases, (c) => h(Flex, caseProps(c), () => c.children));
+runComponentCases(flexCases, rendererFor(flexCases));
 
 describe("Flex", () => {
   it("renders a row div without inline style by default", () => {

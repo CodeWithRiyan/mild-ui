@@ -1,24 +1,7 @@
-import * as React from "react";
+// Dialog/Dialog.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { dialogCases } from "@mild-ui/test-cases/dialog";
 import { runComponentCases } from "../../test-utils/run-cases";
-import {
-  Dialog,
-  DialogCloseButton,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  type DialogProps,
-} from "./Dialog";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(dialogCases, (c) => (
-  <Dialog {...(c.props as DialogProps)}>
-    <DialogContent>
-      <DialogHeader>
-        <DialogTitle>Edit profile</DialogTitle>
-        <DialogCloseButton />
-      </DialogHeader>
-      <DialogDescription>Make changes.</DialogDescription>
-    </DialogContent>
-  </Dialog>
-));
+runComponentCases(dialogCases, rendererFor(dialogCases));

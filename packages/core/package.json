@@ -39,6 +39,7 @@
     "./css/utilities/min": "./dist/mild-utilities.min.css",
     "./themes/light": "./dist/themes/light.css",
     "./themes/dark": "./dist/themes/dark.css",
+    "./themes/high-contrast": "./dist/themes/high-contrast.css",
     "./tokens": "./dist/tokens.json",
     "./scss": "./src/sass/index.scss",
     "./scss/utilities": "./src/sass/mild-utilities.scss",
@@ -46,7 +47,8 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "pnpm run build:sass",
+    "build": "pnpm run build:tokens && pnpm run build:sass",
+    "build:tokens": "node scripts/sync-tokens.js",
     "build:sass": "node scripts/build-sass.js",
     "dev": "pnpm run sass:watch",
     "sass:watch": "node scripts/watch-sass.js",
@@ -56,9 +58,11 @@
     "docs:build": "pnpm run docs:generate",
     "docs:serve": "pnpm run docs:generate && serve docs -p 3001",
     "docs:watch": "nodemon --watch src --ext scss --exec \"pnpm docs:generate\"",
-    "dev:full": "concurrently \"pnpm run sass:watch\" \"pnpm run docs:serve\""
+    "dev:full": "concurrently \"pnpm run sass:watch\" \"pnpm run docs:serve\"",
+    "check:tokens": "node scripts/sync-tokens.js --check"
   },
   "devDependencies": {
+    "@mild-ui/tokens": "workspace:*",
     "autoprefixer": "^10.6.2",
     "chokidar": "^4.0.3",
     "concurrently": "^8.2.2",

@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { kbdCases } from "@mild-ui/test-cases/kbd";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Kbd } from "./index";
 
-runComponentCases(kbdCases, (c) => h(Kbd, caseProps(c), () => c.children));
+runComponentCases(kbdCases, rendererFor(kbdCases));
 
 describe("Kbd", () => {
   it("renders a kbd element at the medium size", () => {

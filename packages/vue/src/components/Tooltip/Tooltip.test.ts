@@ -1,4 +1,4 @@
-import { defineComponent, h, nextTick } from "vue";
+import { defineComponent, h, nextTick, ref } from "vue";
 import { render, screen } from "@testing-library/vue";
 // The synchronous DOM Testing Library events: the Vue wrapper's async `fireEvent` awaits
 // `waitFor`, which under vitest fake timers mixes real and fake timers and cancels the
@@ -6,15 +6,14 @@ import { render, screen } from "@testing-library/vue";
 import { fireEvent as dtl } from "@testing-library/dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { tooltipCases } from "@mild-ui/test-cases/tooltip";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Tooltip } from "./index";
 import { Button } from "../Button";
 
-runComponentCases(tooltipCases, (c) =>
-  h(Tooltip, caseProps(c), () => h("button", { type: "button" }, "Save")),
-);
+runComponentCases(tooltipCases, rendererFor(tooltipCases));
 
 describe("Tooltip (WAI-ARIA tooltip pattern)", () => {
   beforeEach(() => {
@@ -102,6 +101,30 @@ describe("Tooltip (WAI-ARIA tooltip pattern)", () => {
     expect(button).toHaveAttribute("aria-describedby", "tip");
   });
 
+  it("keeps the open state when a delay change recreates the behaviour", async () => {
+    const delay = ref(300);
+    render(
+      asComponent(() =>
+        h(Tooltip, { label: "Tip", openDelay: delay.value }, () =>
+          h("button", { type: "button" }, "Save"),
+        ),
+      ),
+    );
+    const button = screen.getByRole("button");
+    dtl.focus(button);
+    await nextTick();
+    expect(screen.getByRole("tooltip")).toBeVisible();
+
+    delay.value = 500;
+    await nextTick();
+    await nextTick();
+    expect(screen.getByRole("tooltip")).toBeVisible();
+    // The new instance knows it is open, so blur still hides it.
+    dtl.blur(button);
+    await nextTick();
+    expect(screen.getByRole("tooltip", { hidden: true })).toHaveAttribute("hidden");
+  });
+
   it("renders only the child when disabled", () => {
     render(
       h(Tooltip, { label: "Tip", disabled: true }, () => h("button", { type: "button" }, "Save")),
@@ -133,6 +156,60 @@ describe("Tooltip (WAI-ARIA tooltip pattern)", () => {
       render(asComponent(() => h(Tooltip, { label: "Tip" }, () => [h("b", "a"), h("b", "b")]))),
     ).toThrow("exactly one child");
     warn.mockRestore();
+  });
+});
+
+describe("Tooltip placement (positioner)", () => {
+  function fakeRect(element: Element, x: number, y: number, width: number, height: number) {
+    vi.spyOn(element, "getBoundingClientRect").mockReturnValue({
+      x,
+      y,
+      width,
+      height,
+      left: x,
+      top: y,
+      right: x + width,
+      bottom: y + height,
+      toJSON: () => ({}),
+    } as DOMRect);
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("places the bubble on its side once it shows, and flips when there is no room", async () => {
+    const placement = ref<"top" | "right">("top");
+    render(
+      asComponent(() =>
+        h(Tooltip, { label: "Tip", placement: placement.value }, () =>
+          h("button", { type: "button" }, "Save"),
+        ),
+      ),
+    );
+    const button = screen.getByRole("button");
+    const tooltip = screen.getByRole("tooltip", { hidden: true });
+    fakeRect(button, 400, 300, 100, 40);
+    fakeRect(tooltip, 0, 0, 60, 24);
+
+    dtl.focus(button);
+    await nextTick();
+    expect(tooltip).toHaveAttribute("data-side", "top");
+    expect(tooltip.style.left).toBe("420px");
+    expect(tooltip.style.top).toBe("268px");
+
+    // Near the top of the viewport: no room above, so it shows below.
+    dtl.blur(button);
+    await nextTick();
+    fakeRect(button, 400, 4, 100, 40);
+    dtl.focus(button);
+    await nextTick();
+    expect(tooltip).toHaveAttribute("data-side", "bottom");
+
+    // A new placement prop is used on the next update.
+    placement.value = "right";
+    await nextTick();
+    expect(tooltip).toHaveAttribute("data-side", "right");
   });
 });
 

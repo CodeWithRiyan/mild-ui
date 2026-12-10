@@ -2,14 +2,14 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { mapCases } from "@mild-ui/test-cases/map";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { boundingBox, openStreetMapEmbedUrl, openStreetMapUrl } from "../../utils";
 import { Map } from "./index";
-import type { MapProps } from "../../types/data-display";
 
-runComponentCases(mapCases, (c) => h(Map, caseProps<MapProps>(c)));
+runComponentCases(mapCases, rendererFor(mapCases));
 
 const paris = { latitude: 48.8566, longitude: 2.3522 };
 

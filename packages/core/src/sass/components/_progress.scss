@@ -3,14 +3,14 @@
 /// @group components
 
 .mild-progress {
-  --mild-progress-color: var(--mild-color-accent);
+  --mild-progress-color: var(--mild-progress-bar-fill);
 
   position: relative;
   width: 100%;
-  height: var(--mild-space-2);
+  height: var(--mild-progress-space-2);
   overflow: hidden;
-  background-color: var(--mild-muted);
-  border-radius: var(--mild-radius-full);
+  background-color: var(--mild-progress-track-fill);
+  border-radius: var(--mild-progress-radius);
 }
 
 .mild-progress__bar {
@@ -18,57 +18,57 @@
   width: var(--mild-progress-value, 0%);
   background-color: var(--mild-progress-color);
   border-radius: inherit;
-  transition: width var(--mild-duration-300) var(--mild-easing-out);
+  transition: width var(--mild-progress-duration-300) var(--mild-progress-easing-out);
 }
 
 // Sizes
 .mild-progress--xs {
-  height: var(--mild-space-1);
+  height: var(--mild-progress-space-1);
 }
 .mild-progress--sm {
-  height: var(--mild-space-1-5);
+  height: var(--mild-progress-space-1-5);
 }
 .mild-progress--md {
-  height: var(--mild-space-2);
+  height: var(--mild-progress-space-2);
 }
 .mild-progress--lg {
-  height: var(--mild-space-3);
+  height: var(--mild-progress-space-3);
 }
 
 // Color schemes
 .mild-progress--primary {
-  --mild-progress-color: var(--mild-color-accent);
+  --mild-progress-color: var(--mild-progress-bar-fill);
 }
 .mild-progress--success {
-  --mild-progress-color: var(--mild-color-green-500);
+  --mild-progress-color: var(--mild-progress-success-fill);
 }
 .mild-progress--warning {
-  --mild-progress-color: var(--mild-color-yellow-500);
+  --mild-progress-color: var(--mild-progress-warning-fill);
 }
 .mild-progress--danger {
-  --mild-progress-color: var(--mild-color-red-500);
+  --mild-progress-color: var(--mild-progress-danger-fill);
 }
 .mild-progress--info {
-  --mild-progress-color: var(--mild-color-blue-500);
+  --mild-progress-color: var(--mild-progress-info-fill);
 }
 
 // Striped bar
 .mild-progress--striped .mild-progress__bar {
   background-image: linear-gradient(
     45deg,
-    var(--mild-color-white-alpha-20) 25%,
+    var(--mild-progress-stripe-overlay) 25%,
     transparent 25%,
     transparent 50%,
-    var(--mild-color-white-alpha-20) 50%,
-    var(--mild-color-white-alpha-20) 75%,
+    var(--mild-progress-stripe-overlay) 50%,
+    var(--mild-progress-stripe-overlay) 75%,
     transparent 75%,
     transparent
   );
-  background-size: var(--mild-space-4) var(--mild-space-4);
+  background-size: var(--mild-progress-space-4) var(--mild-progress-space-4);
 }
 
 .mild-progress--animated .mild-progress__bar {
-  animation: mild-progress-stripes var(--mild-duration-1000) linear infinite;
+  animation: mild-progress-stripes var(--mild-progress-duration-1000) linear infinite;
 }
 
 // Indeterminate: a bar that slides back and forth
@@ -80,14 +80,14 @@
 
 .mild-progress__label {
   display: block;
-  margin-top: var(--mild-space-1);
-  font-size: var(--mild-font-size-xs);
-  color: var(--mild-muted-foreground);
+  margin-top: var(--mild-progress-space-1);
+  font-size: var(--mild-progress-font-size-xs);
+  color: var(--mild-progress-label-foreground);
 }
 
 @keyframes mild-progress-stripes {
   from {
-    background-position: var(--mild-space-4) 0;
+    background-position: var(--mild-progress-space-4) 0;
   }
   to {
     background-position: 0 0;

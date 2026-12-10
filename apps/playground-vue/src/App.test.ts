@@ -40,11 +40,12 @@ describe("playground page", () => {
     );
 
     // Select, Radio, Checkbox
-    expect(screen.getByRole("combobox")).toBeInTheDocument();
+    expect(document.querySelector(".mild-select-trigger")).toHaveAttribute("role", "combobox");
     expect(screen.getByRole("radiogroup", { name: "Billing cycle" })).toHaveClass(
       "mild-radio-group",
     );
-    expect(screen.getAllByRole("radio")).toHaveLength(2 + 3);
+    // Billing cycle, preferred contact, and the five stars of the rating.
+    expect(screen.getAllByRole("radio")).toHaveLength(2 + 3 + 5);
     // Two form checkboxes, plus the DataTable's select-all and three row checkboxes.
     expect(screen.getAllByRole("checkbox")).toHaveLength(2 + 4);
 
@@ -146,13 +147,15 @@ describe("playground page", () => {
     const { container } = await renderPage();
 
     // Alerts: a dismissible warning (assertive) and a success status
-    const warning = screen.getByRole("alert");
+    const warning = screen
+      .getAllByRole("alert")
+      .find((alert) => alert.classList.contains("mild-alert"))!;
     expect(warning).toHaveClass("mild-alert--warning", "mild-alert--left-accent");
     expect(screen.getByText("Account verified").closest(".mild-alert")).toHaveClass(
       "mild-alert--success",
     );
     await fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
-    expect(screen.queryByRole("alert")).toBeNull();
+    expect(document.querySelector(".mild-alert--warning")).toBeNull();
 
     // Spinner + progress bars
     expect(container.querySelector(".mild-spinner")).toHaveTextContent("Loading profile");
@@ -229,6 +232,63 @@ describe("playground page", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
+  it("renders the popover, menu, hover card and context menu triggers", async () => {
+    await renderPage();
+    expect(screen.getByRole("button", { name: "Filters" })).toHaveAttribute(
+      "aria-haspopup",
+      "dialog",
+    );
+    expect(screen.getByRole("button", { name: "Actions" })).toHaveAttribute(
+      "aria-haspopup",
+      "menu",
+    );
+    expect(screen.getByRole("link", { name: "@ada" })).toHaveAttribute("href", "#ada");
+    expect(document.querySelector(".mild-context-menu-trigger")).toHaveTextContent(
+      "Right-click here",
+    );
+  });
+
+  it("renders the value inputs", async () => {
+    await renderPage();
+    expect(screen.getByRole("slider", { name: "Volume" })).toHaveAttribute("aria-valuenow", "40");
+    expect(screen.getByRole("slider", { name: "Minimum" })).toHaveAttribute("aria-valuenow", "20");
+    expect(screen.getByRole("radio", { name: "4 stars" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("spinbutton", { name: "Amount" })).toHaveValue("1.500");
+    expect(screen.getAllByRole("textbox", { name: /^Digit \d of 6$/ })).toHaveLength(6);
+  });
+
+  it("renders the dates and times, and a pick in the calendar reaches the date field", async () => {
+    await renderPage();
+    const calendar = screen.getByRole("grid", { name: "January 2025" });
+    expect(
+      within(calendar).getByRole("gridcell", { name: "Wednesday, January 15, 2025" }),
+    ).toHaveAttribute("aria-selected", "true");
+    await fireEvent.click(
+      within(calendar).getByRole("gridcell", { name: "Friday, January 17, 2025" }),
+    );
+    expect(screen.getByRole("textbox", { name: "Due date" })).toHaveValue("1/17/2025");
+    expect(screen.getByRole("textbox", { name: "Start date" })).toHaveValue("3/3/2025");
+    expect(screen.getByRole("group", { name: "Alarm" })).toHaveClass("mild-time-picker");
+    const meeting = screen.getByRole("group", { name: "Meeting" });
+    expect(within(meeting).getByRole("spinbutton", { name: "Hour" })).toHaveTextContent("09");
+    expect(meeting).toHaveTextContent("Asia/Jakarta (GMT+7)");
+  });
+
+  it("renders the composite inputs; the drawer and the command palette open from buttons", async () => {
+    await renderPage();
+    expect(screen.getByRole("combobox", { name: "Framework" })).toHaveValue("Vue");
+    expect(screen.getByRole("list", { name: "Selected" })).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Topics" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Accent" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Upload files" })).toBeInTheDocument();
+    await fireEvent.click(screen.getByRole("button", { name: "Open the drawer" }));
+    const drawer = await screen.findByRole("dialog", { name: "Drawer" });
+    expect(drawer).toHaveClass("mild-drawer");
+    await fireEvent.click(within(drawer).getByRole("button", { name: "Close" }));
+    await fireEvent.click(screen.getByRole("button", { name: "Commands (Ctrl+K)" }));
+    expect(await screen.findByRole("combobox", { name: "Search commands" })).toBeInTheDocument();
+  });
+
   it("drives the tabs, accordion and collapsible", async () => {
     await renderPage();
 
@@ -269,9 +329,14 @@ describe("playground page", () => {
     expect(within(card).getByText("Active")).toHaveClass("mild-badge", "mild-badge--success");
 
     // Tags are removable from the keyboard
-    expect(container.querySelectorAll(".mild-tag")).toHaveLength(3);
+    // (The composite inputs' tags are elsewhere on the page.)
+    const dataTags = () =>
+      [...container.querySelectorAll(".mild-tag")].filter(
+        (tag) => !tag.closest(".mild-multi-select, .mild-tags-input"),
+      );
+    expect(dataTags()).toHaveLength(3);
     await fireEvent.click(screen.getByRole("button", { name: "Remove Research" }));
-    expect(container.querySelectorAll(".mild-tag")).toHaveLength(2);
+    expect(dataTags()).toHaveLength(2);
 
     // Avatar group shows three and a +2 overflow
     const contributors = screen.getByRole("group", { name: "Contributors" });

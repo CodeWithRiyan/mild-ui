@@ -6,7 +6,7 @@
 .mild-button-group {
   display: inline-flex;
   align-items: center;
-  gap: var(--mild-space-2);
+  gap: var(--mild-button-group-space-2);
   vertical-align: middle;
 }
 
@@ -40,7 +40,7 @@
     &:not(:first-child) {
       border-top-left-radius: 0;
       border-bottom-left-radius: 0;
-      margin-left: calc(var(--mild-border-width) * -1);
+      margin-left: calc(var(--mild-button-group-border-width) * -1);
     }
 
     &:not(:last-child) {
@@ -53,7 +53,7 @@
     &:not(:first-child) {
       border-top-left-radius: 0;
       border-top-right-radius: 0;
-      margin-top: calc(var(--mild-border-width) * -1);
+      margin-top: calc(var(--mild-button-group-border-width) * -1);
     }
 
     &:not(:last-child) {

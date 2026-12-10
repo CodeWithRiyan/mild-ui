@@ -1,0 +1,116 @@
+// packages/core/src/sass/components/_slider.scss
+/// Slider (and the track, range and thumbs of RangeSlider). The component writes the runtime
+/// properties --mild-slider-thumb-position (per thumb) and --mild-slider-range-start / -end
+/// (on the root), in percent of the track.
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-slider {
+  --mild-slider-track-size: var(--mild-slider-space-1-5);
+  --mild-slider-thumb-size: var(--mild-slider-space-5);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--mild-slider-thumb-size);
+  touch-action: none;
+  user-select: none;
+
+  &--sm {
+    --mild-slider-track-size: var(--mild-slider-space-1);
+    --mild-slider-thumb-size: var(--mild-slider-space-4);
+  }
+
+  &--lg {
+    --mild-slider-track-size: var(--mild-slider-space-2);
+    --mild-slider-thumb-size: var(--mild-slider-space-6);
+  }
+
+  &[data-orientation="vertical"] {
+    flex-direction: column;
+    width: auto;
+    min-width: var(--mild-slider-thumb-size);
+    height: var(--mild-slider-space-40);
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.mild-slider__track {
+  position: relative;
+  flex-grow: 1;
+  height: var(--mild-slider-track-size);
+  overflow: hidden;
+  background-color: var(--mild-slider-track-fill);
+  border-radius: var(--mild-slider-radius);
+
+  [data-orientation="vertical"] > & {
+    width: var(--mild-slider-track-size);
+    height: 100%;
+  }
+}
+
+.mild-slider__range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--mild-slider-range-start, 0%);
+  right: calc(100% - var(--mild-slider-range-end, 0%));
+  background-color: var(--mild-slider-range-fill);
+
+  [data-orientation="vertical"] & {
+    top: calc(100% - var(--mild-slider-range-end, 0%));
+    right: 0;
+    bottom: var(--mild-slider-range-start, 0%);
+    left: 0;
+  }
+
+  [data-disabled] & {
+    background-color: var(--mild-slider-disabled-fill);
+  }
+}
+
+.mild-slider__thumb {
+  position: absolute;
+  top: 50%;
+  left: var(--mild-slider-thumb-position, 0%);
+  width: var(--mild-slider-thumb-size);
+  height: var(--mild-slider-thumb-size);
+  background-color: var(--mild-slider-thumb-background);
+  border: calc(var(--mild-slider-border-width) * 2) solid var(--mild-slider-thumb-border);
+  border-radius: var(--mild-slider-radius);
+  box-shadow: var(--mild-slider-shadow-sm);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  transition: var(--mild-slider-transition-colors);
+
+  @include base.focus-ring("slider");
+
+  &:hover {
+    background-color: var(--mild-slider-thumb-hover-background);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  [data-orientation="vertical"] > & {
+    top: auto;
+    bottom: var(--mild-slider-thumb-position, 0%);
+    left: 50%;
+    transform: translate(-50%, 50%);
+  }
+}
+
+// The value shown next to the slider (showValue).
+.mild-slider__value {
+  min-width: var(--mild-slider-space-6);
+  margin-left: var(--mild-slider-space-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

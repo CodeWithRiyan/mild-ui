@@ -2,7 +2,8 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { formCases } from "@mild-ui/test-cases/form";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import {
@@ -21,7 +22,7 @@ import { Checkbox } from "../Checkbox";
 import { Select } from "../Select";
 import { Switch } from "../Switch";
 
-runComponentCases(formCases, (c) => h(FormField, caseProps(c), () => h(Input)));
+runComponentCases(formCases, rendererFor(formCases));
 
 describe("FormField (wired by @mild-ui/primitives/field)", () => {
   it("links the control to its label and description automatically", async () => {

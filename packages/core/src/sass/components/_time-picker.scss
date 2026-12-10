@@ -1,0 +1,173 @@
+// packages/core/src/sass/components/_time-picker.scss
+/// TimePicker: an hour and a minute segment (spinbuttons) in a field, 24-hour, and a button that
+/// opens the lists of hours and minutes (two listboxes in a popover).
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-time-picker {
+  --mild-time-picker-height: var(--mild-time-picker-space-10);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--mild-time-picker-height);
+  padding-inline-start: var(--mild-time-picker-space-2);
+  font-size: var(--mild-time-picker-font-size-sm);
+  color: var(--mild-time-picker-foreground);
+  background-color: var(--mild-time-picker-background);
+  border: var(--mild-time-picker-border-width) solid var(--mild-time-picker-border);
+  border-radius: var(--mild-time-picker-radius);
+  transition: var(--mild-time-picker-transition-colors);
+
+  &:focus-within {
+    border-color: var(--mild-time-picker-focus);
+    outline: var(--mild-time-picker-outline-width) solid var(--mild-time-picker-ring);
+    outline-offset: var(--mild-time-picker-ring-offset-width);
+  }
+
+  &--sm {
+    --mild-time-picker-height: var(--mild-time-picker-space-8);
+
+    font-size: var(--mild-time-picker-font-size-xs);
+  }
+
+  &--lg {
+    --mild-time-picker-height: var(--mild-time-picker-space-12);
+
+    font-size: var(--mild-time-picker-font-size-base);
+  }
+
+  &[data-invalid] {
+    border-color: var(--mild-time-picker-invalid-border);
+  }
+
+  &[data-disabled] {
+    background-color: var(--mild-time-picker-disabled-background);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.mild-time-picker__segment {
+  padding: 0 var(--mild-time-picker-space-0-5);
+  line-height: var(--mild-time-picker-line-height-normal);
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--mild-time-picker-segment-radius);
+  caret-color: transparent;
+  outline: none;
+  cursor: default;
+
+  &[data-placeholder] {
+    color: var(--mild-time-picker-placeholder);
+  }
+
+  &:focus {
+    color: var(--mild-time-picker-segment-focus-foreground);
+    background-color: var(--mild-time-picker-segment-focus-background);
+  }
+}
+
+.mild-time-picker__separator {
+  padding: 0 var(--mild-time-picker-space-0-5);
+  color: var(--mild-time-picker-placeholder);
+}
+
+.mild-time-picker__trigger {
+  @include base.component-base;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: var(--mild-time-picker-height);
+  margin-inline-start: var(--mild-time-picker-space-2);
+  color: var(--mild-time-picker-button-foreground);
+  border-left: var(--mild-time-picker-border-width) solid var(--mild-time-picker-border);
+  border-start-end-radius: var(--mild-time-picker-radius);
+  border-end-end-radius: var(--mild-time-picker-radius);
+
+  svg {
+    width: var(--mild-time-picker-space-4);
+    height: var(--mild-time-picker-space-4);
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--mild-time-picker-button-hover-foreground);
+    background-color: var(--mild-time-picker-button-hover-background);
+  }
+
+  &:focus-visible {
+    outline: var(--mild-time-picker-outline-width) solid var(--mild-time-picker-ring);
+    outline-offset: calc(var(--mild-time-picker-outline-width) * -1);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// The popover: the hours and the minutes side by side, each list scrolling on its own.
+.mild-time-picker__popover {
+  display: flex;
+  gap: var(--mild-time-picker-space-2);
+  padding: var(--mild-time-picker-space-2);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.mild-time-picker__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mild-time-picker-space-1);
+}
+
+.mild-time-picker__column-label {
+  font-size: var(--mild-time-picker-font-size-xs);
+  font-weight: var(--mild-time-picker-font-weight-medium);
+  color: var(--mild-time-picker-column-label-foreground);
+  text-align: center;
+}
+
+.mild-time-picker__list {
+  max-height: var(--mild-time-picker-space-48);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: var(--mild-time-picker-option-radius);
+  outline: none;
+
+  &:focus-visible {
+    outline: var(--mild-time-picker-outline-width) solid var(--mild-time-picker-ring);
+  }
+}
+
+.mild-time-picker__option {
+  width: var(--mild-time-picker-space-12);
+  padding: var(--mild-time-picker-space-1) 0;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  border-radius: var(--mild-time-picker-option-radius);
+  cursor: pointer;
+
+  &[data-active],
+  &:hover:not([aria-disabled="true"]) {
+    color: var(--mild-time-picker-option-active-foreground);
+    background-color: var(--mild-time-picker-option-active-background);
+  }
+
+  &[aria-selected="true"] {
+    color: var(--mild-time-picker-option-selected-foreground);
+    background-color: var(--mild-time-picker-option-selected-background);
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--mild-time-picker-option-disabled-foreground);
+    text-decoration: line-through;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}

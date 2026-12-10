@@ -1,0 +1,186 @@
+// packages/core/src/sass/components/_multi-select.scss
+/// MultiSelect: a combobox of several values, shown as tags (the Tag component) before the input, with a popup listbox.
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-multi-select {
+  --mild-multi-select-height: var(--mild-multi-select-space-10);
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mild-multi-select-space-1);
+  width: 100%;
+  min-height: var(--mild-multi-select-height);
+  padding-inline-start: var(--mild-multi-select-space-3);
+  font-size: var(--mild-multi-select-font-size-sm);
+  color: var(--mild-multi-select-foreground);
+  background-color: var(--mild-multi-select-background);
+  border: var(--mild-multi-select-border-width) solid var(--mild-multi-select-border);
+  border-radius: var(--mild-multi-select-radius);
+  transition: var(--mild-multi-select-transition-colors);
+
+  &:focus-within {
+    border-color: var(--mild-multi-select-focus);
+    outline: var(--mild-multi-select-outline-width) solid var(--mild-multi-select-ring);
+    outline-offset: var(--mild-multi-select-ring-offset-width);
+  }
+
+  &--sm {
+    --mild-multi-select-height: var(--mild-multi-select-space-8);
+
+    font-size: var(--mild-multi-select-font-size-xs);
+  }
+
+  &--lg {
+    --mild-multi-select-height: var(--mild-multi-select-space-12);
+
+    font-size: var(--mild-multi-select-font-size-base);
+  }
+
+  &[data-invalid] {
+    border-color: var(--mild-multi-select-invalid-border);
+  }
+
+  &[data-disabled] {
+    background-color: var(--mild-multi-select-disabled-background);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.mild-multi-select__input {
+  flex: 1;
+  min-width: var(--mild-multi-select-space-12);
+  height: calc(var(--mild-multi-select-height) - var(--mild-multi-select-border-width) * 2);
+  padding: 0;
+  font: inherit;
+  line-height: var(--mild-multi-select-line-height-normal);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+
+  &::placeholder {
+    color: var(--mild-multi-select-placeholder);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mild-multi-select__trigger {
+  @include base.component-base;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: var(--mild-multi-select-space-8);
+  color: var(--mild-multi-select-button-foreground);
+  border-start-end-radius: var(--mild-multi-select-radius);
+  border-end-end-radius: var(--mild-multi-select-radius);
+
+  svg {
+    width: var(--mild-multi-select-space-4);
+    height: var(--mild-multi-select-space-4);
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--mild-multi-select-button-hover-foreground);
+    background-color: var(--mild-multi-select-button-hover-background);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// The popup, under the field.
+.mild-multi-select__content {
+  position: absolute;
+  top: calc(100% + var(--mild-multi-select-space-1));
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  max-height: var(--mild-multi-select-space-64);
+  padding: var(--mild-multi-select-space-1);
+  overflow-y: auto;
+  color: var(--mild-multi-select-content-foreground);
+  background-color: var(--mild-multi-select-content-background);
+  border: var(--mild-multi-select-border-width) solid var(--mild-multi-select-content-border);
+  border-radius: var(--mild-multi-select-content-radius);
+  box-shadow: var(--mild-multi-select-shadow-md);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.mild-multi-select__group-label {
+  padding: var(--mild-multi-select-space-1-5) var(--mild-multi-select-space-2);
+  font-size: var(--mild-multi-select-font-size-xs);
+  font-weight: var(--mild-multi-select-font-weight-medium);
+  color: var(--mild-multi-select-group-label-foreground);
+}
+
+.mild-multi-select__option {
+  padding: var(--mild-multi-select-space-1-5) var(--mild-multi-select-space-2);
+  border-radius: var(--mild-multi-select-option-radius);
+  cursor: pointer;
+  user-select: none;
+
+  &[aria-selected="true"] {
+    font-weight: var(--mild-multi-select-font-weight-medium);
+    color: var(--mild-multi-select-option-selected-foreground);
+  }
+
+  &[data-active] {
+    color: var(--mild-multi-select-option-active-foreground);
+    background-color: var(--mild-multi-select-option-active-background);
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--mild-multi-select-option-disabled-foreground);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.mild-multi-select__empty {
+  padding: var(--mild-multi-select-space-2);
+  font-size: var(--mild-multi-select-font-size-sm);
+  color: var(--mild-multi-select-empty-foreground);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.mild-multi-select__tags {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// A check before each option, shown on the picked ones.
+.mild-multi-select__option {
+  display: flex;
+  align-items: center;
+  gap: var(--mild-multi-select-space-2);
+}
+
+.mild-multi-select__check {
+  flex: none;
+  width: var(--mild-multi-select-space-4);
+  height: var(--mild-multi-select-space-4);
+  visibility: hidden;
+
+  [aria-selected="true"] > & {
+    visibility: visible;
+  }
+}

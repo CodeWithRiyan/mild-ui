@@ -65,6 +65,43 @@ import {
   List,
   ListItem,
   Map,
+  Portal,
+  Slider,
+  RangeSlider,
+  Rating,
+  NumberInput,
+  PinInput,
+  Calendar,
+  DatePicker,
+  DateRangePicker,
+  TimePicker,
+  DateTimePicker,
+  type DateRange,
+  Combobox,
+  MultiSelect,
+  TagsInput,
+  CommandPalette,
+  Drawer,
+  DrawerContent,
+  CopyButton,
+  ColorPicker,
+  FileUpload,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuTrigger,
   Progress,
   Radio,
   ScrollArea,
@@ -150,6 +187,166 @@ const toolbarPages = [
   { value: "2", label: "2" },
   { value: "3", label: "3" },
 ];
+
+/** The value inputs: sliders, a rating, a number field and a one-time code. */
+function ValueInputsShowcase(): React.ReactElement {
+  const [volume, setVolume] = React.useState(40);
+  const [code, setCode] = React.useState("");
+  return (
+    <Container
+      as="section"
+      size="md"
+      padding="0"
+      aria-labelledby="values-heading"
+      className="playground__card"
+    >
+      <Stack gap="4">
+        <Heading id="values-heading" level={2} size="lg">
+          Value inputs
+        </Heading>
+        <Slider aria-label="Volume" value={volume} onValueChange={setVolume} showValue />
+        <RangeSlider aria-label="Price range" defaultValue={[20, 80]} />
+        <Flex gap="4" wrap align="center">
+          <Rating defaultValue={4} label="Your rating" />
+          <NumberInput aria-label="Amount" locale="id-ID" defaultValue={1500} />
+        </Flex>
+        <PinInput length={6} value={code} onValueChange={setCode} label="Verification code" />
+      </Stack>
+    </Container>
+  );
+}
+
+/**
+ * Dates and times: a calendar, a date field, a range, a time and a date-time in a time zone.
+ * Fixed values, so the server and the browser render the same thing in any time zone.
+ */
+function DateTimeShowcase(): React.ReactElement {
+  const [due, setDue] = React.useState<string | null>("2025-01-15");
+  const [stay, setStay] = React.useState<DateRange>({ start: "2025-03-03", end: "2025-03-08" });
+  const [meeting, setMeeting] = React.useState<Date | null>(new Date("2025-01-15T02:30:00Z"));
+  return (
+    <Container
+      as="section"
+      size="md"
+      padding="0"
+      aria-labelledby="dates-heading"
+      className="playground__card"
+    >
+      <Stack gap="4">
+        <Heading id="dates-heading" level={2} size="lg">
+          Dates and times
+        </Heading>
+        <Flex gap="6" wrap align="flex-start">
+          <Calendar value={due} onValueChange={setDue} locale="en-US" />
+          <Stack gap="3">
+            <Label htmlFor="due-date">Due date</Label>
+            <DatePicker id="due-date" value={due} onValueChange={setDue} locale="en-US" />
+            <DateRangePicker
+              aria-label="Stay"
+              value={stay}
+              onValueChange={setStay}
+              locale="en-US"
+            />
+            <TimePicker label="Alarm" defaultValue="07:30" minuteStep={5} />
+          </Stack>
+        </Flex>
+        <DateTimePicker
+          label="Meeting"
+          value={meeting}
+          onValueChange={setMeeting}
+          timeZone="Asia/Jakarta"
+          locale="en-US"
+        />
+        <Text as="p" fontSize="sm" color="muted">
+          Meeting: {meeting ? meeting.toISOString() : "not set"}
+        </Text>
+      </Stack>
+    </Container>
+  );
+}
+
+const FRAMEWORKS = [
+  { value: "react", label: "React" },
+  { value: "vue", label: "Vue" },
+  { value: "svelte", label: "Svelte" },
+  { value: "solid", label: "Solid" },
+];
+
+const COMMANDS = [
+  { value: "top", label: "Go to the top", group: "Navigation" },
+  { value: "theme", label: "Switch the theme", group: "Actions" },
+];
+
+/** The composite inputs, a drawer and the command palette (Ctrl+K / ⌘K). */
+function CompositeShowcase(): React.ReactElement {
+  const [framework, setFramework] = React.useState<string | null>("react");
+  const [color, setColor] = React.useState("#3366cc");
+  const [files, setFiles] = React.useState<File[]>([]);
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [paletteOpen, setPaletteOpen] = React.useState(false);
+  const [command, setCommand] = React.useState<string | null>(null);
+  return (
+    <Container
+      as="section"
+      size="md"
+      padding="0"
+      aria-labelledby="composites-heading"
+      className="playground__card"
+    >
+      <Stack gap="4">
+        <Heading id="composites-heading" level={2} size="lg">
+          Composite inputs
+        </Heading>
+        <Combobox
+          aria-label="Framework"
+          options={FRAMEWORKS}
+          value={framework}
+          onValueChange={setFramework}
+        />
+        <MultiSelect aria-label="Also used" options={FRAMEWORKS} defaultValue={["vue"]} />
+        <TagsInput aria-label="Topics" defaultValue={["design", "tokens"]} />
+        <Flex gap="4" wrap align="flex-start">
+          <ColorPicker label="Accent" value={color} onValueChange={setColor} />
+          <Stack gap="3">
+            <CopyButton value={color} label="Copy the colour" />
+            <Button variant="outline" onClick={() => setDrawerOpen(true)}>
+              Open the drawer
+            </Button>
+            <Button variant="outline" onClick={() => setPaletteOpen(true)}>
+              Commands (Ctrl+K)
+            </Button>
+            <Text as="p" fontSize="sm" color="muted">
+              Last command: {command ?? "none"}
+            </Text>
+          </Stack>
+        </Flex>
+        <FileUpload
+          accept=".pdf,image/*"
+          maxSize={5 * 1024 * 1024}
+          value={files}
+          onValueChange={setFiles}
+        />
+      </Stack>
+      <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} side="right">
+        <DrawerContent>
+          <DialogHeader>
+            <DialogTitle>Drawer</DialogTitle>
+            <DialogCloseButton />
+          </DialogHeader>
+          <DialogBody>
+            <Text as="p">A dialog from the side of the screen.</Text>
+          </DialogBody>
+        </DrawerContent>
+      </Drawer>
+      <CommandPalette
+        items={COMMANDS}
+        open={paletteOpen}
+        onOpenChange={setPaletteOpen}
+        onSelect={setCommand}
+      />
+    </Container>
+  );
+}
 
 /** The button and toggle components, arranged as an editor toolbar. */
 function ToolbarShowcase(): React.ReactElement {
@@ -483,7 +680,10 @@ function FeedbackShowcase(): React.ReactElement {
   );
 }
 
-/** The overlay and disclosure components: dialogs, tooltip, tabs, accordion, collapsible. */
+/**
+ * The overlay and disclosure components: dialogs, tooltip, popover, menu, hover card, context
+ * menu, portal, tabs, accordion, collapsible.
+ */
 function OverlayShowcase(): React.ReactElement {
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [nestedOpen, setNestedOpen] = React.useState(false);
@@ -569,6 +769,67 @@ function OverlayShowcase(): React.ReactElement {
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
+
+        <Flex gap="2" wrap align="center">
+          <Popover>
+            <PopoverTrigger>
+              <Button size="sm" variant="outline">
+                Filters
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent arrow>
+              <Stack gap="2">
+                <Input aria-label="Customer" placeholder="Any customer" />
+                <PopoverClose>
+                  <Button size="sm">Apply</Button>
+                </PopoverClose>
+              </Stack>
+            </PopoverContent>
+          </Popover>
+          <Menu>
+            <MenuTrigger>
+              <Button size="sm" variant="outline">
+                Actions
+              </Button>
+            </MenuTrigger>
+            <MenuContent>
+              <MenuItem shortcut="⌘D">Duplicate</MenuItem>
+              <MenuCheckboxItem defaultChecked>Show grid</MenuCheckboxItem>
+              <MenuSeparator />
+              <MenuItem destructive>Delete</MenuItem>
+            </MenuContent>
+          </Menu>
+          <Text as="span" fontSize="sm">
+            Written by{" "}
+            <HoverCard>
+              <HoverCardTrigger>
+                <a href="#ada">@ada</a>
+              </HoverCardTrigger>
+              <HoverCardContent>Ada Lovelace, mathematician.</HoverCardContent>
+            </HoverCard>
+          </Text>
+        </Flex>
+        <ContextMenu>
+          <ContextMenuTrigger outlined>
+            <Text as="p" fontSize="sm" color="muted">
+              Right-click here for a context menu.
+            </Text>
+          </ContextMenuTrigger>
+          <ContextMenuContent aria-label="Page actions">
+            <MenuItem>Reload</MenuItem>
+            <MenuItem>Inspect</MenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+
+        {/* A Portal moves its children elsewhere in the document (here into the box below,
+            by default into <body>). It renders nothing on the server: the note appears once the
+            page is hydrated. */}
+        <div id="overlay-portal-target" className="playground__portal-target" />
+        <Portal container={() => document.getElementById("overlay-portal-target")}>
+          <Text as="p" fontSize="sm" color="muted">
+            Rendered through a Portal, after hydration.
+          </Text>
+        </Portal>
 
         <Tabs defaultValue="overview" variant="underline">
           <TabsList aria-label="Account">
@@ -795,6 +1056,9 @@ function Page(): React.ReactElement {
 
       <TypographyShowcase />
       <ToolbarShowcase />
+      <ValueInputsShowcase />
+      <DateTimeShowcase />
+      <CompositeShowcase />
       <FeedbackShowcase />
       <OverlayShowcase />
       <DataDisplayShowcase />

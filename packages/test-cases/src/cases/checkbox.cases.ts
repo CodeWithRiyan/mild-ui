@@ -6,7 +6,7 @@ export const checkboxCases: ComponentCases = {
   cases: [
     {
       name: "default is an unchecked md checkbox",
-      props: {},
+      props: { label: "Accept terms" },
       query: { role: "checkbox" },
       expected: {
         classes: ["mild-checkbox", "mild-checkbox--md"],
@@ -15,7 +15,7 @@ export const checkboxCases: ComponentCases = {
     },
     {
       name: "defaultChecked renders checked",
-      props: { defaultChecked: true },
+      props: { label: "Accept terms", defaultChecked: true },
       query: { role: "checkbox" },
       expected: {
         attributes: { "aria-checked": "true", "data-state": "checked" },
@@ -23,13 +23,13 @@ export const checkboxCases: ComponentCases = {
     },
     {
       name: "indeterminate renders mixed",
-      props: { indeterminate: true },
+      props: { label: "Accept terms", indeterminate: true },
       query: { role: "checkbox" },
       expected: { attributes: { "aria-checked": "mixed" } },
     },
     {
       name: "small disabled checkbox",
-      props: { size: "sm", disabled: true },
+      props: { label: "Accept terms", size: "sm", disabled: true },
       query: { role: "checkbox" },
       expected: {
         classes: ["mild-checkbox--sm"],

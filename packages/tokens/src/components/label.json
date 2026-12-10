@@ -1,0 +1,57 @@
+{
+  "component": {
+    "label": {
+      "$description": "Label (.mild-label): error.foreground is the --error modifier, marker.foreground the required marker.",
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "error": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "marker": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "readonly": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.gray.50}"
+        }
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      }
+    }
+  }
+}

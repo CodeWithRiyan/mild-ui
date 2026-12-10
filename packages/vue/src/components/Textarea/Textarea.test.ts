@@ -2,12 +2,13 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { textareaCases } from "@mild-ui/test-cases/textarea";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Textarea } from "./index";
 import { FormField } from "../Form";
 
-runComponentCases(textareaCases, (c) => h(Textarea, caseProps(c)));
+runComponentCases(textareaCases, rendererFor(textareaCases));
 
 describe("Textarea", () => {
   it("renders a textarea and forwards its attributes", () => {

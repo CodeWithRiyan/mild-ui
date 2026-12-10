@@ -1,12 +1,7 @@
-import * as React from "react";
+// Form/Form.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { formCases } from "@mild-ui/test-cases/form";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { FormField, type FormFieldProps } from "./Form";
-import { Input } from "../Input";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-// Form cases describe one <FormField> around an <Input>; `case.props` are the FormField props.
-runComponentCases(formCases, (c) => (
-  <FormField {...(c.props as Omit<FormFieldProps, "children">)}>
-    <Input />
-  </FormField>
-));
+runComponentCases(formCases, rendererFor(formCases));

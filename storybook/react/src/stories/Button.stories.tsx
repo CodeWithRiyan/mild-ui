@@ -257,13 +257,12 @@ export const LoadingStates = {
 export const AsChild = {
   render: () => (
     <div className="flex flex-wrap gap-4">
+      {/* asChild: the link keeps its role and href and gets the button's look. */}
       <Button asChild>
-        <a href="#" role="button">
-          Link as Button
-        </a>
+        <a href="#docs">Link as Button</a>
       </Button>
       <Button variant="outline" asChild>
-        <a href="#external" target="_blank" rel="noopener noreferrer" role="button">
+        <a href="#external" target="_blank" rel="noopener noreferrer">
           External Link
         </a>
       </Button>

@@ -1,0 +1,45 @@
+{
+  "component": {
+    "spinner": {
+      "$description": "Spinner (.mild-spinner): indicator and track fills of every spinner style.",
+      "track": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.gray.200}"
+        }
+      },
+      "indicator": {
+        "fill": {
+          "$type": "color",
+          "$value": "{color.accent}"
+        }
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "duration-1000": {
+        "$value": "{duration.1000}"
+      },
+      "bar": {
+        "radius": {
+          "$value": "{radius.sm}"
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
-import * as React from "react";
+// Link/Link.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { linkCases } from "@mild-ui/test-cases/link";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Link, type LinkProps } from "./Link";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(linkCases, (c) => <Link {...(c.props as LinkProps)}>{c.children}</Link>);
+runComponentCases(linkCases, rendererFor(linkCases));

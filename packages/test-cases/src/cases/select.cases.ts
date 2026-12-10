@@ -12,7 +12,7 @@ export const selectCases: ComponentCases = {
   cases: [
     {
       name: "closed combobox shows the placeholder",
-      props: { options, placeholder: "Pick a country" },
+      props: { "aria-label": "Country", options, placeholder: "Pick a country" },
       query: { role: "combobox" },
       expected: {
         classes: ["mild-select-trigger"],
@@ -22,13 +22,13 @@ export const selectCases: ComponentCases = {
     },
     {
       name: "defaultValue shows the selected option label",
-      props: { options, defaultValue: "mx" },
+      props: { "aria-label": "Country", options, defaultValue: "mx" },
       query: { role: "combobox" },
       expected: { text: "Mexico" },
     },
     {
       name: "error state on the trigger",
-      props: { options, error: true },
+      props: { "aria-label": "Country", options, error: true },
       query: { role: "combobox" },
       expected: { classes: ["mild-select-trigger--error"] },
     },

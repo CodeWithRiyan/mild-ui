@@ -1,0 +1,15 @@
+// packages/core/src/sass/components/_range-slider.scss
+/// RangeSlider: a Slider (.mild-slider, _slider.scss) with two thumbs. Only the filled range
+/// between the thumbs and the thumbs' edge read their own tokens here, so a range slider can be
+/// themed apart from a plain slider.
+/// @group components
+
+.mild-range-slider {
+  .mild-slider__range {
+    background-color: var(--mild-range-slider-range-fill);
+  }
+
+  .mild-slider__thumb {
+    border-color: var(--mild-range-slider-thumb-border);
+  }
+}

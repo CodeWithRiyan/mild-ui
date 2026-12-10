@@ -5,6 +5,7 @@ import type { ToggleGroupMultipleProps, ToggleGroupSingleProps } from "../../typ
 import { cn } from "../../utils";
 import { useMachine } from "../../hooks/useMachine";
 import { Toggle, type ToggleProps } from "../Toggle";
+import { assignRef } from "../../utils/refs";
 
 interface ToggleGroupContextValue {
   value: string[];
@@ -76,8 +77,7 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>((p
   const composedRef = React.useCallback(
     (element: HTMLDivElement | null) => {
       machine.ref(element);
-      if (typeof ref === "function") ref(element);
-      else if (ref) ref.current = element;
+      assignRef(ref, element);
     },
     [machine, ref],
   );

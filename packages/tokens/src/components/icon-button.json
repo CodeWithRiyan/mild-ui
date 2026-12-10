@@ -1,0 +1,39 @@
+{
+  "component": {
+    "icon-button": {
+      "$description": "IconButton (.mild-icon-button): a Button (button tokens) with square sizes; round.radius is the round variant.",
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "space-14": {
+        "$value": "{space.14}"
+      },
+      "space-7": {
+        "$value": "{space.7}"
+      },
+      "round": {
+        "radius": {
+          "$value": "{radius.full}"
+        }
+      }
+    }
+  }
+}

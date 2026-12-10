@@ -1,7 +1,7 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Button, Checkbox, FormLabel, FormMessage } from "@mild-ui/react";
-import { Field, Form } from "../examples/react-hook-form";
+import { Button, Checkbox } from "@mild-ui/react";
+import { CheckboxGroupField, Field, Form } from "../examples/react-hook-form";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
@@ -191,25 +191,6 @@ export const CheckboxGroup = {
       },
     });
 
-    const {
-      watch,
-      setValue,
-      handleSubmit,
-      formState: { errors },
-    } = form;
-    const newsletter = watch("newsletter") ?? [];
-
-    const handleCheckboxChange = (value: string, checked: boolean) => {
-      if (checked) {
-        setValue("newsletter", [...newsletter, value]);
-      } else {
-        setValue(
-          "newsletter",
-          newsletter.filter((item) => item !== value),
-        );
-      }
-    };
-
     const onSubmit = (data: FormData) => {
       alert(`Selected: ${data.newsletter.join(", ")}`);
     };
@@ -225,31 +206,18 @@ export const CheckboxGroup = {
       { value: "science", label: "Science & Innovation" },
     ];
 
+    // One field, several checkboxes: a fieldset named by its legend (see CheckboxGroupField in
+    // ../examples/react-hook-form.tsx), with the error message describing the group.
     return (
       <Form {...form}>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 w-80">
-          <div className="space-y-2">
-            <FormLabel id="newsletter" error={!!errors.newsletter}>
-              Select newsletter topics you're interested in:
-            </FormLabel>
-            <div className="space-y-2">
-              {options.map((option) => (
-                <Field key={option.value} name="newsletter" hideError>
-                  <Checkbox
-                    label={option.label}
-                    value={option.value}
-                    checked={newsletter.includes(option.value)}
-                    onCheckedChange={(checked) => {
-                      if (checked) form.clearErrors("newsletter");
-                      handleCheckboxChange(option.value, checked === true);
-                    }}
-                  />
-                </Field>
-              ))}
-            </div>
-            {errors.newsletter && <FormMessage>{errors.newsletter.message}</FormMessage>}
-          </div>
-
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 w-80">
+          <CheckboxGroupField
+            name="newsletter"
+            label="Select newsletter topics you're interested in:"
+            options={options}
+            optionsClassName="flex flex-col gap-2"
+            required
+          />
           <Button type="submit">Submit Selection</Button>
         </form>
       </Form>

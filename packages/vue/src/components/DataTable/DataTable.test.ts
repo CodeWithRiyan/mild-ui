@@ -2,10 +2,11 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { fireEvent, render, screen, within } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { dataTableCases } from "@mild-ui/test-cases/data-table";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { compareSortValues, nextSort, sortRows, sortValueOf } from "../../utils";
-import type { DataTableColumn, DataTableProps, DataTableSort } from "../../types/table";
+import type { DataTableColumn, DataTableSort } from "../../types/table";
 import { DataTable } from "./index";
 
 interface Invoice extends Record<string, unknown> {
@@ -35,7 +36,7 @@ const firstColumn = () =>
     .slice(1)
     .map((row) => within(row).getAllByRole("cell")[0].textContent?.trim());
 
-runComponentCases(dataTableCases, (c) => h(DataTable, caseProps<DataTableProps>(c)));
+runComponentCases(dataTableCases, rendererFor(dataTableCases));
 
 describe("DataTable (APG sortable table)", () => {
   it("renders the columns and rows, with a sort button only on sortable headers", () => {

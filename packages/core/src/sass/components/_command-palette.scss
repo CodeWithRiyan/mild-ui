@@ -1,0 +1,122 @@
+// packages/core/src/sass/components/_command-palette.scss
+/// CommandPalette: a dialog panel (the Dialog's .mild-modal-content, near the top of the screen)
+/// with a search field and the always-shown list of commands; the command the keyboard is on has
+/// data-active.
+/// @group components
+
+.mild-command-palette-overlay {
+  align-items: flex-start;
+  padding-top: var(--mild-command-palette-space-16);
+}
+
+.mild-command-palette {
+  color: var(--mild-command-palette-content-foreground);
+  background-color: var(--mild-command-palette-background);
+  border: var(--mild-command-palette-border-width) solid var(--mild-command-palette-border);
+  border-radius: var(--mild-command-palette-radius);
+  box-shadow: var(--mild-command-palette-shadow-2xl);
+}
+
+.mild-command-palette__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.mild-command-palette__search {
+  display: flex;
+  align-items: center;
+  gap: var(--mild-command-palette-space-2);
+  padding: 0 var(--mild-command-palette-space-4);
+  color: var(--mild-command-palette-search-foreground);
+  border-bottom: var(--mild-command-palette-border-width) solid var(--mild-command-palette-border);
+}
+
+.mild-command-palette__search-icon {
+  flex: none;
+  width: var(--mild-command-palette-space-4);
+  height: var(--mild-command-palette-space-4);
+}
+
+.mild-command-palette__input {
+  flex: 1;
+  height: var(--mild-command-palette-space-12);
+  padding: 0;
+  font: inherit;
+  font-size: var(--mild-command-palette-font-size-base);
+  color: var(--mild-command-palette-content-foreground);
+  background: transparent;
+  border: 0;
+  outline: none;
+
+  &::placeholder {
+    color: var(--mild-command-palette-placeholder);
+  }
+}
+
+.mild-command-palette__listbox {
+  max-height: var(--mild-command-palette-space-96);
+  padding: var(--mild-command-palette-space-2);
+  overflow-y: auto;
+}
+
+.mild-command-palette__group + .mild-command-palette__group {
+  margin-top: var(--mild-command-palette-space-2);
+}
+
+.mild-command-palette__group-label {
+  padding: var(--mild-command-palette-space-1) var(--mild-command-palette-space-2);
+  font-size: var(--mild-command-palette-font-size-xs);
+  font-weight: var(--mild-command-palette-font-weight-medium);
+  color: var(--mild-command-palette-group-label-foreground);
+}
+
+.mild-command-palette__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mild-command-palette-space-3);
+  padding: var(--mild-command-palette-space-2) var(--mild-command-palette-space-3);
+  font-size: var(--mild-command-palette-font-size-sm);
+  border-radius: var(--mild-command-palette-option-radius);
+  cursor: pointer;
+  user-select: none;
+  transition: var(--mild-command-palette-transition-colors);
+
+  &[data-active] {
+    color: var(--mild-command-palette-option-active-foreground);
+    background-color: var(--mild-command-palette-option-active-background);
+  }
+
+  &[aria-disabled="true"] {
+    color: var(--mild-command-palette-option-disabled-foreground);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.mild-command-palette__shortcut {
+  padding: 0 var(--mild-command-palette-space-1);
+  font: inherit;
+  font-size: var(--mild-command-palette-font-size-xs);
+  color: var(--mild-command-palette-shortcut-foreground);
+  border: var(--mild-command-palette-border-width) solid var(--mild-command-palette-shortcut-border);
+  border-radius: var(--mild-command-palette-option-radius);
+}
+
+.mild-command-palette__empty {
+  padding: var(--mild-command-palette-space-5);
+  font-size: var(--mild-command-palette-font-size-sm);
+  color: var(--mild-command-palette-empty-foreground);
+  text-align: center;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.mild-command-palette__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -2,12 +2,13 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { gridCases } from "@mild-ui/test-cases/grid";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { asComponent } from "../../test-utils/render";
 import { Grid, GridItem } from "./index";
 
-runComponentCases(gridCases, (c) => h(Grid, caseProps(c), () => c.children));
+runComponentCases(gridCases, rendererFor(gridCases));
 
 describe("Grid", () => {
   it("renders a grid div without inline style by default", () => {

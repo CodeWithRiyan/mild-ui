@@ -1,8 +1,7 @@
-import * as React from "react";
+// ScrollArea/ScrollArea.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { scrollAreaCases } from "@mild-ui/test-cases/scroll-area";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { ScrollArea, type ScrollAreaProps } from "./ScrollArea";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(scrollAreaCases, (c) => (
-  <ScrollArea {...(c.props as ScrollAreaProps)}>{c.children}</ScrollArea>
-));
+runComponentCases(scrollAreaCases, rendererFor(scrollAreaCases));

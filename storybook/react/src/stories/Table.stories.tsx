@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { useState } from "react";
 import {
   Badge,
-  DataTable,
   Table,
   TableBody,
   TableCaption,
@@ -12,8 +10,6 @@ import {
   TableHeader,
   TableRow,
   Text,
-  type DataTableColumn,
-  type DataTableSort,
 } from "@mild-ui/react";
 
 interface Invoice {
@@ -23,13 +19,6 @@ interface Invoice {
   amount: number;
   due: string;
 }
-
-const columns: DataTableColumn<Invoice>[] = [
-  { key: "customer", header: "Customer", sortable: true },
-  { key: "status", header: "Status", sortable: true },
-  { key: "due", header: "Due", sortable: true },
-  { key: "amount", header: "Amount", numeric: true, sortable: true, width: "8rem" },
-];
 
 const rows: Invoice[] = [
   { id: "inv-1", customer: "Ada Lovelace", status: "Paid", amount: 250, due: "2025-01-12" },
@@ -51,7 +40,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Data table in a horizontally scrolling container. Compose `TableCaption`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead` and `TableCell`, or hand `DataTable` your `columns` and `rows` and get sorting (`aria-sort` per the [WAI-ARIA APG sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)) and row selection (`aria-selected` + a tri-state select-all checkbox). Keyboard behaviour is covered in `packages/react/src/components/DataTable/DataTable.test.tsx`.",
+          "Data table in a horizontally scrolling container. Compose `TableCaption`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead` and `TableCell`. For sorting and row selection from `columns` and `rows`, use `DataTable` (Data Display/DataTable).",
       },
     },
   },
@@ -156,90 +145,5 @@ export const StickyHeader = {
         ))}
       </TableBody>
     </Table>
-  ),
-} satisfies Story;
-
-function SortableExample() {
-  const [sort, setSort] = useState<DataTableSort | null>({ key: "due", direction: "ascending" });
-  return (
-    <div className="flex flex-col gap-3 w-[44rem]">
-      <DataTable
-        columns={columns}
-        rows={rows}
-        caption="Invoices"
-        sort={sort}
-        onSortChange={setSort}
-        hoverable
-      />
-      <Text as="p" fontSize="sm" color="muted">
-        Sort: {sort ? `${sort.key} ${sort.direction}` : "none"}
-      </Text>
-    </div>
-  );
-}
-
-export const DataTableSortable = {
-  name: "DataTable: sortable",
-  render: () => <SortableExample />,
-} satisfies Story;
-
-function SelectableExample() {
-  const [selectedKeys, setSelectedKeys] = useState<string[]>(["inv-2"]);
-  return (
-    <div className="flex flex-col gap-3 w-[46rem]">
-      <DataTable
-        columns={columns}
-        rows={rows}
-        caption="Invoices"
-        selectable
-        selectedKeys={selectedKeys}
-        onSelectionChange={setSelectedKeys}
-        selectionLabel={(row) => `Select ${row.customer}`}
-        variant="striped"
-      />
-      <Text as="p" fontSize="sm" color="muted">
-        Selected: {selectedKeys.join(", ") || "none"}
-      </Text>
-    </div>
-  );
-}
-
-export const DataTableSelectable = {
-  name: "DataTable: selectable",
-  render: () => <SelectableExample />,
-} satisfies Story;
-
-export const DataTableCustomCells = {
-  name: "DataTable: custom cells",
-  render: () => (
-    <DataTable
-      columns={columns}
-      rows={rows}
-      caption="Invoices"
-      className="w-[44rem]"
-      renderCell={(row, column) => {
-        if (column.key === "status") {
-          return <Badge colorScheme={statusScheme(row.status)}>{row.status}</Badge>;
-        }
-        if (column.key === "amount") return `$${row.amount.toFixed(2)}`;
-        return String(row[column.key as keyof Invoice]);
-      }}
-    />
-  ),
-} satisfies Story;
-
-export const DataTableStates = {
-  name: "DataTable: empty and loading",
-  render: () => (
-    <div className="flex flex-col gap-6 w-[44rem]">
-      <DataTable columns={columns} rows={[]} caption="No invoices" emptyMessage="No invoices yet" />
-      <DataTable
-        columns={columns}
-        rows={rows}
-        caption="Loading invoices"
-        loading
-        loadingMessage="Loading invoices"
-      />
-    </div>
   ),
 } satisfies Story;

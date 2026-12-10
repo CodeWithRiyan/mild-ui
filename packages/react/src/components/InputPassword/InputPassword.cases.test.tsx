@@ -1,8 +1,7 @@
-import * as React from "react";
+// InputPassword/InputPassword.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { inputPasswordCases } from "@mild-ui/test-cases/input-password";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { InputPassword, type InputPasswordProps } from "./InputPassword";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(inputPasswordCases, (c) => (
-  <InputPassword {...(c.props as InputPasswordProps)} />
-));
+runComponentCases(inputPasswordCases, rendererFor(inputPasswordCases));

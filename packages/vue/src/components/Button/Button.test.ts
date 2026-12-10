@@ -2,11 +2,12 @@ import { h } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { buttonCases } from "@mild-ui/test-cases/button";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Button } from "./index";
 
-runComponentCases(buttonCases, (c) => h(Button, caseProps(c), () => c.children));
+runComponentCases(buttonCases, rendererFor(buttonCases));
 
 describe("Button", () => {
   it("renders a primary solid button by default", () => {

@@ -1,0 +1,111 @@
+// packages/core/src/sass/components/_date-range-picker.scss
+/// DateRangePicker: a start and an end date field and a button that opens a Calendar in a popover.
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-date-range-picker {
+  --mild-date-range-picker-height: var(--mild-date-range-picker-space-10);
+
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--mild-date-range-picker-height);
+  font-size: var(--mild-date-range-picker-font-size-sm);
+  color: var(--mild-date-range-picker-foreground);
+  background-color: var(--mild-date-range-picker-background);
+  border: var(--mild-date-range-picker-border-width) solid var(--mild-date-range-picker-border);
+  border-radius: var(--mild-date-range-picker-radius);
+  transition: var(--mild-date-range-picker-transition-colors);
+
+  &:focus-within {
+    border-color: var(--mild-date-range-picker-focus);
+    outline: var(--mild-date-range-picker-outline-width) solid var(--mild-date-range-picker-ring);
+    outline-offset: var(--mild-date-range-picker-ring-offset-width);
+  }
+
+  &--sm {
+    --mild-date-range-picker-height: var(--mild-date-range-picker-space-8);
+
+    font-size: var(--mild-date-range-picker-font-size-xs);
+  }
+
+  &--lg {
+    --mild-date-range-picker-height: var(--mild-date-range-picker-space-12);
+
+    font-size: var(--mild-date-range-picker-font-size-base);
+  }
+
+  &[data-invalid] {
+    border-color: var(--mild-date-range-picker-invalid-border);
+  }
+
+  &[data-disabled] {
+    background-color: var(--mild-date-range-picker-disabled-background);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.mild-date-range-picker__field {
+  width: var(--mild-date-range-picker-space-24);
+  min-width: 0;
+  padding: 0 var(--mild-date-range-picker-space-3);
+  font: inherit;
+  line-height: var(--mild-date-range-picker-line-height-normal);
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+
+  &::placeholder {
+    color: var(--mild-date-range-picker-placeholder);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mild-date-range-picker__separator {
+  align-self: center;
+  color: var(--mild-date-range-picker-separator-foreground);
+}
+
+.mild-date-range-picker__trigger {
+  @include base.component-base;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mild-date-range-picker-height);
+  margin-inline-start: auto;
+  color: var(--mild-date-range-picker-button-foreground);
+  border-left: var(--mild-date-range-picker-border-width) solid var(--mild-date-range-picker-border);
+  border-start-end-radius: var(--mild-date-range-picker-radius);
+  border-end-end-radius: var(--mild-date-range-picker-radius);
+
+  svg {
+    width: var(--mild-date-range-picker-space-4);
+    height: var(--mild-date-range-picker-space-4);
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--mild-date-range-picker-button-hover-foreground);
+    background-color: var(--mild-date-range-picker-button-hover-background);
+  }
+
+  &:focus-visible {
+    outline: var(--mild-date-range-picker-outline-width) solid var(--mild-date-range-picker-ring);
+    outline-offset: calc(var(--mild-date-range-picker-outline-width) * -1);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mild-date-range-picker__popover {
+  padding: var(--mild-date-range-picker-space-3);
+}

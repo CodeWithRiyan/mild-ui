@@ -10,6 +10,7 @@ import {
 import { cn } from "../../utils";
 import { useMachine } from "../../hooks/useMachine";
 import { CheckIcon, ChevronDownIcon } from "../icons";
+import { assignRef } from "../../utils/refs";
 
 // ---------------------------------------------------------------------------------------------
 // Root: owns open/value/active state and shares it with the parts below.
@@ -202,8 +203,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>((p
   const composedRef = React.useCallback(
     (element: HTMLButtonElement | null) => {
       (context.triggerRef as { current: HTMLButtonElement | null }).current = element;
-      if (typeof ref === "function") ref(element);
-      else if (ref) ref.current = element;
+      assignRef(ref, element);
     },
     [context.triggerRef, ref],
   );

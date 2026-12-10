@@ -1,0 +1,34 @@
+{
+  "component": {
+    "textarea": {
+      "$description": "Textarea (.mild-textarea) @extends the input, so its colors, border, focus and radius are the input tokens; these are its own sizes.",
+      "space-20": {
+        "$value": "{space.20}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "space-16": {
+        "$value": "{space.16}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "space-2-5": {
+        "$value": "{space.2-5}"
+      },
+      "space-24": {
+        "$value": "{space.24}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      }
+    }
+  }
+}

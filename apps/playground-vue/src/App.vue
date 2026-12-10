@@ -30,11 +30,14 @@ import {
   ToastProvider,
   useColorMode,
 } from "@mild-ui/vue";
+import CompositeShowcase from "./sections/CompositeShowcase.vue";
 import DataDisplayShowcase from "./sections/DataDisplayShowcase.vue";
+import DateTimeShowcase from "./sections/DateTimeShowcase.vue";
 import FeedbackShowcase from "./sections/FeedbackShowcase.vue";
 import LayoutShowcase from "./sections/LayoutShowcase.vue";
 import OverlayShowcase from "./sections/OverlayShowcase.vue";
 import ToolbarShowcase from "./sections/ToolbarShowcase.vue";
+import ValueInputsShowcase from "./sections/ValueInputsShowcase.vue";
 import TypographyShowcase from "./sections/TypographyShowcase.vue";
 
 interface SignUpValues {
@@ -144,6 +147,9 @@ function setForm(instance: unknown): void {
 
       <TypographyShowcase />
       <ToolbarShowcase />
+      <ValueInputsShowcase />
+      <DateTimeShowcase />
+      <CompositeShowcase />
       <FeedbackShowcase />
       <OverlayShowcase />
       <DataDisplayShowcase />

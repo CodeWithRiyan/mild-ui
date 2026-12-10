@@ -1,0 +1,19 @@
+{
+  "component": {
+    "list": {
+      "$description": "List (.mild-list): icon.foreground is the icon that replaces the marker. The component's own --mild-list-spacing is written inline by the spacing prop.",
+      "icon": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      }
+    }
+  }
+}

@@ -112,3 +112,24 @@ describe("Checkbox (driven by @mild-ui/primitives/checkbox)", () => {
     expect(input?.value).toBe("yes");
   });
 });
+
+describe("Checkbox label", () => {
+  it("toggles the checkbox when its label is clicked, and marks a disabled label", () => {
+    const onCheckedChange = vi.fn();
+    const { rerender } = render(<Checkbox label="Accept" onCheckedChange={onCheckedChange} />);
+    fireEvent.click(screen.getByText("Accept"));
+    expect(onCheckedChange).toHaveBeenCalledWith(true);
+    expect(screen.getByRole("checkbox")).toHaveAttribute("aria-checked", "true");
+
+    rerender(<Checkbox label="Accept" disabled />);
+    expect(screen.getByText("Accept")).toHaveClass("mild-checkbox-label--disabled");
+  });
+
+  it('reports the indeterminate state back as "indeterminate"', () => {
+    const onCheckedChange = vi.fn();
+    render(<Checkbox label="All" checked="indeterminate" onCheckedChange={onCheckedChange} />);
+    expect(screen.getByRole("checkbox")).toHaveAttribute("aria-checked", "mixed");
+    fireEvent.click(screen.getByRole("checkbox"));
+    expect(onCheckedChange).toHaveBeenCalledWith(true);
+  });
+});

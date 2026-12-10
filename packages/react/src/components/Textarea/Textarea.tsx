@@ -3,6 +3,7 @@ import * as React from "react";
 import type { TextareaCoreProps } from "../../types";
 import { textareaVariants } from "../../utils/textarea";
 import { useIsomorphicLayoutEffect } from "../../hooks/useHydrated";
+import { assignRef } from "../../utils/refs";
 
 export interface TextareaProps
   extends TextareaCoreProps, React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
@@ -42,8 +43,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     const composedRef = React.useCallback(
       (element: HTMLTextAreaElement | null) => {
         innerRef.current = element;
-        if (typeof ref === "function") ref(element);
-        else if (ref) ref.current = element;
+        assignRef(ref, element);
       },
       [ref],
     );

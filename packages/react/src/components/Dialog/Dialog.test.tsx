@@ -12,6 +12,14 @@ import {
   DialogTitle,
 } from "./Dialog";
 import { Button } from "../Button";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogTitle,
+} from "../AlertDialog";
+import { Tooltip } from "../Tooltip";
+import { ToastProvider, useToast } from "../Toast";
 
 /** A page with a trigger that opens a dialog; the dialog can open a nested one. */
 function Page({
@@ -275,5 +283,138 @@ describe("Dialog (WAI-ARIA dialog pattern)", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     expect(() => render(<DialogContent />)).toThrow("<DialogContent> must be rendered inside");
     error.mockRestore();
+  });
+});
+
+describe("Dialog on the overlay stack", () => {
+  /** A dialog that opens an alert dialog, whose cancel button has a tooltip. */
+  function Nested({ log }: { log: string[] }) {
+    const [open, setOpen] = React.useState(false);
+    const [confirm, setConfirm] = React.useState(false);
+    const cancelRef = React.useRef<HTMLButtonElement>(null);
+    return (
+      <>
+        <button type="button" onClick={() => setOpen(true)}>
+          Settings
+        </button>
+        <Dialog
+          open={open}
+          onOpenChange={(next) => {
+            log.push(`dialog ${next}`);
+            setOpen(next);
+          }}
+        >
+          <DialogContent>
+            <DialogTitle>Settings</DialogTitle>
+            <Button onClick={() => setConfirm(true)}>Delete account</Button>
+            <AlertDialog
+              open={confirm}
+              onOpenChange={(next) => {
+                log.push(`alert ${next}`);
+                setConfirm(next);
+              }}
+              leastDestructiveRef={cancelRef}
+            >
+              <AlertDialogContent>
+                <AlertDialogTitle>Delete the account?</AlertDialogTitle>
+                <AlertDialogFooter>
+                  <Tooltip label="Keep the account">
+                    <Button ref={cancelRef} variant="outline">
+                      Cancel
+                    </Button>
+                  </Tooltip>
+                  <Button variant="destructive">Delete</Button>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </DialogContent>
+        </Dialog>
+      </>
+    );
+  }
+
+  it("nested overlays close in order with Escape: tooltip, alert dialog, dialog", () => {
+    const log: string[] = [];
+    render(<Nested log={log} />);
+    const settings = openDialog("Settings");
+    const deleteAccount = screen.getByRole("button", { name: "Delete account" });
+    act(() => deleteAccount.focus());
+    fireEvent.click(deleteAccount);
+
+    // Focus starts on Cancel, whose tooltip shows on focus: three overlays are open.
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+    expect(cancel).toHaveFocus();
+    expect(screen.getByRole("tooltip")).toBeVisible();
+
+    keyDown("Escape");
+    expect(screen.getByRole("tooltip", { hidden: true })).not.toBeVisible();
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    expect(log).toEqual([]);
+
+    keyDown("Escape");
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(deleteAccount).toHaveFocus();
+    expect(log).toEqual(["alert false"]);
+
+    keyDown("Escape");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(settings).toHaveFocus();
+    expect(log).toEqual(["alert false", "dialog false"]);
+    expect(document.body.style.overflow).toBe("");
+  });
+
+  it("an overlay click closes only the topmost dialog", () => {
+    render(<Page nested />);
+    openDialog();
+    openDialog("Open inner");
+    const overlays = document.querySelectorAll("[data-dialog-overlay]");
+    fireEvent.click(overlays[overlays.length - 1]);
+    expect(screen.queryByTestId("inner")).toBeNull();
+    expect(screen.getByTestId("outer")).toBeInTheDocument();
+  });
+
+  it("a click in the toast region is not an outside click", () => {
+    function WithToast() {
+      const { toast } = useToast();
+      React.useEffect(() => {
+        toast({ title: "Saved", duration: null });
+      }, [toast]);
+      return <Page />;
+    }
+    render(
+      <ToastProvider>
+        <WithToast />
+      </ToastProvider>,
+    );
+    openDialog();
+    fireEvent.click(screen.getByText("Saved"));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+});
+
+describe("Dialog style options", () => {
+  it("maps blurOverlay, noBorder, noPadding and footer alignment onto modifiers", () => {
+    render(
+      <Dialog open onOpenChange={() => {}} blurOverlay>
+        <DialogContent>
+          <DialogHeader noBorder>
+            <DialogTitle>Styled</DialogTitle>
+          </DialogHeader>
+          <DialogBody noPadding>Body</DialogBody>
+          <DialogFooter align="between" noBorder>
+            <Button>OK</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>,
+    );
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.closest("[data-dialog-overlay]")).toHaveClass("mild-modal-overlay--blur");
+    expect(dialog.querySelector(".mild-modal-header")).toHaveClass("mild-modal-header--no-border");
+    expect(within(dialog).getByText("Body")).toHaveClass("mild-modal-body--no-padding");
+    expect(dialog.querySelector(".mild-modal-footer")).toHaveClass(
+      "mild-modal-footer--between",
+      "mild-modal-footer--no-border",
+    );
   });
 });

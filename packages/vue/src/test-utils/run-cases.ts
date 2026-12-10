@@ -46,6 +46,9 @@ function assertExpectation(element: HTMLElement, expected: CaseExpectation): voi
   if (expected.text !== undefined) {
     expect(element).toHaveTextContent(expected.text);
   }
+  if (expected.value !== undefined) {
+    expect((element as HTMLInputElement).value).toBe(expected.value);
+  }
 }
 
 /** The shared cases use React prop names; these are the Vue spellings. */

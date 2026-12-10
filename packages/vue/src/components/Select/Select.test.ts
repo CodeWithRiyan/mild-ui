@@ -2,7 +2,8 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { selectCases } from "@mild-ui/test-cases/select";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Select, SelectRoot, SelectTrigger, SelectValue, SelectContent, SelectItem } from "./index";
@@ -13,7 +14,7 @@ const options = [
   { value: "mx", label: "Mexico" },
 ];
 
-runComponentCases(selectCases, (c) => h(Select, caseProps(c)));
+runComponentCases(selectCases, rendererFor(selectCases));
 
 /** The popup listbox; `null` while closed (it stays mounted but hidden). */
 const queryListbox = () => screen.queryByRole("listbox");

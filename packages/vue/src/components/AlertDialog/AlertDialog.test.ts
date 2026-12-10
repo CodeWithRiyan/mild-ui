@@ -2,7 +2,8 @@ import { defineComponent, h, nextTick, ref, type ComponentPublicInstance } from 
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { alertDialogCases } from "@mild-ui/test-cases/alert-dialog";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import {
   AlertDialog,
@@ -15,15 +16,7 @@ import {
 } from "./index";
 import { Button } from "../Button";
 
-runComponentCases(alertDialogCases, (c) =>
-  h(AlertDialog, caseProps<{ open: boolean }>(c), () =>
-    h(AlertDialogContent, () => [
-      h(AlertDialogTitle, () => "Delete project?"),
-      h(AlertDialogDescription, () => "This cannot be undone."),
-      h("button", { type: "button" }, "Cancel"),
-    ]),
-  ),
-);
+runComponentCases(alertDialogCases, rendererFor(alertDialogCases));
 
 function page(onOpenChange?: (open: boolean) => void) {
   return defineComponent({

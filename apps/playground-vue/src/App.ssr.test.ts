@@ -47,6 +47,8 @@ describe("playground page: server rendering and hydration", () => {
     expect(html).toContain('class="mild-map"');
     // Teleports (dialogs, toast regions) are not part of the server HTML.
     expect(html).not.toContain('role="dialog"');
+    expect(html).toContain('id="overlay-portal-target"');
+    expect(html).not.toContain("Rendered through a Portal");
 
     // Client: hydrate that exact HTML.
     const container = document.createElement("div");
@@ -59,6 +61,11 @@ describe("playground page: server rendering and hydration", () => {
 
     expect(messages.filter((message) => /hydration|mismatch/i.test(message))).toEqual([]);
     expect(messages).toEqual([]);
+    // The Portal's note arrives after hydration, in its target.
+    await nextTick();
+    expect(
+      screen.getByText("Rendered through a Portal, after hydration.").parentElement,
+    ).toHaveAttribute("id", "overlay-portal-target");
     expect(
       screen.getByRole("heading", { level: 1, name: "mild-ui vue playground" }),
     ).toBeInTheDocument();

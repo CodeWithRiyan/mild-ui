@@ -10,21 +10,21 @@
 .mild-label {
   @include base.component-base;
   display: inline-block;
-  font-size: var(--mild-font-size-sm);
-  font-weight: var(--mild-font-weight-medium);
-  line-height: var(--mild-line-height-normal);
-  color: var(--mild-foreground);
-  margin-bottom: var(--mild-space-1);
+  font-size: var(--mild-label-font-size-sm);
+  font-weight: var(--mild-label-font-weight-medium);
+  line-height: var(--mild-label-line-height-normal);
+  color: var(--mild-label-foreground);
+  margin-bottom: var(--mild-label-space-1);
   cursor: pointer;
 
   &--error {
-    color: var(--mild-color-red-500);
+    color: var(--mild-label-error-foreground);
   }
 
   // The required marker is an aria-hidden element (not ::after), so it is never read aloud.
   &__marker {
-    margin-left: var(--mild-space-1);
-    color: var(--mild-color-red-500);
+    margin-left: var(--mild-label-space-1);
+    color: var(--mild-label-marker-foreground);
   }
 
   &--disabled {
@@ -33,12 +33,12 @@
   }
 
   &--sm {
-    font-size: var(--mild-font-size-xs);
-    margin-bottom: var(--mild-space-0-5);
+    font-size: var(--mild-label-font-size-xs);
+    margin-bottom: var(--mild-label-space-0-5);
   }
 
   &--lg {
-    font-size: var(--mild-font-size-base);
-    margin-bottom: var(--mild-space-1-5);
+    font-size: var(--mild-label-font-size-base);
+    margin-bottom: var(--mild-label-space-1-5);
   }
 }

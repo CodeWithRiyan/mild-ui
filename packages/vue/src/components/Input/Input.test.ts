@@ -2,14 +2,15 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { inputCases } from "@mild-ui/test-cases/input";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Input } from "./index";
 import { InputPassword } from "../InputPassword";
 import { FormField } from "../Form";
 
-runComponentCases(inputCases, (c) => h(Input, caseProps(c)));
+runComponentCases(inputCases, rendererFor(inputCases));
 
 describe("Input", () => {
   it("is valid by default: no aria-invalid, uncontrolled", () => {

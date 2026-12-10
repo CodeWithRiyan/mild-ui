@@ -1,0 +1,164 @@
+{
+  "component": {
+    "tabs": {
+      "$description": "Tabs (.mild-tabs-*): list, triggers, and the pills and underline variants. focus and ring-offset-color draw the keyboard focus indicator of a trigger.",
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "list": {
+        "background": {
+          "$type": "color",
+          "$value": "{muted}"
+        },
+        "radius": {
+          "$value": "{radius.md}"
+        }
+      },
+      "trigger": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "hover": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{foreground}"
+          }
+        },
+        "active": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{foreground}"
+          },
+          "background": {
+            "$type": "color",
+            "$value": "{background}"
+          }
+        },
+        "radius": {
+          "$value": "{radius.sm}"
+        }
+      },
+      "pills": {
+        "active": {
+          "background": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          },
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.accent-foreground}"
+          }
+        }
+      },
+      "underline": {
+        "active": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          }
+        },
+        "indicator": {
+          "fill": {
+            "$type": "color",
+            "$value": "{color.accent}"
+          }
+        }
+      },
+      "ring-offset-color": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "error": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.500}"
+        }
+      },
+      "readonly": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.gray.50}"
+        }
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "shadow-sm": {
+        "$value": "{shadow.sm}"
+      },
+      "space-px": {
+        "$value": "{space.px}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "space-5": {
+        "$value": "{space.5}"
+      },
+      "space-6": {
+        "$value": "{space.6}"
+      },
+      "duration-200": {
+        "$value": "{duration.200}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "transition-shadow": {
+        "$value": "{transition.shadow}"
+      },
+      "duration-150": {
+        "$value": "{duration.150}"
+      },
+      "duration-75": {
+        "$value": "{duration.75}"
+      }
+    }
+  }
+}

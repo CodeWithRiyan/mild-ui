@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { circularProgressCases } from "@mild-ui/test-cases/circular-progress";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { CircularProgress } from "./index";
 
-runComponentCases(circularProgressCases, (c) => h(CircularProgress, caseProps(c)));
+runComponentCases(circularProgressCases, rendererFor(circularProgressCases));
 
 describe("CircularProgress", () => {
   it("draws the arc from the value and keeps the svg decorative", () => {

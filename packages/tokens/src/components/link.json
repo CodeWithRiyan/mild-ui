@@ -1,0 +1,51 @@
+{
+  "component": {
+    "link": {
+      "$description": "Link (.mild-link).",
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.accent}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.sm}"
+      },
+      "hover": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.accent-hover}"
+        }
+      },
+      "active": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.accent-active}"
+        }
+      },
+      "disabled": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "space-0-5": {
+        "$value": "{space.0-5}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      }
+    }
+  }
+}

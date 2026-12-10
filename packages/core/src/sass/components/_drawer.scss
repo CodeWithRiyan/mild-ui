@@ -1,0 +1,102 @@
+// packages/core/src/sass/components/_drawer.scss
+/// Drawer: a dialog panel (the Dialog's .mild-modal-content) fixed to a side of the screen, over
+/// its overlay; it slides in from that side (not when the user prefers reduced motion).
+/// @group components
+
+// The overlay's panel is placed by the drawer, not centred.
+.mild-drawer-overlay {
+  padding: 0;
+  background-color: var(--mild-drawer-overlay-scrim);
+}
+
+// Two classes: wins over the dialog's sizes and radius whatever the order of the files.
+.mild-drawer.mild-drawer {
+  --mild-drawer-size: var(--mild-drawer-size-md);
+
+  position: fixed;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  background-color: var(--mild-drawer-background);
+  border-radius: 0;
+  box-shadow: var(--mild-drawer-shadow-2xl);
+  animation: var(--mild-drawer-duration-200) var(--mild-drawer-easing-out) both;
+
+  &.mild-drawer--sm {
+    --mild-drawer-size: var(--mild-drawer-size-sm);
+  }
+
+  &.mild-drawer--lg {
+    --mild-drawer-size: calc(var(--mild-drawer-space-64) * 2);
+  }
+
+  &.mild-drawer--full {
+    --mild-drawer-size: 100%;
+  }
+
+  &.mild-drawer--left,
+  &.mild-drawer--right {
+    top: 0;
+    bottom: 0;
+    width: min(var(--mild-drawer-size), 100%);
+  }
+
+  &.mild-drawer--top,
+  &.mild-drawer--bottom {
+    right: 0;
+    left: 0;
+    height: min(var(--mild-drawer-size), 100%);
+  }
+
+  &.mild-drawer--left {
+    left: 0;
+    border-right: var(--mild-drawer-border-width) solid var(--mild-drawer-border);
+    animation-name: mild-drawer-from-left;
+  }
+
+  &.mild-drawer--right {
+    right: 0;
+    border-left: var(--mild-drawer-border-width) solid var(--mild-drawer-border);
+    animation-name: mild-drawer-from-right;
+  }
+
+  &.mild-drawer--top {
+    top: 0;
+    border-bottom: var(--mild-drawer-border-width) solid var(--mild-drawer-border);
+    animation-name: mild-drawer-from-top;
+  }
+
+  &.mild-drawer--bottom {
+    bottom: 0;
+    border-top: var(--mild-drawer-border-width) solid var(--mild-drawer-border);
+    animation-name: mild-drawer-from-bottom;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes mild-drawer-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes mild-drawer-from-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes mild-drawer-from-top {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes mild-drawer-from-bottom {
+  from {
+    transform: translateY(100%);
+  }
+}

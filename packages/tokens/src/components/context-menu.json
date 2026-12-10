@@ -1,0 +1,44 @@
+{
+  "component": {
+    "context-menu": {
+      "$description": "ContextMenu (.mild-context-menu): the surface of a menu opened at the pointer, and its trigger area. Its items are Menu items (.mild-menu__item, menu tokens).",
+      "background": {
+        "$type": "color",
+        "$value": "{popover}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{popover-foreground}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "trigger": {
+        "border": {
+          "$type": "color",
+          "$value": "{border}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "radius": {
+          "$value": "{radius.md}"
+        }
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "shadow-lg": {
+        "$value": "{shadow.lg}"
+      }
+    }
+  }
+}

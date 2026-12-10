@@ -2,11 +2,12 @@ import { h } from "vue";
 import { render, screen } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import { stackCases } from "@mild-ui/test-cases/stack";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Stack } from "./index";
 
-runComponentCases(stackCases, (c) => h(Stack, caseProps(c), () => c.children));
+runComponentCases(stackCases, rendererFor(stackCases));
 
 describe("Stack", () => {
   it("renders a column div with the default gap", () => {

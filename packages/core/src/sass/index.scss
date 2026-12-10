@@ -11,6 +11,8 @@
 @use "tokens/radius" as radius;
 @use "tokens/breakpoints" as breakpoints;
 @use "tokens/animation" as animation;
+@use "tokens/components" as component-tokens;
+@use "sass:meta";
 @use "base/reset";
 @use "base/root";
 @use "mixins/component-base";
@@ -69,6 +71,15 @@
   --mild-accent-foreground: var(--mild-color-gray-900);
   --mild-destructive: var(--mild-color-red-500);
   --mild-destructive-foreground: var(--mild-color-gray-50);
+}
+
+// Component tokens (--mild-<component>-*, generated from @mild-ui/tokens): the only custom
+// properties the component partials read. Each one points at a semantic or primitive token.
+// They are declared again on every [data-theme] element so that a theme set on a subtree, not
+// just on <html>, re-resolves them against that subtree's semantic tokens.
+:root,
+[data-theme] {
+  @include component-tokens.generate-component-properties();
 }
 
 // Dark theme override (will be generated as separate file)
@@ -146,3 +157,7 @@
   --mild-color-gray-900: #fafafa;
   --mild-color-gray-950: #ffffff;
 }
+
+// High contrast theme, generated from @mild-ui/tokens (semantics/high-contrast.json). Loaded last:
+// it has the same specificity as the blocks above and has to win over them.
+@include meta.load-css("themes/high-contrast");

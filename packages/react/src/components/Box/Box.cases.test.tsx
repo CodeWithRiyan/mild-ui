@@ -1,6 +1,7 @@
-import * as React from "react";
+// Box/Box.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { boxCases } from "@mild-ui/test-cases/box";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Box, type BoxProps } from "./Box";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(boxCases, (c) => <Box {...(c.props as BoxProps)}>{c.children}</Box>);
+runComponentCases(boxCases, rendererFor(boxCases));

@@ -2,6 +2,7 @@
 // Server-safe on purpose (no hooks, no "use client"): a nav is plain markup.
 import * as React from "react";
 import { cn } from "../../utils";
+import { getElementRef, assignRef } from "../../utils/refs";
 
 export type NavVariant = "pills" | "underline" | "plain";
 export type NavOrientation = "horizontal" | "vertical";
@@ -64,18 +65,6 @@ export interface NavLinkProps extends React.ComponentPropsWithoutRef<"a"> {
   disabled?: boolean;
   /** Merge the props into the single child (a router link) instead of rendering an `a`. */
   asChild?: boolean;
-}
-
-/** The ref a consumer put on the child element (a prop in React 19, `element.ref` before). */
-function getElementRef(element: React.ReactElement): React.Ref<unknown> | null {
-  const isReact19 = Number(React.version.split(".")[0]) >= 19;
-  if (isReact19) return (element.props as { ref?: React.Ref<unknown> }).ref ?? null;
-  return (element as { ref?: React.Ref<unknown> }).ref ?? null;
-}
-
-function assignRef(ref: React.Ref<unknown> | null | undefined, value: unknown): void {
-  if (typeof ref === "function") ref(value);
-  else if (ref) (ref as { current: unknown }).current = value;
 }
 
 type ChildProps = { className?: string; onClick?: React.MouseEventHandler };

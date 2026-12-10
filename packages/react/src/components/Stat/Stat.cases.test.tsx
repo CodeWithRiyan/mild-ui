@@ -1,6 +1,7 @@
-import * as React from "react";
+// Stat/Stat.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { statCases } from "@mild-ui/test-cases/stat";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Stat, type StatProps } from "./Stat";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(statCases, (c) => <Stat {...(c.props as StatProps)}>{c.children}</Stat>);
+runComponentCases(statCases, rendererFor(statCases));

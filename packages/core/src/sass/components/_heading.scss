@@ -16,16 +16,16 @@ $heading-levels: (
 .mild-heading {
   margin: 0;
   color: inherit;
-  font-family: var(--mild-font-family-sans);
-  font-weight: var(--mild-font-weight-semibold);
-  line-height: var(--mild-line-height-tight);
-  letter-spacing: var(--mild-letter-spacing-tight);
+  font-family: var(--mild-heading-font-family-sans);
+  font-weight: var(--mild-heading-font-weight-semibold);
+  line-height: var(--mild-heading-line-height-tight);
+  letter-spacing: var(--mild-heading-letter-spacing-tight);
   text-wrap: balance;
 }
 
 @each $level, $size in $heading-levels {
   .mild-heading--level-#{$level} {
-    font-size: var(--mild-font-size-#{$size});
+    font-size: var(--mild-heading-font-size-#{$size});
   }
 }
 
@@ -33,9 +33,9 @@ $heading-levels: (
 @each $size in (xs, sm, md, lg, xl, "2xl", "3xl", "4xl", "5xl", "6xl") {
   .mild-heading--#{$size} {
     @if $size == md {
-      font-size: var(--mild-font-size-base);
+      font-size: var(--mild-heading-font-size-base);
     } @else {
-      font-size: var(--mild-font-size-#{$size});
+      font-size: var(--mild-heading-font-size-#{$size});
     }
   }
 }
@@ -43,7 +43,7 @@ $heading-levels: (
 // Weights
 @each $weight in ("thin", "light", "normal", "medium", "semibold", "bold", "extrabold", "black") {
   .mild-heading--#{$weight} {
-    font-weight: var(--mild-font-weight-#{$weight});
+    font-weight: var(--mild-heading-font-weight-#{$weight});
   }
 }
 
@@ -56,22 +56,22 @@ $heading-levels: (
 
 // Semantic colors (same scale as .mild-text--*)
 .mild-heading--primary {
-  color: var(--mild-color-accent);
+  color: var(--mild-heading-primary-foreground);
 }
 .mild-heading--secondary {
-  color: var(--mild-color-gray-500);
+  color: var(--mild-heading-secondary-foreground);
 }
 .mild-heading--success {
-  color: var(--mild-color-green-500);
+  color: var(--mild-heading-success-foreground);
 }
 .mild-heading--warning {
-  color: var(--mild-color-yellow-600);
+  color: var(--mild-heading-warning-foreground);
 }
 .mild-heading--danger {
-  color: var(--mild-color-red-500);
+  color: var(--mild-heading-danger-foreground);
 }
 .mild-heading--muted {
-  color: var(--mild-muted-foreground);
+  color: var(--mild-heading-muted-foreground);
 }
 
 .mild-heading--truncate {

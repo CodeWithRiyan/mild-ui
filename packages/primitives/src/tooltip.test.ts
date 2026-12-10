@@ -139,6 +139,20 @@ describe("createTooltip: keyboard", () => {
     expect(instance.isOpen()).toBe(false);
   });
 
+  it("stays open while the trigger has focus, even when the pointer leaves", () => {
+    const { trigger, tooltip } = mount();
+    const instance = createTooltip({ trigger, tooltip, closeDelay: 100 });
+
+    trigger.focus();
+    mouse(trigger, "mouseenter");
+    mouse(trigger, "mouseleave");
+    vi.advanceTimersByTime(1000);
+    expect(instance.isOpen()).toBe(true);
+
+    trigger.blur();
+    expect(instance.isOpen()).toBe(false);
+  });
+
   it("hides on Escape while open, and ignores Escape while closed", () => {
     const { trigger, tooltip } = mount();
     const instance = createTooltip({ trigger, tooltip });
@@ -193,5 +207,161 @@ describe("createTooltip: imperative API", () => {
     press("Escape");
     expect(onOpenChange).not.toHaveBeenCalled();
     expect(trigger.getAttribute("aria-describedby")).toBe(tooltip.id);
+  });
+});
+
+describe("createTooltip: positioning", () => {
+  // Fake rectangles: jsdom has no layout.
+  function fakeRect(element: Element, x: number, y: number, width: number, height: number) {
+    vi.spyOn(element, "getBoundingClientRect").mockReturnValue({
+      x,
+      y,
+      width,
+      height,
+      left: x,
+      top: y,
+      right: x + width,
+      bottom: y + height,
+      toJSON: () => ({}),
+    } as DOMRect);
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("places itself above the trigger when it shows, with the default 8px gap", () => {
+    const { trigger, tooltip } = mount();
+    fakeRect(trigger, 400, 300, 100, 40);
+    fakeRect(tooltip, 0, 0, 120, 30);
+    createTooltip({ trigger, tooltip, openDelay: 0 });
+
+    trigger.focus();
+    expect(tooltip.style.left).toBe("390px");
+    expect(tooltip.style.top).toBe("262px");
+    expect(tooltip.getAttribute("data-side")).toBe("top");
+    expect(tooltip.getAttribute("data-align")).toBe("center");
+  });
+
+  it("flips below when there is no room above, and follows scrolling", () => {
+    const { trigger, tooltip } = mount();
+    fakeRect(trigger, 400, 10, 100, 40);
+    fakeRect(tooltip, 0, 0, 120, 30);
+    const instance = createTooltip({ trigger, tooltip, offset: 4 });
+
+    trigger.focus();
+    expect(tooltip.getAttribute("data-side")).toBe("bottom");
+    expect(tooltip.style.top).toBe("54px");
+
+    fakeRect(trigger, 400, 300, 100, 40);
+    document.dispatchEvent(new Event("scroll"));
+    expect(tooltip.getAttribute("data-side")).toBe("top");
+    window.dispatchEvent(new Event("resize"));
+    expect(tooltip.style.top).toBe("266px");
+
+    fakeRect(trigger, 400, 310, 100, 40);
+    document.body.dispatchEvent(new Event("animationend", { bubbles: true }));
+    expect(tooltip.style.top).toBe("276px");
+
+    instance.setPlacement("right-start");
+    expect(instance.update()).toMatchObject({ side: "right", align: "start", x: 504, y: 310 });
+  });
+
+  it("reads the gap from --mild-tooltip-offset, in px or rem", () => {
+    const { trigger, tooltip } = mount();
+    fakeRect(trigger, 400, 300, 100, 40);
+    fakeRect(tooltip, 0, 0, 120, 30);
+    const instance = createTooltip({ trigger, tooltip });
+    trigger.focus();
+
+    tooltip.style.setProperty("--mild-tooltip-offset", "12px");
+    expect(instance.update()?.y).toBe(258);
+    tooltip.style.setProperty("--mild-tooltip-offset", "1rem");
+    document.documentElement.style.fontSize = "10px";
+    expect(instance.update()?.y).toBe(260);
+    document.documentElement.style.fontSize = "";
+  });
+
+  it("positions an arrow", () => {
+    const { trigger, tooltip } = mount();
+    const arrow = document.createElement("span");
+    tooltip.append(arrow);
+    fakeRect(trigger, 400, 300, 100, 40);
+    fakeRect(tooltip, 0, 0, 120, 30);
+    fakeRect(arrow, 0, 0, 10, 5);
+    createTooltip({ trigger, tooltip, arrow });
+
+    trigger.focus();
+    expect(arrow.style.left).toBe("55px");
+  });
+
+  it("places nothing while hidden or closed, or with position: false", () => {
+    const { trigger, tooltip } = mount();
+    const instance = createTooltip({ trigger, tooltip });
+    expect(instance.update()).toBeNull();
+
+    tooltip.hidden = true;
+    trigger.focus();
+    expect(instance.update()).toBeNull();
+    expect(tooltip.hasAttribute("data-side")).toBe(false);
+
+    tooltip.hidden = false;
+    expect(instance.update()).not.toBeNull();
+
+    const other = mount();
+    const unplaced = createTooltip({ ...other, position: false });
+    other.trigger.focus();
+    expect(unplaced.isOpen()).toBe(true);
+    expect(unplaced.update()).toBeNull();
+    expect(other.tooltip.style.left).toBe("");
+  });
+});
+
+describe("createTooltip: on the overlay stack", () => {
+  it("an open tooltip inside a dialog takes the first Escape, the dialog the next", async () => {
+    const { createDialog } = await import("./dialog");
+    const dialogElement = document.createElement("div");
+    const { trigger, tooltip } = mount();
+    dialogElement.append(trigger, tooltip);
+    document.body.append(dialogElement);
+    const instance = createTooltip({ trigger, tooltip });
+    const onClose = vi.fn();
+    // The dialog focuses its first tabbable element, the trigger: the tooltip shows on top.
+    const dialog = createDialog({ element: dialogElement, onClose });
+
+    expect(document.activeElement).toBe(trigger);
+    expect(instance.isOpen()).toBe(true);
+
+    press("Escape");
+    expect(instance.isOpen()).toBe(false);
+    expect(onClose).not.toHaveBeenCalled();
+
+    press("Escape");
+    expect(onClose).toHaveBeenCalledTimes(1);
+    dialog.destroy();
+  });
+
+  it("hides on a click outside, but not on its trigger", () => {
+    const { trigger, tooltip } = mount();
+    const instance = createTooltip({ trigger, tooltip });
+    trigger.focus();
+
+    trigger.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(instance.isOpen()).toBe(true);
+    document.body.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(instance.isOpen()).toBe(false);
+  });
+
+  it("leaves the stack when it hides or is destroyed", async () => {
+    const { getOverlays } = await import("./overlay-stack");
+    const { trigger, tooltip } = mount();
+    const instance = createTooltip({ trigger, tooltip });
+    instance.setOpen(true);
+    expect(getOverlays().map((overlay) => overlay.element)).toEqual([tooltip]);
+    instance.setOpen(false);
+    expect(getOverlays()).toEqual([]);
+    instance.setOpen(true);
+    instance.destroy();
+    expect(getOverlays()).toEqual([]);
   });
 });

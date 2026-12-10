@@ -2,11 +2,12 @@ import { h } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { alertCases } from "@mild-ui/test-cases/alert";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Alert } from "./index";
 
-runComponentCases(alertCases, (c) => h(Alert, caseProps(c), () => c.children));
+runComponentCases(alertCases, rendererFor(alertCases));
 
 describe("Alert", () => {
   it("is a polite status by default with the info icon, title and body", () => {

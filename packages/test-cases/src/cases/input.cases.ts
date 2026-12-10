@@ -6,7 +6,7 @@ export const inputCases: ComponentCases = {
   cases: [
     {
       name: "default is an outline md full-width textbox",
-      props: {},
+      props: { "aria-label": "Email" },
       query: { role: "textbox" },
       expected: {
         classes: ["mild-input", "mild-input--outline", "mild-input--md", "mild-input--full-width"],
@@ -15,25 +15,25 @@ export const inputCases: ComponentCases = {
     },
     {
       name: "error state",
-      props: { error: true },
+      props: { "aria-label": "Email", error: true },
       query: { role: "textbox" },
       expected: { classes: ["mild-input--error"], attributes: { "aria-invalid": "true" } },
     },
     {
       name: "isInvalid is an alias of error",
-      props: { isInvalid: true },
+      props: { "aria-label": "Email", isInvalid: true },
       query: { role: "textbox" },
       expected: { classes: ["mild-input--error"], attributes: { "aria-invalid": "true" } },
     },
     {
       name: "valid input carries no aria-invalid",
-      props: {},
+      props: { "aria-label": "Email" },
       query: { role: "textbox" },
       expected: { absentAttributes: ["aria-invalid"] },
     },
     {
       name: "disabled input",
-      props: { isDisabled: true },
+      props: { "aria-label": "Email", isDisabled: true },
       query: { selector: "input" },
       expected: {
         classes: ["mild-input--disabled"],
@@ -42,7 +42,7 @@ export const inputCases: ComponentCases = {
     },
     {
       name: "required readonly input",
-      props: { isRequired: true, isReadOnly: true },
+      props: { "aria-label": "Email", isRequired: true, isReadOnly: true },
       query: { role: "textbox" },
       expected: {
         classes: ["mild-input--required", "mild-input--readonly"],

@@ -3,17 +3,19 @@ import { inject, provide, type ComputedRef, type InjectionKey } from "vue";
 import type { ColorMode, ResolvedColorMode, ThemeConfig } from "../types";
 
 export interface ColorModeContextValue {
-  /** The chosen mode: `"light"`, `"dark"` or `"system"`. */
+  /** The chosen mode: `"light"`, `"dark"`, `"high-contrast"` or `"system"`. */
   colorMode: ComputedRef<ColorMode>;
   /** The mode actually applied (`"system"` resolved against the OS preference). */
   resolvedColorMode: ComputedRef<ResolvedColorMode>;
-  /** The OS preference, kept live through `prefers-color-scheme`. */
+  /** The OS preference (`"light"` or `"dark"`), kept live through `prefers-color-scheme`. */
   systemColorMode: ComputedRef<ResolvedColorMode>;
   setColorMode: (mode: ColorMode) => void;
-  /** Switches between light and dark (leaves `"system"` for the explicit opposite mode). */
+  /** Switches between light and dark (leaves `"system"` and `"high-contrast"` for the explicit
+   * mode: dark from anything but dark, light from dark). */
   toggleColorMode: () => void;
   isDark: ComputedRef<boolean>;
   isLight: ComputedRef<boolean>;
+  isHighContrast: ComputedRef<boolean>;
   isSystem: ComputedRef<boolean>;
 }
 

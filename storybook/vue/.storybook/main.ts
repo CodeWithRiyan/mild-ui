@@ -10,7 +10,6 @@ const config: StorybookConfig = {
     "@storybook/addon-essentials", // This includes controls, viewport, docs, etc.
     "@storybook/addon-interactions",
     "@storybook/addon-a11y",
-    "storybook-dark-mode",
     // Remove duplicates - these are included in essentials:
     // '@storybook/addon-docs',
     // '@storybook/addon-controls',

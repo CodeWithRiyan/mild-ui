@@ -1,0 +1,80 @@
+{
+  "component": {
+    "collapsible": {
+      "$description": "Collapsible (.mild-collapsible-trigger and -content).",
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "trigger": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{foreground}"
+        },
+        "hover": {
+          "background": {
+            "$type": "color",
+            "$value": "{muted}"
+          }
+        },
+        "icon": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{muted-foreground}"
+          }
+        }
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "transition-transform": {
+        "$value": "{transition.transform}"
+      },
+      "duration-200": {
+        "$value": "{duration.200}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      },
+      "transition-shadow": {
+        "$value": "{transition.shadow}"
+      },
+      "duration-150": {
+        "$value": "{duration.150}"
+      },
+      "duration-75": {
+        "$value": "{duration.75}"
+      }
+    }
+  }
+}

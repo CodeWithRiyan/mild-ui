@@ -3,11 +3,11 @@
 A Vite app that renders **every** `@mild-ui/react` component on a single form page:
 `ThemeProvider` + `ColorModeScript` + `useColorMode` (dark-mode switch), `Box`, `Text`, `Label`,
 `Form`/`Field`, `Input`, `InputGroup` (addons and elements), `InputPassword`, `Textarea`,
-`Select`, `Radio`, `SegmentedControl`, `Checkbox`, `Switch`, `Button`, `ButtonGroup`,
+`Select`, `Radio`, `SegmentedControl`, `Slider`, `RangeSlider`, `Rating`, `NumberInput`, `PinInput`, `Calendar`, `DatePicker`, `DateRangePicker`, `TimePicker`, `DateTimePicker`, `Combobox`, `MultiSelect`, `TagsInput`, `ColorPicker`, `FileUpload`, `CopyButton`, `CommandPalette`, `Drawer`, `Checkbox`, `Switch`, `Button`, `ButtonGroup`,
 `IconButton`, `CloseButton`, `Toggle`, `ToggleGroup` (the "Toolbar" section), the feedback
 components `Alert`, `Spinner`, `Progress`, `CircularProgress`, `Skeleton`, `Toast` (via
 `ToastProvider` + `useToast`), the overlay and disclosure components `Dialog` (nested),
-`AlertDialog`, `Tooltip`, `Tabs`, `Accordion`, `Collapsible`, the data display components
+`AlertDialog`, `Tooltip`, `Popover`, `Menu`, `HoverCard`, `ContextMenu`, `Portal`, `Tabs`, `Accordion`, `Collapsible`, the data display components
 `Card`, `Badge`, `Tag`, `Avatar`/`AvatarGroup`, `Image`, `Stat`, `Table`, `DataTable` and `Map`, the
 typography and navigation components `Heading`, `Link`, `Breadcrumb`, `Code`, `Kbd`,
 `List`/`ListItem`, and the layout components `Container`, `Stack`, `Flex`, `Grid`/`GridItem`,

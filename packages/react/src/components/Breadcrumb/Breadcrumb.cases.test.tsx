@@ -1,6 +1,7 @@
-import * as React from "react";
+// Breadcrumb/Breadcrumb.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { breadcrumbCases } from "@mild-ui/test-cases/breadcrumb";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Breadcrumb, type BreadcrumbProps } from "./Breadcrumb";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(breadcrumbCases, (c) => <Breadcrumb {...(c.props as BreadcrumbProps)} />);
+runComponentCases(breadcrumbCases, rendererFor(breadcrumbCases));

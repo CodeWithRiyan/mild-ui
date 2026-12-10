@@ -1,16 +1,7 @@
-import * as React from "react";
+// Collapsible/Collapsible.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { collapsibleCases } from "@mild-ui/test-cases/collapsible";
 import { runComponentCases } from "../../test-utils/run-cases";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-  type CollapsibleProps,
-} from "./Collapsible";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(collapsibleCases, (c) => (
-  <Collapsible {...(c.props as CollapsibleProps)}>
-    <CollapsibleTrigger>Details</CollapsibleTrigger>
-    <CollapsibleContent>More</CollapsibleContent>
-  </Collapsible>
-));
+runComponentCases(collapsibleCases, rendererFor(collapsibleCases));

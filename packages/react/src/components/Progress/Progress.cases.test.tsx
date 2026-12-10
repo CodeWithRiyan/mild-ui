@@ -1,8 +1,7 @@
-import * as React from "react";
+// Progress/Progress.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { progressCases } from "@mild-ui/test-cases/progress";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Progress, type ProgressProps } from "./Progress";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(progressCases, (c) => (
-  <Progress {...(c.props as ProgressProps)}>{c.children}</Progress>
-));
+runComponentCases(progressCases, rendererFor(progressCases));

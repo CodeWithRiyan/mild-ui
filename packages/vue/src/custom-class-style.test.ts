@@ -382,6 +382,192 @@ const cases: Record<string, Case> = {
     create: () => h(M.DataTable, { ...CUSTOM, columns: [{ key: "a", header: "A" }], rows: [] }),
     expected: "table.mild-table",
   },
+  Slider: {
+    create: () => h(M.Slider, { ...CUSTOM, "aria-label": "Volume" }),
+    expected: "div.mild-slider",
+  },
+  RangeSlider: {
+    create: () => h(M.RangeSlider, { ...CUSTOM, "aria-label": "Price" }),
+    expected: "div.mild-range-slider",
+  },
+  Rating: { create: () => h(M.Rating, CUSTOM), expected: "[role=radiogroup].mild-rating" },
+  // The attributes of a NumberInput (its name, class and style) go to the input.
+  NumberInput: {
+    create: () => h(M.NumberInput, { ...CUSTOM, "aria-label": "Amount" }),
+    expected: "input.mild-number-input__field",
+  },
+  PinInput: { create: () => h(M.PinInput, CUSTOM), expected: "[role=group].mild-pin-input" },
+  Calendar: { create: () => h(M.Calendar, CUSTOM), expected: "div.mild-calendar" },
+  // Like a NumberInput's, the attributes of the text-field components go to their input.
+  Combobox: {
+    create: () =>
+      h(M.Combobox, {
+        ...CUSTOM,
+        options: [{ value: "a", label: "Alpha" }],
+        "aria-label": "Fruit",
+      }),
+    expected: "input.mild-combobox__input",
+  },
+  MultiSelect: {
+    create: () =>
+      h(M.MultiSelect, {
+        ...CUSTOM,
+        options: [{ value: "a", label: "Alpha" }],
+        "aria-label": "Fruits",
+      }),
+    expected: "input.mild-multi-select__input",
+  },
+  TagsInput: {
+    create: () => h(M.TagsInput, { ...CUSTOM, "aria-label": "Tags" }),
+    expected: "input.mild-tags-input__input",
+  },
+  // The palette's attributes go to its dialog panel.
+  CommandPalette: {
+    create: () => h(M.CommandPalette, { ...CUSTOM, items: [], defaultOpen: true }),
+    expected: "[role=dialog].mild-command-palette",
+  },
+  // Like a Dialog's, a Drawer's go to the overlay, a DrawerContent's to the panel.
+  Drawer: {
+    create: () => h(M.Drawer, { ...CUSTOM, open: true }, () => h(M.DrawerContent, () => "d")),
+    expected: "div.mild-drawer-overlay",
+  },
+  DrawerContent: {
+    create: () => h(M.Drawer, { open: true }, () => h(M.DrawerContent, CUSTOM, () => "d")),
+    expected: "[role=dialog].mild-drawer",
+  },
+  CopyButton: {
+    create: () => h(M.CopyButton, { ...CUSTOM, value: "x" }),
+    expected: "button.mild-copy-button__button",
+  },
+  ColorPicker: {
+    create: () => h(M.ColorPicker, CUSTOM),
+    expected: "[role=group].mild-color-picker",
+  },
+  FileUpload: { create: () => h(M.FileUpload, CUSTOM), expected: "div.mild-file-upload" },
+  // Like a NumberInput's, a DatePicker's attributes go to its input.
+  DatePicker: {
+    create: () => h(M.DatePicker, { ...CUSTOM, "aria-label": "Due" }),
+    expected: "input.mild-date-picker__field",
+  },
+  DateRangePicker: {
+    create: () => h(M.DateRangePicker, { ...CUSTOM, "aria-label": "Stay" }),
+    expected: "[role=group].mild-date-range-picker",
+  },
+  TimePicker: { create: () => h(M.TimePicker, CUSTOM), expected: "[role=group].mild-time-picker" },
+  DateTimePicker: {
+    create: () => h(M.DateTimePicker, { ...CUSTOM, timeZone: "UTC" }),
+    expected: "[role=group].mild-date-time-picker",
+  },
+  // Overlays: the roots render no element; the triggers pass class and style to their child.
+  PopoverTrigger: {
+    create: () =>
+      h(M.Popover, () => [
+        h(M.PopoverTrigger, CUSTOM, () => h(M.Button, () => "Open")),
+        h(M.PopoverContent, () => "c"),
+      ]),
+    expected: "button.mild-button",
+  },
+  PopoverContent: {
+    create: () =>
+      h(M.Popover, () => [
+        h(M.PopoverTrigger, () => h(M.Button, () => "Open")),
+        h(M.PopoverContent, CUSTOM, () => "c"),
+      ]),
+    expected: "div.mild-popover",
+  },
+  PopoverClose: {
+    create: () =>
+      h(M.Popover, () => [
+        h(M.PopoverTrigger, () => h(M.Button, () => "Open")),
+        h(M.PopoverContent, () => h(M.PopoverClose, CUSTOM, () => h(M.Button, () => "Done"))),
+      ]),
+    expected: ".mild-popover button",
+  },
+  HoverCardTrigger: {
+    create: () =>
+      h(M.HoverCard, () => [
+        h(M.HoverCardTrigger, CUSTOM, () => h(M.Link, { href: "/" }, () => "@ada")),
+        h(M.HoverCardContent, () => "c"),
+      ]),
+    expected: "a.mild-link",
+  },
+  HoverCardContent: {
+    create: () =>
+      h(M.HoverCard, () => [
+        h(M.HoverCardTrigger, () => h(M.Link, { href: "/" }, () => "@ada")),
+        h(M.HoverCardContent, CUSTOM, () => "c"),
+      ]),
+    expected: "div.mild-hover-card",
+  },
+  MenuTrigger: {
+    create: () =>
+      h(M.Menu, () => [
+        h(M.MenuTrigger, CUSTOM, () => h(M.Button, () => "Actions")),
+        h(M.MenuContent, () => h(M.MenuItem, () => "a")),
+      ]),
+    expected: "button.mild-button",
+  },
+  MenuContent: {
+    create: () =>
+      h(M.Menu, () => [
+        h(M.MenuTrigger, () => h(M.Button, () => "Actions")),
+        h(M.MenuContent, CUSTOM, () => h(M.MenuItem, () => "a")),
+      ]),
+    expected: "div.mild-menu",
+  },
+  MenuItem: {
+    create: () => h(M.MenuItem, CUSTOM, () => "a"),
+    expected: "[role=menuitem].mild-menu__item",
+  },
+  MenuCheckboxItem: {
+    create: () => h(M.MenuCheckboxItem, CUSTOM, () => "a"),
+    expected: "[role=menuitemcheckbox].mild-menu__item",
+  },
+  MenuRadioGroup: {
+    create: () => h(M.MenuRadioGroup, CUSTOM, () => h(M.MenuRadioItem, { value: "a" }, () => "a")),
+    expected: "[role=group].mild-menu__group",
+  },
+  MenuRadioItem: {
+    create: () =>
+      h(M.MenuRadioGroup, () => h(M.MenuRadioItem, { ...CUSTOM, value: "a" }, () => "a")),
+    expected: "[role=menuitemradio].mild-menu__item",
+  },
+  MenuGroup: {
+    create: () => h(M.MenuGroup, CUSTOM, () => h(M.MenuItem, () => "a")),
+    expected: "[role=group].mild-menu__group",
+  },
+  MenuLabel: {
+    create: () => h(M.MenuLabel, CUSTOM, () => "File"),
+    expected: "div.mild-menu__label",
+  },
+  MenuSeparator: {
+    create: () => h(M.MenuSeparator, CUSTOM),
+    expected: "[role=separator].mild-menu__separator",
+  },
+  MenuSubTrigger: {
+    create: () => h(M.MenuSub, () => h(M.MenuSubTrigger, CUSTOM, () => "Share")),
+    expected: ".mild-menu__sub-trigger",
+  },
+  MenuSubContent: {
+    create: () => h(M.MenuSub, () => h(M.MenuSubContent, CUSTOM, () => h(M.MenuItem, () => "a"))),
+    expected: "div.mild-menu",
+  },
+  ContextMenuTrigger: {
+    create: () =>
+      h(M.ContextMenu, () => [
+        h(M.ContextMenuTrigger, CUSTOM, () => "area"),
+        h(M.ContextMenuContent, () => h(M.MenuItem, () => "a")),
+      ]),
+    expected: "div.mild-context-menu-trigger",
+  },
+  ContextMenuContent: {
+    create: () =>
+      h(M.ContextMenu, () => [
+        h(M.ContextMenuTrigger, () => "area"),
+        h(M.ContextMenuContent, CUSTOM, () => h(M.MenuItem, () => "a")),
+      ]),
+    expected: "div.mild-context-menu",
+  },
 };
 
 let warn: ReturnType<typeof vi.fn<(...args: unknown[]) => void>>;
@@ -396,8 +582,21 @@ describe("custom class and style", () => {
     const exported = Object.keys(M).filter(
       (name) => /^[A-Z]/.test(name) && typeof M[name as keyof typeof M] === "object",
     );
-    // `Field` is the deprecated alias of FormField.
-    expect(exported.filter((name) => name !== "Field").sort()).toEqual(Object.keys(cases).sort());
+    // `Field` is the deprecated alias of FormField. `Portal` and the roots of the overlays
+    // render no element of their own (the content goes elsewhere, the triggers are the child's),
+    // so there is nothing to put a class or style on.
+    const unstyled = new Set([
+      "Field",
+      "Portal",
+      "Popover",
+      "HoverCard",
+      "Menu",
+      "ContextMenu",
+      "MenuSub",
+    ]);
+    expect(exported.filter((name) => !unstyled.has(name)).sort()).toEqual(
+      Object.keys(cases).sort(),
+    );
   });
 
   it.each(Object.entries(cases))(

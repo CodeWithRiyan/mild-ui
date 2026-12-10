@@ -1,0 +1,81 @@
+// packages/core/src/sass/components/_copy-button.scss
+/// CopyButton: a button that copies text, and its polite status next to it ("Copied", or why
+/// copying failed: data-state="error").
+/// @group components
+
+@use "../mixins/component-base" as base;
+
+.mild-copy-button {
+  --mild-copy-button-height: var(--mild-copy-button-space-10);
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mild-copy-button-space-2);
+  font-size: var(--mild-copy-button-font-size-sm);
+
+  &--sm {
+    --mild-copy-button-height: var(--mild-copy-button-space-8);
+
+    font-size: var(--mild-copy-button-font-size-xs);
+  }
+
+  &--lg {
+    --mild-copy-button-height: var(--mild-copy-button-space-12);
+
+    font-size: var(--mild-copy-button-font-size-base);
+  }
+}
+
+.mild-copy-button__button {
+  @include base.component-base;
+  @include base.focus-ring("copy-button");
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mild-copy-button-space-1-5);
+  height: var(--mild-copy-button-height);
+  padding: 0 var(--mild-copy-button-space-3);
+  font-weight: var(--mild-copy-button-font-weight-medium);
+  color: var(--mild-copy-button-foreground);
+  background-color: var(--mild-copy-button-background);
+  border: var(--mild-copy-button-border-width) solid var(--mild-copy-button-border);
+  border-radius: var(--mild-copy-button-radius);
+  transition: var(--mild-copy-button-transition-colors);
+
+  svg {
+    width: var(--mild-copy-button-space-4);
+    height: var(--mild-copy-button-space-4);
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--mild-copy-button-hover-foreground);
+    background-color: var(--mild-copy-button-hover-background);
+  }
+
+  &[data-state="copied"] svg {
+    color: var(--mild-copy-button-copied-foreground);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.mild-copy-button__status {
+  font-size: var(--mild-copy-button-font-size-xs);
+  color: var(--mild-copy-button-status-foreground);
+
+  &[data-state="error"] {
+    color: var(--mild-copy-button-error-foreground);
+  }
+
+  &:empty {
+    display: none;
+  }
+}
+
+.mild-copy-button__label {
+  white-space: nowrap;
+}

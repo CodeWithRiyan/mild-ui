@@ -1,0 +1,102 @@
+{
+  "component": {
+    "copy-button": {
+      "$description": "CopyButton (.mild-copy-button): a button that copies text, and its status (copied, or an error).",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{input}"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{ring}"
+      },
+      "radius": {
+        "$value": "{radius.md}"
+      },
+      "hover": {
+        "background": {
+          "$type": "color",
+          "$value": "{accent}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{accent-foreground}"
+        }
+      },
+      "copied": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.success.700}"
+        }
+      },
+      "status": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "error": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.danger.600}"
+        }
+      },
+      "space-1": {
+        "$value": "{space.1}"
+      },
+      "space-1-5": {
+        "$value": "{space.1-5}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "space-3": {
+        "$value": "{space.3}"
+      },
+      "space-4": {
+        "$value": "{space.4}"
+      },
+      "space-8": {
+        "$value": "{space.8}"
+      },
+      "space-10": {
+        "$value": "{space.10}"
+      },
+      "space-12": {
+        "$value": "{space.12}"
+      },
+      "font-size-xs": {
+        "$value": "{font.size.xs}"
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "font-size-base": {
+        "$value": "{font.size.base}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "outline-width": {
+        "$value": "{outline-width}"
+      },
+      "ring-offset-width": {
+        "$value": "{ring-offset-width}"
+      },
+      "transition-colors": {
+        "$value": "{transition.colors}"
+      }
+    }
+  }
+}

@@ -9,22 +9,22 @@
 }
 
 .mild-tooltip {
-  --mild-tooltip-offset: var(--mild-space-2);
+  --mild-tooltip-offset: var(--mild-tooltip-space-2);
 
   position: absolute;
   z-index: 70;
   max-width: 20rem;
-  padding: var(--mild-space-1-5) var(--mild-space-2-5);
-  font-size: var(--mild-font-size-xs);
-  font-weight: var(--mild-font-weight-medium);
-  line-height: var(--mild-line-height-normal);
-  color: var(--mild-background);
-  background-color: var(--mild-foreground);
-  border-radius: var(--mild-radius-md);
-  box-shadow: var(--mild-shadow-md);
+  padding: var(--mild-tooltip-space-1-5) var(--mild-tooltip-space-2-5);
+  font-size: var(--mild-tooltip-font-size-xs);
+  font-weight: var(--mild-tooltip-font-weight-medium);
+  line-height: var(--mild-tooltip-line-height-normal);
+  color: var(--mild-tooltip-foreground);
+  background-color: var(--mild-tooltip-background);
+  border-radius: var(--mild-tooltip-radius);
+  box-shadow: var(--mild-tooltip-shadow-md);
   white-space: nowrap;
   pointer-events: none;
-  animation: mild-fade-in var(--mild-duration-150) var(--mild-easing-out);
+  animation: mild-fade-in var(--mild-tooltip-duration-150) var(--mild-tooltip-easing-out);
 
   &[hidden] {
     display: none;
@@ -39,7 +39,9 @@
   pointer-events: auto;
 }
 
-// Placements
+// Placements. These are the fallback before script runs (and for markup without it); the
+// positioner of @mild-ui/primitives/tooltip then writes `left` / `top` and `data-side` (the side
+// it ended up on after flipping), and the rule at the end takes over.
 .mild-tooltip--top {
   bottom: calc(100% + var(--mild-tooltip-offset));
   left: 50%;
@@ -62,6 +64,13 @@
   top: 50%;
   left: calc(100% + var(--mild-tooltip-offset));
   transform: translateY(-50%);
+}
+
+// Placed by the positioner: `left` / `top` are inline, relative to the anchor.
+.mild-tooltip[data-side] {
+  right: auto;
+  bottom: auto;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -51,9 +51,15 @@ function Probe() {
         {String(colorMode.resolvedColorMode === theme.resolvedColorMode)}
       </output>
       <output data-testid="primary">{String(theme.theme.colors?.primary?.[500])}</output>
+      <output data-testid="flags">
+        {[theme.isLight && "light", theme.isDark && "dark", theme.isHighContrast && "hc"]
+          .filter(Boolean)
+          .join(",")}
+      </output>
       <button onClick={theme.toggleColorMode}>toggle</button>
       <button onClick={() => theme.setColorMode("system")}>system</button>
       <button onClick={() => theme.setColorMode("dark")}>dark</button>
+      <button onClick={() => theme.setColorMode("high-contrast")}>high contrast</button>
     </div>
   );
 }
@@ -121,6 +127,47 @@ describe("ThemeProvider", () => {
     fireEvent.click(screen.getByText("toggle"));
     expect(screen.getByTestId("mode")).toHaveTextContent("light");
     expect(window.localStorage.getItem("mild-ui-color-mode")).toBe("light");
+  });
+
+  it("accepts high-contrast: a light color-scheme, kept over OS changes, toggled to dark", () => {
+    systemDark = true;
+    render(
+      <ThemeProvider>
+        <Probe />
+      </ThemeProvider>,
+    );
+    fireEvent.click(screen.getByText("high contrast"));
+    expect(screen.getByTestId("mode")).toHaveTextContent("high-contrast");
+    expect(screen.getByTestId("resolved")).toHaveTextContent("high-contrast");
+    expect(screen.getByTestId("flags")).toHaveTextContent(/^hc$/);
+    expect(html()).toHaveAttribute("data-theme", "high-contrast");
+    expect(html()).toHaveAttribute("data-color-mode", "high-contrast");
+    expect(html().style.colorScheme).toBe("light");
+    expect(window.localStorage.getItem("mild-ui-color-mode")).toBe("high-contrast");
+
+    act(() => setSystemDark(false));
+    expect(html()).toHaveAttribute("data-theme", "high-contrast");
+
+    fireEvent.click(screen.getByText("toggle"));
+    expect(screen.getByTestId("mode")).toHaveTextContent("dark");
+  });
+
+  it("restores a stored or controlled high-contrast mode", () => {
+    window.localStorage.setItem("mild-ui-color-mode", "high-contrast");
+    const { unmount } = render(
+      <ThemeProvider defaultColorMode="light">
+        <Probe />
+      </ThemeProvider>,
+    );
+    expect(screen.getByTestId("resolved")).toHaveTextContent("high-contrast");
+    unmount();
+
+    render(
+      <ThemeProvider colorMode="high-contrast" storageKey={null}>
+        <Probe />
+      </ThemeProvider>,
+    );
+    expect(html()).toHaveAttribute("data-theme", "high-contrast");
   });
 
   it("restores the stored mode over the default, and ignores garbage", () => {
@@ -226,6 +273,15 @@ describe("ColorModeScript", () => {
     expect(html()).toHaveAttribute("data-theme", "dark");
     expect(html()).toHaveAttribute("data-color-mode", "dark");
     expect(html().style.colorScheme).toBe("dark");
+  });
+
+  it("applies a stored high-contrast mode with a light color-scheme", () => {
+    systemDark = true;
+    window.localStorage.setItem("mild-ui-color-mode", "high-contrast");
+    runScript(getColorModeScript());
+    expect(html()).toHaveAttribute("data-theme", "high-contrast");
+    expect(html()).toHaveAttribute("data-color-mode", "high-contrast");
+    expect(html().style.colorScheme).toBe("light");
   });
 
   it("resolves system mode against the OS and falls back to the default", () => {

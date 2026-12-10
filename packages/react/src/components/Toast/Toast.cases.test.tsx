@@ -1,6 +1,7 @@
-import * as React from "react";
+// Toast/Toast.cases.test.tsx: the shared cases of @mild-ui/test-cases, rendered as
+// test-utils/case-renderers.tsx describes.
 import { toastCases } from "@mild-ui/test-cases/toast";
 import { runComponentCases } from "../../test-utils/run-cases";
-import { Toast, type ToastProps } from "./Toast";
+import { rendererFor } from "../../test-utils/case-renderers";
 
-runComponentCases(toastCases, (c) => <Toast {...(c.props as ToastProps)}>{c.children}</Toast>);
+runComponentCases(toastCases, rendererFor(toastCases));

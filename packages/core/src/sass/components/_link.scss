@@ -3,25 +3,25 @@
 /// @group components
 
 .mild-link {
-  color: var(--mild-color-accent);
+  color: var(--mild-link-foreground);
   font-family: inherit;
   text-decoration: none;
-  text-underline-offset: var(--mild-space-0-5);
-  border-radius: var(--mild-radius-sm);
+  text-underline-offset: var(--mild-link-space-0-5);
+  border-radius: var(--mild-link-radius);
   cursor: pointer;
-  transition: var(--mild-transition-colors);
+  transition: var(--mild-link-transition-colors);
 
   &:hover {
-    color: var(--mild-color-accent-hover);
+    color: var(--mild-link-hover-foreground);
   }
 
   &:active {
-    color: var(--mild-color-accent-active);
+    color: var(--mild-link-active-foreground);
   }
 
   &:focus-visible {
-    outline: var(--mild-outline-width) solid var(--mild-ring);
-    outline-offset: var(--mild-ring-offset-width);
+    outline: var(--mild-link-outline-width) solid var(--mild-link-ring);
+    outline-offset: var(--mild-link-ring-offset-width);
   }
 }
 
@@ -54,18 +54,18 @@
 }
 
 .mild-link--disabled {
-  color: var(--mild-muted-foreground);
+  color: var(--mild-link-disabled-foreground);
   text-decoration: none;
   cursor: not-allowed;
 
   &:hover {
-    color: var(--mild-muted-foreground);
+    color: var(--mild-link-disabled-foreground);
     text-decoration: none;
   }
 }
 
 .mild-link__external-icon {
   display: inline-block;
-  margin-left: var(--mild-space-1);
+  margin-left: var(--mild-link-space-1);
   vertical-align: baseline;
 }

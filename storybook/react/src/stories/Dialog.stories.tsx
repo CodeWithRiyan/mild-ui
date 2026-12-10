@@ -2,9 +2,11 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useRef, useState } from "react";
 import {
   AlertDialog,
+  AlertDialogBody,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
+  AlertDialogHeader,
   AlertDialogTitle,
   Button,
   Dialog,
@@ -17,6 +19,7 @@ import {
   DialogTitle,
   Input,
   Label,
+  Tooltip,
   type DialogProps,
 } from "@mild-ui/react";
 
@@ -29,7 +32,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Modal dialog (`open` / `onOpenChange`). While open it renders in a portal under an overlay, traps focus, locks the page scroll, closes on Escape (and on the overlay) and returns focus to the trigger. `AlertDialog` is `role="alertdialog"`: the overlay does not close it and focus starts on the least destructive action. Behaviour from `@mild-ui/primitives/dialog`, per the [WAI-ARIA APG dialog (modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) and [alert dialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/) patterns; keyboard and focus tests: `packages/react/src/components/Dialog/Dialog.test.tsx` and `AlertDialog/AlertDialog.test.tsx`.',
+          "Modal dialog (`open` / `onOpenChange`). While open it renders in a portal under an overlay, traps focus, locks the page scroll, closes on Escape (and on the overlay) and returns focus to the trigger. For destructive confirmations use `AlertDialog` (Overlay/AlertDialog). Dialogs, alert dialogs and tooltips share one overlay stack: Escape and overlay clicks go to the topmost one only (see the Nested story). Behaviour from `@mild-ui/primitives/dialog`, per the [WAI-ARIA APG dialog (modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) pattern; keyboard and focus tests: `packages/react/src/components/Dialog/Dialog.test.tsx`.",
       },
     },
   },
@@ -80,25 +83,50 @@ export const Default = {
   render: (args) => <DialogDemo {...args} />,
 } satisfies Story;
 
-function AlertDialogDemo() {
+function NestedDemo() {
   const [open, setOpen] = useState(false);
+  const [confirm, setConfirm] = useState(false);
   const cancelRef = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <Button variant="destructive" onClick={() => setOpen(true)}>
-        Delete project
-      </Button>
-      <AlertDialog open={open} onOpenChange={setOpen} leastDestructiveRef={cancelRef}>
+      <Button onClick={() => setOpen(true)}>Open settings</Button>
+      <Dialog open={open} onOpenChange={setOpen} size="sm">
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Settings</DialogTitle>
+            <DialogCloseButton />
+          </DialogHeader>
+          <DialogBody>
+            <DialogDescription>
+              Open the confirmation, then press Escape repeatedly. Each press closes the topmost
+              overlay only: the tooltip on Cancel, the alert dialog, the tooltip on Delete account
+              (focus is back on it), then this dialog.
+            </DialogDescription>
+          </DialogBody>
+          <DialogFooter>
+            <Tooltip label="Asks before deleting">
+              <Button variant="destructive" onClick={() => setConfirm(true)}>
+                Delete account
+              </Button>
+            </Tooltip>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <AlertDialog open={confirm} onOpenChange={setConfirm} leastDestructiveRef={cancelRef}>
         <AlertDialogContent>
-          <AlertDialogTitle>Delete project?</AlertDialogTitle>
-          <AlertDialogDescription>
-            This cannot be undone. All data will be removed.
-          </AlertDialogDescription>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete the account?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogBody>
+            <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+          </AlertDialogBody>
           <AlertDialogFooter>
-            <Button ref={cancelRef} variant="outline" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
-            <Button variant="destructive" onClick={() => setOpen(false)}>
+            <Tooltip label="Keep the account">
+              <Button ref={cancelRef} variant="outline" onClick={() => setConfirm(false)}>
+                Cancel
+              </Button>
+            </Tooltip>
+            <Button variant="destructive" onClick={() => setConfirm(false)}>
               Delete
             </Button>
           </AlertDialogFooter>
@@ -108,7 +136,7 @@ function AlertDialogDemo() {
   );
 }
 
-export const Alert = {
-  name: "AlertDialog",
-  render: () => <AlertDialogDemo />,
+/** A dialog that opens an alert dialog, with tooltips in both: three overlays on one stack. */
+export const Nested = {
+  render: () => <NestedDemo />,
 } satisfies Story;

@@ -9,6 +9,7 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./keyboard/*": "./src/keyboard/*.keys.ts",
     "./*": "./src/cases/*.cases.ts",
     "./package.json": "./package.json"
   },

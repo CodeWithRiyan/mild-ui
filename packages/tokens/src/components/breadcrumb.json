@@ -1,0 +1,41 @@
+{
+  "component": {
+    "breadcrumb": {
+      "$description": "Breadcrumb (.mild-breadcrumb): foreground is the current page, link and separator the trail.",
+      "foreground": {
+        "$type": "color",
+        "$value": "{foreground}"
+      },
+      "separator": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        }
+      },
+      "link": {
+        "foreground": {
+          "$type": "color",
+          "$value": "{muted-foreground}"
+        },
+        "hover": {
+          "foreground": {
+            "$type": "color",
+            "$value": "{foreground}"
+          }
+        }
+      },
+      "font-size-sm": {
+        "$value": "{font.size.sm}"
+      },
+      "line-height-normal": {
+        "$value": "{line-height.normal}"
+      },
+      "space-2": {
+        "$value": "{space.2}"
+      },
+      "font-weight-medium": {
+        "$value": "{font.weight.medium}"
+      }
+    }
+  }
+}

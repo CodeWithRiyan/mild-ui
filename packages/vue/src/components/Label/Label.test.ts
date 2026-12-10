@@ -2,14 +2,15 @@ import { h } from "vue";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 import { labelCases } from "@mild-ui/test-cases/label";
-import { runComponentCases, caseProps } from "../../test-utils/run-cases";
+import { runComponentCases } from "../../test-utils/run-cases";
+import { rendererFor } from "../../test-utils/case-renderers";
 import { asComponent } from "../../test-utils/render";
 import { itHasNoSeriousAxeViolations } from "../../test-utils/axe";
 import { Label } from "./index";
 import { Checkbox } from "../Checkbox";
 import { Switch } from "../Switch";
 
-runComponentCases(labelCases, (c) => h(Label, caseProps(c), () => c.children));
+runComponentCases(labelCases, rendererFor(labelCases));
 
 describe("Label", () => {
   it("names and focuses a native control through `for`", async () => {

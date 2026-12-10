@@ -1,0 +1,42 @@
+{
+  "component": {
+    "drawer": {
+      "$description": "Drawer (.mild-drawer): a dialog panel on a side of the screen; overlay is the scrim behind it. size-* are its widths (left, right) and heights (top, bottom).",
+      "background": {
+        "$type": "color",
+        "$value": "{background}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border}"
+      },
+      "overlay": {
+        "scrim": {
+          "$type": "color",
+          "$value": "{color.black-alpha.50}"
+        }
+      },
+      "size-sm": {
+        "$value": "{space.80}"
+      },
+      "size-md": {
+        "$value": "{space.96}"
+      },
+      "space-64": {
+        "$value": "{space.64}"
+      },
+      "shadow-2xl": {
+        "$value": "{shadow.2xl}"
+      },
+      "border-width": {
+        "$value": "{border-width}"
+      },
+      "duration-200": {
+        "$value": "{duration.200}"
+      },
+      "easing-out": {
+        "$value": "{easing.out}"
+      }
+    }
+  }
+}

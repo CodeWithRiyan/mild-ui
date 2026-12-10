@@ -33,7 +33,7 @@
     },
     {
       "groupName": "Storybook",
-      "matchPackageNames": ["storybook", "@storybook/**", "storybook-dark-mode", "chromatic"]
+      "matchPackageNames": ["storybook", "@storybook/**", "chromatic"]
     },
     {
       "groupName": "Vite & Vitest",
@@ -88,6 +88,12 @@
       "matchPackageNames": ["changesets/action", "@changesets/cli"],
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "Runtime dependencies of the published packages stay exact versions (scripts/check-packages.mjs fails on a range)",
+      "matchFileNames": ["packages/**"],
+      "matchDepTypes": ["dependencies"],
+      "rangeStrategy": "pin"
     }
   ]
 }

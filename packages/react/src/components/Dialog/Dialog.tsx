@@ -2,19 +2,23 @@
 
 // packages/react/src/components/Dialog/Dialog.tsx
 //
-// Modal dialog. Behaviour (focus trap, Escape, return focus to the trigger, scroll lock, one
-// dialog closing at a time when nested) comes from `@mild-ui/primitives/dialog`; this file
-// renders the overlay + panel through a portal and maps props.
+// Modal dialog. Behaviour (focus trap, Escape, overlay clicks, return focus to the trigger,
+// scroll lock) comes from `@mild-ui/primitives/dialog`, on the shared overlay stack: nested
+// dialogs, and tooltips inside them, close one at a time from the top. This file renders the
+// overlay + panel through a `Portal` and maps props.
 import * as React from "react";
-import { createPortal } from "react-dom";
 import { createDialog } from "@mild-ui/primitives/dialog";
 import type { DialogCoreProps, DialogRole } from "../../types";
 import { cn } from "../../utils";
 import { useMachine } from "../../hooks/useMachine";
-import { useHydrated, useIsomorphicLayoutEffect } from "../../hooks/useHydrated";
+import { useIsomorphicLayoutEffect } from "../../hooks/useHydrated";
 import { CloseButton, type CloseButtonProps } from "../CloseButton";
+import { Portal } from "../Portal";
+import { assignRef } from "../../utils/refs";
 
-interface DialogContextValue extends Required<Pick<DialogCoreProps, "size" | "closeOnEscape">> {
+interface DialogContextValue extends Required<
+  Pick<DialogCoreProps, "size" | "closeOnEscape" | "closeOnOverlayClick">
+> {
   role: DialogRole;
   titleId: string;
   descriptionId: string;
@@ -63,8 +67,6 @@ export function Dialog({
   className,
 }: DialogProps): React.ReactElement | null {
   const baseId = React.useId();
-  // Portals cannot be server-rendered: the dialog mounts once the page is hydrated.
-  const hydrated = useHydrated();
   const [hasTitle, setHasTitle] = React.useState(false);
   const [hasDescription, setHasDescription] = React.useState(false);
   const close = React.useCallback(() => onOpenChange?.(false), [onOpenChange]);
@@ -74,6 +76,7 @@ export function Dialog({
       role,
       size,
       closeOnEscape,
+      closeOnOverlayClick,
       titleId: `${baseId}-title`,
       descriptionId: `${baseId}-description`,
       hasTitle,
@@ -88,6 +91,7 @@ export function Dialog({
       role,
       size,
       closeOnEscape,
+      closeOnOverlayClick,
       baseId,
       hasTitle,
       hasDescription,
@@ -97,26 +101,22 @@ export function Dialog({
     ],
   );
 
-  if (!open || !hydrated) return null;
+  if (!open) return null;
 
-  const handleOverlayClick = (event: React.MouseEvent<HTMLDivElement>) => {
-    // Only a click on the overlay itself (not inside the panel) closes.
-    if (closeOnOverlayClick && event.target === event.currentTarget) close();
-  };
-
-  return createPortal(
-    <DialogContext.Provider value={context}>
-      {/* The overlay is a backdrop; the dialog panel inside handles the keyboard. */}
-      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
-      <div
-        className={cn("mild-modal-overlay", blurOverlay && "mild-modal-overlay--blur", className)}
-        data-dialog-overlay=""
-        onClick={handleOverlayClick}
-      >
-        {children}
-      </div>
-    </DialogContext.Provider>,
-    document.body,
+  // The portal renders nothing on the server: the dialog mounts once the page is hydrated.
+  // The overlay is a backdrop; a click on it is an outside click of the panel (the overlay
+  // stack routes it to the topmost dialog only).
+  return (
+    <Portal>
+      <DialogContext.Provider value={context}>
+        <div
+          className={cn("mild-modal-overlay", blurOverlay && "mild-modal-overlay--blur", className)}
+          data-dialog-overlay=""
+        >
+          {children}
+        </div>
+      </DialogContext.Provider>
+    </Portal>
   );
 }
 Dialog.displayName = "Dialog";
@@ -129,7 +129,7 @@ export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement>
 export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
   ({ className, children, ...rest }, ref) => {
     const context = useDialogContext("DialogContent");
-    const { close, closeOnEscape, initialFocusRef, finalFocusRef } = context;
+    const { close, closeOnEscape, closeOnOverlayClick, initialFocusRef, finalFocusRef } = context;
 
     const machine = useMachine(
       (element: HTMLDivElement, options) =>
@@ -140,14 +140,13 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
           initialFocus: initialFocusRef?.current ?? undefined,
           returnFocus: finalFocusRef?.current ?? true,
         }),
-      { onClose: close, closeOnEscape, modal: true },
+      { onClose: close, closeOnEscape, closeOnOutsideClick: closeOnOverlayClick, modal: true },
     );
 
     const composedRef = React.useCallback(
       (element: HTMLDivElement | null) => {
         machine.ref(element);
-        if (typeof ref === "function") ref(element);
-        else if (ref) ref.current = element;
+        assignRef(ref, element);
       },
       [machine, ref],
     );

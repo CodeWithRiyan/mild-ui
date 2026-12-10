@@ -20,7 +20,12 @@ useMachine(
       initialFocus: resolveFocusTarget(context.initialFocus.value) ?? undefined,
       returnFocus: resolveFocusTarget(context.finalFocus.value) ?? true,
     }),
-  () => ({ onClose: context.close, closeOnEscape: context.closeOnEscape.value, modal: true }),
+  () => ({
+    onClose: context.close,
+    closeOnEscape: context.closeOnEscape.value,
+    closeOnOutsideClick: context.closeOnOverlayClick.value,
+    modal: true,
+  }),
 );
 
 const classes = computed(() =>
